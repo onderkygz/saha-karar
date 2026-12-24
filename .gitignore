@@ -1,0 +1,32 @@
+# Environment / secrets
+.env
+
+# Databases
+*.db
+
+# Build outputs
+build/
+android-app/app/build/
+
+# Python virtualenv & cache
+.venv/
+__pycache__/
+*.pyc
+backend-oracle/__pycache__/
+plugin/server/__pycache__/
+
+# Android signing
+local.properties
+*.jks
+keystore.properties
+
+# Screenshots / images
+*.png
+*.jpg
+*.jpeg
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
