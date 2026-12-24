@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Saha Karar Mobil",
+    "slug": "saha-karar-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Elektrik panosu ve priz kanıt fotoğrafı çekmek için kamera erişimi gerekir.",
+        "NSLocationWhenInUseUsageDescription": "Konum kapısı doğrulaması için GPS erişimi gerekir."
+      }
+    },
+    "android": {
+      "permissions": ["CAMERA", "ACCESS_FINE_LOCATION"]
+    },
+    "extra": {
+      "oracleApiBase": "http://92.6.72.58:8080"
+    }
+  }
+}

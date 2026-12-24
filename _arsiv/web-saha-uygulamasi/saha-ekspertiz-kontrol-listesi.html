@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konut Elektrik Tesisatı Saha Ekspertiz Kontrol Listesi (TR v3.2)</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #d8e0ea;
+      --accent: #1d4ed8;
+      --safe-bg: #dcfce7;
+      --safe-ink: #166534;
+      --warn-bg: #fef3c7;
+      --warn-ink: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-ink: #991b1b;
+      --info-bg: #dbeafe;
+      --info-ink: #1e40af;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #161D21;
+      color: #ffffff;
+      border-bottom: 2px solid #DDFE52;
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .score-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .score-box {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-num {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .score-max {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .status-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .status-safe { background: var(--safe-bg); color: var(--safe-ink); }
+    .status-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .status-danger { background: var(--danger-bg); color: var(--danger-ink); }
+
+    .counts {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counts span {
+      background: #1e293b;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 1px solid #2c383f;
+      background: #222c32;
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { background: #313e46; }
+    button.primary { background: #DDFE52; border-color: #DDFE52; color: #161D21; }
+    button.primary:hover { background: #cef23f; }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .gate-locked {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .hash-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 6px;
+      word-break: break-all;
+      color: #161D21;
+    }
+    button.secondary-light {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    button.secondary-light:hover { background: #f1f5f9; }
+
+    .container {
+      max-width: 1080px;
+      margin: 20px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .header-card h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .header-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-a { background: var(--danger-bg); color: var(--danger-ink); }
+    .badge-b { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-c { background: var(--info-bg); color: var(--info-ink); }
+    .badge-neutral { background: #e2e8f0; color: #334155; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--accent);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .alert-strip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      display: none;
+    }
+
+    .alert-strip.visible { display: block; }
+    .alert-danger { background: var(--danger-bg); color: var(--danger-ink); border: 1px solid #fecaca; }
+    .alert-warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid #fde68a; }
+
+    .check-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ffffff;
+    }
+
+    .check-item:hover { background: #f8fafc; }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+
+    .defect-a input[type="checkbox"] { accent-color: #dc2626; }
+    .defect-b input[type="checkbox"] { accent-color: #d97706; }
+    .defect-c input[type="checkbox"] { accent-color: #2563eb; }
+
+    .defect-a.checked { background: #fef2f2; border-color: #fca5a5; }
+    .defect-b.checked { background: #fffbeb; border-color: #fcd34d; }
+    .defect-c.checked { background: #eff6ff; border-color: #93c5fd; }
+
+    .check-title {
+      font-weight: 600;
+      display: block;
+    }
+
+    .check-desc {
+      font-size: 12px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .ref-table th, .ref-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .ref-table th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media print {
+      body { background: #ffffff; font-size: 11.5px; }
+      .topbar { position: static; background: #ffffff; color: #000000; border-bottom: 2px solid #000000; padding: 8px 0; }
+      .actions, .no-print { display: none !important; }
+      .counts span { background: #f1f5f9; color: #000000; border: 1px solid #cbd5e1; }
+      .container { margin: 10px auto; padding: 0; gap: 10px; }
+      .card, .header-card { break-inside: avoid; border: 1px solid #cbd5e1; padding: 12px; }
+      .check-item { padding: 6px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="score-group">
+        <div class="score-box">
+          <span class="score-num" id="scoreNum">100</span>
+          <span class="score-max">/ 100</span>
+        </div>
+        <span class="status-pill status-safe" id="statusPill">GÜVENLİ</span>
+        <div class="counts">
+          <span id="countA">Kat A: 0</span>
+          <span id="countB">Kat B: 0</span>
+          <span id="countC">Kat C: 0</span>
+          <span id="stepProgress">Saha Adımları: 0/12</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="copyReportBtn">Raporu Kopyala (Markdown)</button>
+        <button type="button" id="copyPluginJsonBtn">Plugin JSON Kopyala</button>
+        <button type="button" onclick="window.print()">Yazdır / PDF</button>
+        <button type="button" id="resetBtn">Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="header-card">
+      <div class="brand-mark">
+        <img src="logo.svg" alt="Elektrik Ekspertiz AI Plugin Logosu" class="brand-logo">
+        <div>
+          <h1>Konut Elektrik Tesisatı Saha Ekspertiz Kontrol Listesi (TR v3.2)</h1>
+          <p>Elektrik İç Tesisleri Yönetmeliği (md. 18 dahil), Topraklamalar Yönetmeliği, TS HD 60364-4-41 / 6 / 7-701, TS EN 61008-1, TS HD 308 S2 ve EV şarj için TS 13912 esaslarına göre hazırlanmıştır. Belgesel/teknik kontrol aracıdır; resmi sertifika veya canlı çalışma yetkisi yerine geçmez.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>0. Konum Kilidi (Geofence Gate) ve Pano Fotoğrafı Kanıt Hash (SHA-256)</h2>
+        <span class="badge badge-b" id="gateStampBadge">TEST_MODE_LOCATION_UNVERIFIED</span>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="gateMode">Konum Kilidi Modu</label>
+          <select id="gateMode">
+            <option value="test_bypass">test_bypass (Test Modu - Konum Esnek)</option>
+            <option value="strict">strict (Üretim - 100m Eşleşme Zorunlu)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="declCoords">Beyan Edilen Adres Koordinatı (Enlem, Boylam)</label>
+          <input id="declCoords" type="text" placeholder="Örnek: 40.9860, 29.0280">
+        </div>
+        <div class="field">
+          <label for="devCoords">Cihaz GPS Konumu (Enlem, Boylam)</label>
+          <input id="devCoords" type="text" placeholder="GPS ile al veya test için gir">
+        </div>
+      </div>
+      <div class="actions no-print" style="margin-top:10px;">
+        <button type="button" class="secondary-light" id="getGpsBtn">Cihaz GPS Konumunu Al</button>
+        <button type="button" class="primary" id="verifyGateBtn">Konum Check-In Yap (30 dk Bilet)</button>
+      </div>
+      <div id="gateAlert" class="alert-strip"></div>
+
+      <div id="visionUploadBox" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+        <div class="grid-3">
+          <div class="field">
+            <label for="panelPhotoInput">Pano / Sayaç Fotoğrafı (K2 Görsel Kanıt)</label>
+            <input id="panelPhotoInput" type="file" accept="image/*" capture="environment">
+            <span class="hint">Fotoğraf sunucuya gönderilmez; tarayıcıda SHA-256 kanıt özeti çıkarılır.</span>
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label>Fotoğraf SHA-256 Bütünlük Özeti</label>
+            <div class="hash-box" id="photoHashBox">Henüz fotoğraf seçilmedi.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>1. Daire ve Ziyaret Bilgileri</h2>
+        <span class="badge badge-neutral">Genel Kayıt</span>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="metaAddress">Daire / İlan / Adres</label>
+          <input id="metaAddress" type="text" placeholder="Örnek: Kadıköy 3+1, 4. Kat">
+        </div>
+        <div class="field">
+          <label for="metaAge">Bina Yaşı / Tadilat Durumu</label>
+          <input id="metaAge" type="text" placeholder="Örnek: 18 yaş, 2024 tadilatlı">
+        </div>
+        <div class="field">
+          <label for="metaDate">Denetim Tarihi</label>
+          <input id="metaDate" type="date">
+        </div>
+        <div class="field">
+          <label for="metaTopology">Şebeke Topolojisi (Bağlam)</label>
+          <select id="metaTopology">
+            <option value="TT">TT Sistem (Türkiye konut standardı)</option>
+            <option value="TN">TN-S / TN-C-S (Özel trafolu site - Zs gerekir)</option>
+            <option value="IT">IT Sistem (Özel tesis - IMD gerekir)</option>
+            <option value="unknown">Bilinmiyor / Doğrulanmadı</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="metaStatus">Tesis Statüsü</label>
+          <select id="metaStatus">
+            <option value="yeni">Yeni Tesis / Büyük Tadilat</option>
+            <option value="mevcut">Mevcut ve Değişmeyen Tesis</option>
+            <option value="gecici">Geçici / Şantiye Elektriği</option>
+            <option value="unknown">Bilinmiyor</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>2. Pano ve Ölçü Aleti Verileri (Canlı Eşik Kontrolü)</h2>
+        <span class="badge badge-neutral">Otomatik Uyarı</span>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="mMainFuse">Sayaç Ana Sigorta (A)</label>
+          <input id="mMainFuse" type="number" min="0" placeholder="Örnek: 32 veya 40">
+          <span class="hint">Monofaze modern eşik: 32A - 40A</span>
+        </div>
+        <div class="field">
+          <label for="mColumnCable">Kolon Kablosu Kesiti</label>
+          <select id="mColumnCable">
+            <option value="">Seçiniz</option>
+            <option value="4mm2">3x4 mm² (Yasal alt sınır, modern yük için yetersiz)</option>
+            <option value="6mm2">3x6 mm² (Monofaze uygun)</option>
+            <option value="10mm2">3x10 mm² (Monofaze ideal)</option>
+            <option value="5x6mm2">5x6 mm² (Trifaze uygun)</option>
+            <option value="5x10mm2">5x10 mm² (Trifaze ideal)</option>
+            <option value="unknown">Okunamadı / Görülemedi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mRcd300">Sayaç Panosu 300 mA Selektif RCD</label>
+          <select id="mRcd300">
+            <option value="">Seçiniz</option>
+            <option value="var">Var (Selektif S Tipi)</option>
+            <option value="var_std">Var (Standart / Gecikmesiz)</option>
+            <option value="yok">Yok</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mFuseCount">Daire Panosu Aktif Sigorta Sayısı</label>
+          <input id="mFuseCount" type="number" min="0" placeholder="Örnek: 14">
+          <span class="hint">3+1 dairede en az 12 - 16 sigorta</span>
+        </div>
+        <div class="field">
+          <label for="mNeutralCount">Nötr Barası Mavi Kablo Sayısı</label>
+          <input id="mNeutralCount" type="number" min="0" placeholder="Örnek: 14">
+          <span class="hint">Sigorta sayısından çok düşükse ortak nötr şüphesi</span>
+        </div>
+        <div class="field">
+          <label for="mRcd30Type">Daire İçi 30 mA RCD Tipi</label>
+          <select id="mRcd30Type">
+            <option value="">Seçiniz</option>
+            <option value="type_a">Var - A Tipi (İnverter uyumlu, ideal)</option>
+            <option value="type_ac">Var - AC Tipi (Elektronik yüklerde körleşme riski)</option>
+            <option value="yok">Yok</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mVln">Faz - Nötr Voltajı (V)</label>
+          <input id="mVln" type="number" step="0.1" placeholder="220 - 235">
+        </div>
+        <div class="field">
+          <label for="mVle">Faz - Toprak Voltajı (V)</label>
+          <input id="mVle" type="number" step="0.1" placeholder="220 - 235">
+        </div>
+        <div class="field">
+          <label for="mVne">Nötr - Toprak Voltajı (V)</label>
+          <input id="mVne" type="number" step="0.01" placeholder="0.2 - 2.0">
+          <span class="hint">0.00V sıfırlama şüphesi; &gt;5V temassızlık</span>
+        </div>
+
+        <div class="field">
+          <label for="mEarthOhm">Topraklama Direnci (Ohm)</label>
+          <input id="mEarthOhm" type="number" step="0.1" placeholder="İdeal < 2, Kabul 5-10">
+        </div>
+        <div class="field">
+          <label for="mMeger">Meger İzolasyon Direnci (MΩ @500V DC)</label>
+          <input id="mMeger" type="number" step="0.1" placeholder="Minimum 1.0">
+        </div>
+        <div class="field">
+          <label for="mRcdTrip">30 mA RCD Test Sonucu</label>
+          <select id="mRcdTrip">
+            <option value="">Seçiniz</option>
+            <option value="pass">Kalibrasyonlu test cihazıyla anında attı</option>
+            <option value="button_only">Sadece pano T butonuna basıldı (Doğrulama sayılmaz)</option>
+            <option value="fail">Atmadı (Arızalı veya sıfırlama / toprak yok)</option>
+            <option value="not_tested">Test edilmedi</option>
+          </select>
+        </div>
+      </div>
+      <div id="liveAlerts" class="alert-strip"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>3. Dört Adımlı Saha Test ve Doğrulama Protokolü</h2>
+        <span class="badge badge-neutral">Uygulama Kontrolü</span>
+      </div>
+      <div class="check-list" id="stepList">
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s1"><span><span class="check-title">Adım 1.1: Sayaç panosu ana sigorta, kolon kesiti ve 300 mA selektif RCD kontrol edildi</span><span class="check-desc">Bodrum/kat holü sayaç tablosunda daire çıkışı gözle ve etiketle teyit edildi.</span></span></label>
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s2"><span><span class="check-title">Adım 1.2: Daire sigorta kutusu kapağı söküldü, B10/B16/C16 sayısı ve 30 mA RCD tipi okundu</span><span class="check-desc">A Tipi vs AC Tipi sembolü, marka ve kesit yazıları (TSE, HAR, H07V-U / H07Z1-U) incelendi.</span></span></label>
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s3"><span><span class="check-title">Adım 1.3: Nötr barası mavi kablo sayısı ile aktif sigorta sayısı karşılaştırıldı</span><span class="check-desc">Ortak nötr veya renk kodu ihlali (sarı-yeşil/mavi faz kullanımı) arandı.</span></span></label>
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s4"><span><span class="check-title">Adım 2.1: Fırın ve tezgah üstü prizler bağımsız linye yük testinden geçti</span><span class="check-desc">Fırın sigortası indirildiğinde tezgah prizindeki su ısıtıcısı çalışmaya devam etti.</span></span></label>
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s5"><span><span class="check-title">Adım 2.2: Bulaşık, çamaşır, kurutma, buzdolabı, kombi ve klimalar ayrı sigortalarla doğrulandı</span><span class="check-desc">Her yüksek güçlü cihaz kendi bağımsız linyesinden besleniyor.</span></span></label>
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s6"><span><span class="check-title">Adım 3.1: Mutfak ve banyo prizlerinde Faz-Nötr, Faz-Toprak ve Nötr-Toprak ölçüldü</span><span class="check-desc">Değerler yukarıdaki ölçüm tablosuna işlenerek sıfırlama şüphesi analiz edildi.</span></span></label>
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s7"><span><span class="check-title">Adım 3.2: Priz test cihazı ile 30 mA RCD açma testi yapıldı</span><span class="check-desc">Atmayan prizde kapak sökülüp klemens köprüsü (sıfırlama) gözle kontrol edildi.</span></span></label>
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s8"><span><span class="check-title">Adım 3.3: Banyo Zon 0/1/2 (küvet/duş sınırından 60 cm) ve IP44/eşpotansiyel kontrol edildi</span><span class="check-desc">Zon 0/1/2 içinde 230V priz yok; dışındaki priz kapaklı IP44 ve 30 mA korumalı.</span></span></label>
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s9"><span><span class="check-title">Adım 4.1: Bir buat veya priz kasasında kablolar hafifçe çekilerek boru içi hareket test edildi</span><span class="check-desc">Borusuz sıva altı kablolama veya %40 doluluk aşımı sıkışması arandı.</span></span></label>
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s10"><span><span class="check-title">Adım 4.2: Asma tavan spot deliğinden tavan arası buat ve klemens durumu incelendi</span><span class="check-desc">Açıkta bantlı ek veya sarkmış gevşek kablo bulunmadığı teyit edildi.</span></span></label>
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s11"><span><span class="check-title">Adım 4.3: Kuvvetli (230V) ve zayıf akım (CAT6/TV/fiber) ayrımı kontrol edildi</span><span class="check-desc">Aynı boru veya buat içinden geçmedikleri gözlemlendi.</span></span></label>
+        <label class="check-item"><input type="checkbox" class="step-chk" data-id="s12"><span><span class="check-title">Adım 4.4: Topraklama (Ohm) ve Meger (500V DC MΩ) ölçüm raporu alındı</span><span class="check-desc">Yetkili elektrikçi ölçümü ile kayıt altına alındı.</span></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>4. Tespit Edilen Kusurlar ve Otomatik Risk Puanlaması</h2>
+        <span class="badge badge-a">Kat A: -35 (Tavan 45)</span>
+        <span class="badge badge-b">Kat B: -15</span>
+        <span class="badge badge-c">Kat C: -4</span>
+      </div>
+
+      <h3 style="margin:0 0 8px;font-size:13.5px;color:#991b1b;">Kategori A: Kritik / Geri Döndürülemez Kusurlar (Alım İptal Sebebi)</h3>
+      <div class="check-list" style="margin-bottom:16px;">
+        <label class="check-item defect-a"><input type="checkbox" class="defect-chk" data-cat="A" data-label="Ortak Nötr Kullanımı"><span><span class="check-title">Ortak Nötr Kullanımı</span><span class="check-desc">Farklı sigorta linyelerinin nötrleri duvar içinde birleştirilmiş (RCD tutmaz).</span></span></label>
+        <label class="check-item defect-a"><input type="checkbox" class="defect-chk" data-cat="A" data-label="Sıfırlama (Nötr-Toprak Köprülemesi)"><span><span class="check-title">Sıfırlama (Nötr-Toprak Köprülemesi)</span><span class="check-desc">Toprak hattı olmadığı için prizde/panoda nötr toprağa köprülenmiş (ölümcül risk).</span></span></label>
+        <label class="check-item defect-a"><input type="checkbox" class="defect-chk" data-cat="A" data-label="Borusuz (Doğrudan Sıva Altı) Kablolama"><span><span class="check-title">Borusuz (Doğrudan Sıva Altı) Kablolama</span><span class="check-desc">Kablolar borusuz olarak doğrudan harç/sıva içine gömülmüş.</span></span></label>
+        <label class="check-item defect-a"><input type="checkbox" class="defect-chk" data-cat="A" data-label="Kiriş/Kolon İçinden Tek Boru İle Mutfak Beslemesi"><span><span class="check-title">Kiriş/Kolon İçinden Tek Boru İle Mutfak Beslemesi</span><span class="check-desc">Tüm mutfak yükü tek 2.5 mm² hatta bağlı ve taşıyıcı elemandan geçiyor.</span></span></label>
+        <label class="check-item defect-a"><input type="checkbox" class="defect-chk" data-cat="A" data-label="CCA (Bakır Kaplı Alüminyum) Sahte Kablo"><span><span class="check-title">CCA (Bakır Kaplı Alüminyum) Sahte Kablo</span><span class="check-desc">Standart dışı alüminyum içli kablo tespit edildi.</span></span></label>
+        <label class="check-item defect-a"><input type="checkbox" class="defect-chk" data-cat="A" data-label="Bina Temel Topraklamasının Olmaması (>20 Ohm veya Boş Bara)"><span><span class="check-title">Bina Temel Topraklamasının Olmaması / Kritik Direnç (&gt;20 Ohm)</span><span class="check-desc">Ana panoda topraklama barası boş veya topraklama direnci 20 Ohm üzerinde.</span></span></label>
+        <label class="check-item defect-a"><input type="checkbox" class="defect-chk" data-cat="A" data-label="Banyo Zon 0/1/2 İçinde 230V Priz Bulunması"><span><span class="check-title">Banyo Zon 0/1/2 İçinde 230V Priz Bulunması (TS HD 60364-7-701)</span><span class="check-desc">Küvet/duş içinde veya 60 cm mesafesinde standart şebeke prizi var.</span></span></label>
+      </div>
+
+      <h3 style="margin:0 0 8px;font-size:13.5px;color:#92400e;">Kategori B: Orta Dereceli / Maliyetli Kusurlar (Pazarlık ve Revizyon Gerekir)</h3>
+      <div class="check-list" style="margin-bottom:16px;">
+        <label class="check-item defect-b"><input type="checkbox" class="defect-chk" data-cat="B" data-label="Ana Kolon Kablosunun Yetersizliği (4 mm²)"><span><span class="check-title">Ana Kolon Kablosunun Yetersizliği (4 mm²)</span><span class="check-desc">Modern yükler için yetersiz; şafttan 6 mm² veya 10 mm² yeni kablo çekilmeli.</span></span></label>
+        <label class="check-item defect-b"><input type="checkbox" class="defect-chk" data-cat="B" data-label="Asma Tavan Üstü Dağınık Bantlı Ekler"><span><span class="check-title">Asma Tavan Üstü Dağınık Ekler</span><span class="check-desc">Buat/Wago klemens kullanılmadan açıkta bantlı ek yapılmış.</span></span></label>
+        <label class="check-item defect-b"><input type="checkbox" class="defect-chk" data-cat="B" data-label="30 mA RCD Eksikliği, Arızası veya AC Tipi Riski"><span><span class="check-title">30 mA RCD Eksikliği, Arızası veya İnverter Yükte AC Tipi Kullanımı</span><span class="check-desc">Daire panosunda A Tipi 30 mA RCD revizyonu gerekiyor.</span></span></label>
+        <label class="check-item defect-b"><input type="checkbox" class="defect-chk" data-cat="B" data-label="300 mA Yangın Koruma RCD Eksikliği"><span><span class="check-title">300 mA Yangın Koruma RCD Eksikliği</span><span class="check-desc">Sayaç panosunda selektif 300 mA röle bulunmuyor.</span></span></label>
+        <label class="check-item defect-b"><input type="checkbox" class="defect-chk" data-cat="B" data-label="Islak Hacim IP44 Kapak veya Eşpotansiyel Eksikliği"><span><span class="check-title">Islak Hacim IP44 Kapak veya Eşpotansiyel Eksikliği</span><span class="check-desc">Zon 2 dışındaki banyo prizinde kapaksız IP20 priz kullanılmış.</span></span></label>
+        <label class="check-item defect-b"><input type="checkbox" class="defect-chk" data-cat="B" data-label="Kablo Renk Kodu İhlali (TS HD 308 S2)"><span><span class="check-title">Kablo Renk Kodu İhlali (TS HD 308 S2)</span><span class="check-desc">Sarı-yeşil veya mavi iletken faz olarak bağlanmış.</span></span></label>
+      </div>
+
+      <h3 style="margin:0 0 8px;font-size:13.5px;color:#1e40af;">Kategori C: Hafif / Kolay Düzeltilebilir Kusurlar</h3>
+      <div class="check-list">
+        <label class="check-item defect-c"><input type="checkbox" class="defect-chk" data-cat="C" data-label="Sigorta Amper Uyumsuzluğu (1.5 mm² hatta 16A/25A)"><span><span class="check-title">Sigorta Amper Uyumsuzluğu</span><span class="check-desc">1.5 mm² aydınlatma hattına 16A veya 25A sigorta takılmış (B10 ile değişmeli).</span></span></label>
+        <label class="check-item defect-c"><input type="checkbox" class="defect-chk" data-cat="C" data-label="Pano Sigorta Etiketleme Eksikliği"><span><span class="check-title">Pano Etiketleme Eksikliği</span><span class="check-desc">Hangi sigortanın hangi oda/cihaza ait olduğu yazmıyor.</span></span></label>
+        <label class="check-item defect-c"><input type="checkbox" class="defect-chk" data-cat="C" data-label="Gevşek Priz, Anahtar veya Klemens Bağlantıları"><span><span class="check-title">Gevşek Priz / Anahtar Mekanizmaları</span><span class="check-desc">Fiziksel montaj veya klemens sıkma revizyonu gerekiyor.</span></span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>5. Emlakçı / Müteahhit Yazılı Sorgulama Formu</h2>
+        <button type="button" class="secondary-light no-print" id="copyQuestionsBtn">Soruları WhatsApp İçin Kopyala</button>
+      </div>
+      <div class="check-list">
+        <label class="check-item"><input type="checkbox" class="q-chk" data-id="q1"><span><span class="check-title">1. Tadilat Detayı</span><span class="check-desc">Sadece dolap/fayans mı yenilendi, yoksa tüm sıva altı borular ve kablolar da yenilendi mi? Tadilat/borulama fotoğrafları var mı?</span></span></label>
+        <label class="check-item"><input type="checkbox" class="q-chk" data-id="q2"><span><span class="check-title">2. Bağımsız Linyeler</span><span class="check-desc">Fırın, ocak, bulaşık makinesi, buzdolabı, tezgah prizleri, çamaşır ve kurutma makineleri ayrı sigortalardan mı besleniyor?</span></span></label>
+        <label class="check-item"><input type="checkbox" class="q-chk" data-id="q3"><span><span class="check-title">3. Kablo ve Şalt Markası</span><span class="check-desc">Hangi marka kablo (Hes, Öznur, Prysmian, Nexans) ve hangi marka şalt malzemesi (Schneider, Siemens, Legrand, ABB) kullanıldı?</span></span></label>
+        <label class="check-item"><input type="checkbox" class="q-chk" data-id="q4"><span><span class="check-title">4. Topraklama, Proje ve İskan</span><span class="check-desc">Binanın temel topraklaması, onaylı elektrik uygulama projesi ve iskan (Yapı Kullanma İzin Belgesi) mevcut mu?</span></span></label>
+        <label class="check-item"><input type="checkbox" class="q-chk" data-id="q5"><span><span class="check-title">5. Abonelik Durumu</span><span class="check-desc">Daire bireysel mesken aboneliğinde mi, yoksa bina hala şantiye elektriği mi kullanıyor?</span></span></label>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label for="metaNotes">Saha Notları ve Elektrikçi Gözlemleri</label>
+        <textarea id="metaNotes" rows="3" placeholder="Fotoğraf referansları, usta yorumları veya ek bulguları buraya yazın..."></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>6. Hızlı Mevzuat Eşik Özeti (Saha Cep Tablosu)</h2>
+        <span class="badge badge-neutral">Referans</span>
+      </div>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>Parametre</th>
+            <th>Yasal / Standart Eşik</th>
+            <th>Saha Ekspertiz Notu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Aydınlatma Hattı</td>
+            <td>Linye min. 2.5 mm², sorti min. 1.5 mm², maks. 9 sorti, B10 (10A)</td>
+            <td>1.5 mm² linye varsa sigorta kesinlikle 10A üstü olamaz.</td>
+          </tr>
+          <tr>
+            <td>Priz ve Ocak/Fırın</td>
+            <td>Priz min. 2.5 mm², maks. 7 sorti, B16/C16; 7-9 kW ocak için cihaz etiketi esas</td>
+            <td>4 mm² / 16-20A evrensel değildir; 7-9 kW tek faz ocakta 6/10 mm² ve 32/40A gerekebilir.</td>
+          </tr>
+          <tr>
+            <td>Kolon ve EİT md. 18</td>
+            <td>Kolon yasal alt sınır 4 mm² (modern 3x6/10 mm²); kofrede 300 mA, kolonda 30 mA</td>
+            <td>300 mA yangın korumasıdır (insan koruması değil); tek sayaçlı yapıda kofre tesis edilmez.</td>
+          </tr>
+          <tr>
+            <td>30 mA RCD Testi</td>
+            <td>1xIΔn &lt; 300 ms, 5xIΔn &lt; 40 ms (TS EN 61008-1), inverter yükte A Tipi</td>
+            <td>Pano T butonu gerçek doğrulama değildir; kalibrasyonlu RCD test cihazı şarttır.</td>
+          </tr>
+          <tr>
+            <td>Topraklama (TT/TN/IT)</td>
+            <td>TT: RA x IΔn &lt;= 50V (ıslak 25V); TN: Zs çevrim empedansı şart</td>
+            <td>20 Ohm yasal kritik sınır değil saha pratiğidir (ideal &lt; 2, kabul 5-10 Ohm).</td>
+          </tr>
+          <tr>
+            <td>İzolasyon &amp; EV Şarj</td>
+            <td>Konut Meger min. 1 MΩ @ 500V DC (TS HD 60364-6); EV Şarj TS 13912</td>
+            <td>Normal multimetre Meger yerine geçmez; marka adı TSE/HAR sertifikası kanıtı değildir.</td>
+          </tr>
+          <tr>
+            <td>Boru ve Banyo Zon</td>
+            <td>Boru doluluğu maks. %40; Zon 0/1/2 (60 cm) priz yasak</td>
+            <td>Zayıf akım (CAT6/TV) ile 230V aynı borudan geçemez.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Kopyalandı</div>
+
+  <script>
+    const LS_ID = 'saha_listesi_v32';
+    let gateState = { allowed: true, stamp: 'TEST_MODE_LOCATION_UNVERIFIED', distanceM: null, photoSha256: null };
+
+    function parseLatLon(raw) {
+      if (!raw || !raw.includes(',')) return null;
+      const parts = raw.split(',').map(s => Number(s.trim()));
+      if (parts.length !== 2 || Number.isNaN(parts[0]) || Number.isNaN(parts[1])) return null;
+      return parts;
+    }
+
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const toRad = d => d * Math.PI / 180;
+      const R = 6371000;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 100) / 100;
+    }
+
+    function updateGateUI() {
+      const mode = document.getElementById('gateMode').value;
+      const badge = document.getElementById('gateStampBadge');
+      const box = document.getElementById('gateAlert');
+      const uploadBox = document.getElementById('visionUploadBox');
+
+      if (mode === 'test_bypass') {
+        gateState.allowed = true;
+        gateState.stamp = 'TEST_MODE_LOCATION_UNVERIFIED';
+        badge.textContent = gateState.stamp;
+        badge.className = 'badge badge-b';
+        uploadBox.classList.remove('gate-locked');
+        box.className = 'alert-strip visible alert-warn';
+        box.innerHTML = '<strong>Test Modu (test_bypass):</strong> Konum kilidi test için açık. Fotoğraf SHA-256 taraması aktif ancak çıktı saha konum onaylı sayılmaz.';
+        return;
+      }
+
+      if (gateState.stamp === 'FIELD_LOCATION_VERIFIED') {
+        badge.textContent = 'FIELD_LOCATION_VERIFIED (' + gateState.distanceM + ' m)';
+        badge.className = 'badge badge-neutral';
+        badge.style.background = '#dcfce7';
+        badge.style.color = '#166534';
+        uploadBox.classList.remove('gate-locked');
+      } else {
+        gateState.allowed = false;
+        badge.textContent = 'STRICT - KONUM KİLİTLİ';
+        badge.className = 'badge badge-a';
+        badge.style.background = '';
+        badge.style.color = '';
+        uploadBox.classList.add('gate-locked');
+        box.className = 'alert-strip visible alert-danger';
+        box.innerHTML = '<strong>Strict Mod Aktif:</strong> Adres ile cihaz konumu 100 m içinde eşleşmeden görsel kanıt yükleme kilitlidir.';
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function evaluateMeasurements() {
+      const warnings = [];
+      const fuse = Number(document.getElementById('mFuseCount').value || 0);
+      const neutral = Number(document.getElementById('mNeutralCount').value || 0);
+      const col = document.getElementById('mColumnCable').value;
+      const rcd300 = document.getElementById('mRcd300').value;
+      const rcd30 = document.getElementById('mRcd30Type').value;
+      const vne = document.getElementById('mVne').value;
+      const ohm = document.getElementById('mEarthOhm').value;
+      const meger = document.getElementById('mMeger').value;
+      const trip = document.getElementById('mRcdTrip').value;
+
+      if (fuse > 0 && neutral > 0 && fuse - neutral >= 2) {
+        warnings.push({ level: 'danger', text: 'Ortak nötr şüphesi: Aktif sigorta sayısı (' + fuse + ') nötr barasındaki mavi kablo sayısından (' + neutral + ') belirgin şekilde fazla.' });
+      }
+      if (col === '4mm2') {
+        warnings.push({ level: 'warn', text: 'Kolon kablosu 4 mm²: Yasal alt sınır olsa da modern ankastre/klima yükleri için yetersiz (Kategori B).' });
+      }
+      if (rcd300 === 'yok') {
+        warnings.push({ level: 'warn', text: 'Sayaç panosunda 300 mA yangın koruma RCD yok (Kategori B).' });
+      }
+      if (rcd30 === 'yok') {
+        warnings.push({ level: 'danger', text: 'Daire panosunda 30 mA hayat koruma RCD yok!' });
+      } else if (rcd30 === 'type_ac') {
+        warnings.push({ level: 'warn', text: '30 mA RCD AC Tipi: İnverter çamaşır/bulaşık/indüksiyon yüklerinde A Tipi önerilir.' });
+      }
+      if (vne !== '') {
+        const vneNum = Number(vne);
+        if (vneNum === 0) {
+          warnings.push({ level: 'warn', text: 'Nötr-Toprak tam 0.00V ölçüldü: Sıfırlama (köprü) şüphesi; RCD testi ve priz klemens kontrolü şart.' });
+        } else if (vneNum > 5) {
+          warnings.push({ level: 'danger', text: 'Nötr-Toprak gerilimi ' + vneNum + 'V (>5V): Nötr hattında temassızlık veya yük dengesizliği var.' });
+        }
+      }
+      const topo = document.getElementById('metaTopology').value;
+      const status = document.getElementById('metaStatus').value;
+      if (topo === 'TN') {
+        warnings.push({ level: 'warn', text: 'TN-S / TN-C-S sistem seçildi: Yalnızca toprak direnci ölçümü yetmez; hata çevrim empedansı (Zs) ve açma süresi doğrulanmalıdır.' });
+      } else if (topo === 'IT') {
+        warnings.push({ level: 'danger', text: 'IT sistem seçildi: Yalnızca toprak direnci yetmez; izolasyon izleme cihazı (IMD) doğrulaması ve uzman mühendis sevki gerekir.' });
+      }
+      if (status === 'gecici') {
+        warnings.push({ level: 'danger', text: 'Geçici / şantiye elektriği: Mesken aboneliği ve iskan teyidi alınmadan satın alma risklidir.' });
+      }
+      if (ohm !== '') {
+        const ohmNum = Number(ohm);
+        if (ohmNum > 20) {
+          warnings.push({ level: 'danger', text: 'Topraklama direnci ' + ohmNum + ' Ohm (>20 Ohm): Saha mühendisliği pratiğine göre kritik risk (yasal TT formülü RA x IΔn <= 50V ayrı değerlendirilir).' });
+        } else if (ohmNum > 10) {
+          warnings.push({ level: 'warn', text: 'Topraklama direnci ' + ohmNum + ' Ohm (>10 Ohm): Saha hedefinin (5-10 Ohm) üzerinde.' });
+        }
+      }
+      if (meger !== '' && Number(meger) < 1) {
+        warnings.push({ level: 'danger', text: 'Meger izolasyon direnci ' + meger + ' MΩ (<1 MΩ): Kablo yalıtımında arıza/nem var.' });
+      }
+      if (trip === 'button_only') {
+        warnings.push({ level: 'warn', text: 'Sadece pano T butonuna basıldı: Mekanik buton testi gerçek IΔn ve açma süresi (<300ms/<40ms) doğrulaması sayılmaz.' });
+      } else if (trip === 'fail') {
+        warnings.push({ level: 'danger', text: '30 mA RCD test cihazında atmadı: Röle arızalı veya prizde sıfırlama/toprak kopukluğu var.' });
+      }
+
+      const box = document.getElementById('liveAlerts');
+      if (warnings.length === 0) {
+        box.className = 'alert-strip';
+        box.innerHTML = '';
+      } else {
+        const hasDanger = warnings.some(w => w.level === 'danger');
+        box.className = 'alert-strip visible ' + (hasDanger ? 'alert-danger' : 'alert-warn');
+        box.innerHTML = '<strong>Canlı Ölçüm Uyarıları:</strong><ul style="margin:6px 0 0;padding-left:18px;">' +
+          warnings.map(w => '<li>' + w.text + '</li>').join('') + '</ul>';
+      }
+    }
+
+    function recalculate() {
+      let cA = 0, cB = 0, cC = 0;
+      document.querySelectorAll('.defect-chk').forEach(chk => {
+        const item = chk.closest('.check-item');
+        item.classList.toggle('checked', chk.checked);
+        if (chk.checked) {
+          if (chk.dataset.cat === 'A') cA++;
+          if (chk.dataset.cat === 'B') cB++;
+          if (chk.dataset.cat === 'C') cC++;
+        }
+      });
+
+      let score = 100 - (cA * 35) - (cB * 15) - (cC * 4);
+      if (cA > 0 && score > 45) score = 45;
+      if (score < 0) score = 0;
+
+      document.getElementById('scoreNum').textContent = score;
+      document.getElementById('countA').textContent = 'Kat A: ' + cA;
+      document.getElementById('countB').textContent = 'Kat B: ' + cB;
+      document.getElementById('countC').textContent = 'Kat C: ' + cC;
+
+      const pill = document.getElementById('statusPill');
+      if (cA > 0 || score < 50) {
+        pill.textContent = 'RİSKLİ - UZAK DURULMALI';
+        pill.className = 'status-pill status-danger';
+      } else if (score < 80) {
+        pill.textContent = 'REVİZYON ŞART';
+        pill.className = 'status-pill status-warn';
+      } else {
+        pill.textContent = 'GÜVENLİ';
+        pill.className = 'status-pill status-safe';
+      }
+
+      const totalSteps = document.querySelectorAll('.step-chk').length;
+      const doneSteps = document.querySelectorAll('.step-chk:checked').length;
+      document.getElementById('stepProgress').textContent = 'Saha Adımları: ' + doneSteps + '/' + totalSteps;
+
+      evaluateMeasurements();
+      saveState();
+    }
+
+    function saveState() {
+      const state = { inputs: {}, checks: {} };
+      document.querySelectorAll('input[type="text"], input[type="number"], input[type="date"], select, textarea').forEach(el => {
+        state.inputs[el.id] = el.value;
+      });
+      document.querySelectorAll('input[type="checkbox"]').forEach((chk, idx) => {
+        const key = chk.dataset.id || ('d_' + idx);
+        state.checks[key] = chk.checked;
+      });
+      try { localStorage.setItem(LS_ID, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_ID);
+        if (!raw) return;
+        const state = JSON.parse(raw);
+        Object.entries(state.inputs || {}).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) el.value = val;
+        });
+        document.querySelectorAll('input[type="checkbox"]').forEach((chk, idx) => {
+          const key = chk.dataset.id || ('d_' + idx);
+          if (state.checks && key in state.checks) chk.checked = Boolean(state.checks[key]);
+        });
+      } catch (e) {}
+    }
+
+    function buildMarkdownReport() {
+      const score = document.getElementById('scoreNum').textContent;
+      const status = document.getElementById('statusPill').textContent;
+      const addr = document.getElementById('metaAddress').value || 'Belirtilmedi';
+      const age = document.getElementById('metaAge').value || 'Belirtilmedi';
+      const date = document.getElementById('metaDate').value || new Date().toISOString().slice(0, 10);
+
+      const getDefects = cat => Array.from(document.querySelectorAll('.defect-chk[data-cat="' + cat + '"]:checked')).map(c => '- ' + c.dataset.label);
+      const dA = getDefects('A'), dB = getDefects('B'), dC = getDefects('C');
+
+      const lines = [
+        '# Konut Elektrik Tesisatı Saha Ekspertiz Özeti',
+        '- Daire / Adres: ' + addr,
+        '- Bina Yaşı / Tadilat: ' + age,
+        '- Denetim Tarihi: ' + date,
+        '- **GENEL RİSK SKORU:** ' + score + ' / 100 (' + status + ')',
+        '',
+        '## Ölçüm ve Pano Verileri',
+        '- Sayaç Ana Sigorta: ' + (document.getElementById('mMainFuse').value || '-') + ' A',
+        '- Kolon Kablosu: ' + (document.getElementById('mColumnCable').value || '-'),
+        '- 300 mA Selektif RCD: ' + (document.getElementById('mRcd300').value || '-'),
+        '- Daire Sigorta / Nötr Barası: ' + (document.getElementById('mFuseCount').value || '-') + ' / ' + (document.getElementById('mNeutralCount').value || '-'),
+        '- 30 mA RCD Tipi / Testi: ' + (document.getElementById('mRcd30Type').value || '-') + ' / ' + (document.getElementById('mRcdTrip').value || '-'),
+        '- Voltaj (F-N / F-T / N-T): ' + (document.getElementById('mVln').value || '-') + 'V / ' + (document.getElementById('mVle').value || '-') + 'V / ' + (document.getElementById('mVne').value || '-') + 'V',
+        '- Topraklama / Meger: ' + (document.getElementById('mEarthOhm').value || '-') + ' Ohm / ' + (document.getElementById('mMeger').value || '-') + ' MΩ',
+        '',
+        '## Tespit Edilen Kusurlar',
+        '### Kategori A (Kritik)',
+        ...(dA.length ? dA : ['- Tespit edilmedi']),
+        '### Kategori B (Orta / Maliyetli)',
+        ...(dB.length ? dB : ['- Tespit edilmedi']),
+        '### Kategori C (Hafif)',
+        ...(dC.length ? dC : ['- Tespit edilmedi']),
+        '',
+        '## Saha Notları',
+        document.getElementById('metaNotes').value || '-'
+      ];
+      return lines.join('\n');
+    }
+
+    document.getElementById('copyReportBtn').addEventListener('click', () => {
+      const md = buildMarkdownReport();
+      navigator.clipboard.writeText(md).then(() => showToast('Markdown ekspertiz raporu kopyalandı'));
+    });
+
+    document.getElementById('copyPluginJsonBtn').addEventListener('click', () => {
+      const decl = parseLatLon(document.getElementById('declCoords').value);
+      const dev = parseLatLon(document.getElementById('devCoords').value);
+      const payload = {
+        session: {
+          declared_address: document.getElementById('metaAddress').value || 'Belirtilmedi',
+          earthing_system: document.getElementById('metaTopology').value,
+          installation_status: document.getElementById('metaStatus').value,
+          supply_phase: '1F_230V'
+        },
+        location: {
+          geofence_mode: document.getElementById('gateMode').value,
+          declared_lat: decl ? decl[0] : null,
+          declared_lon: decl ? decl[1] : null,
+          device_lat: dev ? dev[0] : null,
+          device_lon: dev ? dev[1] : null,
+          radius_m: 100
+        },
+        vision_findings: {
+          rcd_30ma_type: document.getElementById('mRcd30Type').value || 'unreadable',
+          active_fuse_count: document.getElementById('mFuseCount').value ? Number(document.getElementById('mFuseCount').value) : null,
+          neutral_bar_blue_wire_count: document.getElementById('mNeutralCount').value ? Number(document.getElementById('mNeutralCount').value) : null,
+          photo_sha256: gateState.photoSha256
+        },
+        measurements: {
+          earth_resistance_ohm: document.getElementById('mEarthOhm').value ? Number(document.getElementById('mEarthOhm').value) : null,
+          meger_insulation_mohm: document.getElementById('mMeger').value ? Number(document.getElementById('mMeger').value) : null,
+          rcd_test_result: document.getElementById('mRcdTrip').value || null
+        }
+      };
+      navigator.clipboard.writeText(JSON.stringify(payload, null, 2)).then(() => showToast('MCP / CLI Plugin JSON kopyalandı'));
+    });
+
+    document.getElementById('getGpsBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) { showToast('Tarayıcı GPS desteklemiyor'); return; }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          document.getElementById('devCoords').value = pos.coords.latitude.toFixed(6) + ', ' + pos.coords.longitude.toFixed(6);
+          showToast('Cihaz GPS konumu alındı');
+        },
+        () => showToast('GPS izni reddedildi veya alınamadı')
+      );
+    });
+
+    document.getElementById('verifyGateBtn').addEventListener('click', () => {
+      const mode = document.getElementById('gateMode').value;
+      const box = document.getElementById('gateAlert');
+      if (mode === 'test_bypass') { updateGateUI(); showToast('Test modu check-in aktif'); return; }
+      const decl = parseLatLon(document.getElementById('declCoords').value);
+      const dev = parseLatLon(document.getElementById('devCoords').value);
+      if (!decl || !dev) {
+        box.className = 'alert-strip visible alert-danger';
+        box.innerHTML = '<strong>MISSING_COORDINATES:</strong> Strict modda adres ve cihaz koordinatları (enlem, boylam) girilmelidir.';
+        return;
+      }
+      const dist = haversineMeters(decl[0], decl[1], dev[0], dev[1]);
+      gateState.distanceM = dist;
+      if (dist > 100) {
+        gateState.allowed = false;
+        gateState.stamp = 'LOCATION_MISMATCH_BLOCKED';
+        updateGateUI();
+        box.className = 'alert-strip visible alert-danger';
+        box.innerHTML = '<strong>LOCATION_MISMATCH:</strong> Cihaz beyan edilen adresten ' + dist + ' m uzakta (limit 100 m). Görsel tarama kilitlendi.';
+      } else {
+        gateState.allowed = true;
+        gateState.stamp = 'FIELD_LOCATION_VERIFIED';
+        updateGateUI();
+        box.className = 'alert-strip visible alert-warn';
+        box.style.background = '#dcfce7';
+        box.style.color = '#166534';
+        box.style.borderColor = '#bbf7d0';
+        box.innerHTML = '<strong>FIELD_LOCATION_VERIFIED:</strong> Konum doğrulandı (' + dist + ' m <= 100 m). 30 dakikalık bodrum/pano çekim bileti açıldı.';
+      }
+    });
+
+    document.getElementById('gateMode').addEventListener('change', () => {
+      gateState.stamp = document.getElementById('gateMode').value === 'strict' ? 'STRICT_LOCKED' : 'TEST_MODE_LOCATION_UNVERIFIED';
+      updateGateUI();
+    });
+
+    document.getElementById('panelPhotoInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      const digest = await crypto.subtle.digest('SHA-256', buf);
+      const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+      gateState.photoSha256 = hex;
+      document.getElementById('photoHashBox').textContent = file.name + ' | SHA-256: ' + hex;
+      showToast('Fotoğraf SHA-256 özeti hesaplandı');
+    });
+
+    document.getElementById('copyQuestionsBtn').addEventListener('click', () => {
+      const text = [
+        'Merhaba, dairenin elektrik tesisatı ile ilgili aşağıdaki 5 konuyu yazılı teyit edebilir misiniz?',
+        '1. Yapılan tadilatta sadece dolap/fayans mı yenilendi, yoksa tüm sıva altı borular ve kablolar da yenilendi mi? Borulama fotoğrafları mevcut mu?',
+        '2. Fırın, ocak, bulaşık makinesi, buzdolabı, tezgah prizleri, çamaşır ve kurutma makineleri sigorta kutusundan ayrı ayrı hatlarla mı besleniyor?',
+        '3. Tesisatta hangi marka kablo (Hes, Öznur, Prysmian, Nexans vb.) ve hangi marka şalt malzemesi (Schneider, Siemens, Legrand, ABB vb.) kullanıldı?',
+        '4. Binanın temel topraklaması, onaylı elektrik uygulama projesi ve iskan belgesi mevcut mu?',
+        '5. Daire bireysel mesken aboneliğinde mi, yoksa bina hala şantiye elektriği mi kullanıyor?'
+      ].join('\n');
+      navigator.clipboard.writeText(text).then(() => showToast('5 soru WhatsApp için kopyalandı'));
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (!confirm('Tüm işaretler ve girilen ölçümler sıfırlansın mı?')) return;
+      localStorage.removeItem(LS_ID);
+      document.querySelectorAll('input[type="text"], input[type="number"], input[type="date"], select, textarea').forEach(el => el.value = '');
+      document.querySelectorAll('input[type="checkbox"]').forEach(chk => chk.checked = false);
+      recalculate();
+      showToast('Form sıfırlandı');
+    });
+
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('input', recalculate);
+      el.addEventListener('change', recalculate);
+    });
+
+    loadState();
+    if (!document.getElementById('metaDate').value) {
+      document.getElementById('metaDate').value = new Date().toISOString().slice(0, 10);
+    }
+    updateGateUI();
+    recalculate();
+  </script>
+</body>
+</html>

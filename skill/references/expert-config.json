@@ -1,0 +1,84 @@
+{
+  "schema_version": "4.0.1",
+  "skill_name": "konut-elektrik-ekspertiz",
+  "protocol_id": "KEE-ITP-v1.0",
+  "role": {
+    "mode": "independent_technical_expert_review",
+    "is_court_appointed_expert": false,
+    "is_licensed_engineer_or_electrician": false,
+    "is_certification_body": false,
+    "allows_live_work_instruction": false,
+    "mandatory_disclaimer": "Bu çıktı Türkiye elektrik mevzuatı ve standartlarına göre hazırlanmış belgesel/teknik uzman görüşüdür; resmi mahkeme bilirkişi raporu, uygunluk sertifikası, tasarım onayı, hukuki/sigorta görüşü veya canlı çalışma yetkisi yerine geçmez."
+  },
+  "source_hierarchy": [
+    "resmi_mevzuat_eit_topraklama_bykhy",
+    "guncel_ts_hd_60364_ve_ts_en_61008_standartlari",
+    "taninmis_teknik_rehber_ve_emo_esaslari",
+    "uretici_teknik_veri_foyu_ve_cihaz_etiketi",
+    "kullanici_veya_satici_beyani_sifir_kanit"
+  ],
+  "context_axes_required_first": {
+    "earthing_system": ["TT", "TN-S", "TN-C-S", "IT", "unknown"],
+    "installation_status": ["yeni_tesis", "buyuk_tadilat", "mevcut_degismeyen", "onarim", "gecici_santiye", "unknown"],
+    "supply_phase": ["1F_230V", "3F_400V", "unknown"],
+    "zone_or_load": ["standart_konut", "banyo_islak_hacim", "mutfak_yuksek_guc", "ev_sarj_ts13912", "pv_gunez", "isi_pompasi", "motor_yuku"]
+  },
+  "evidence_tiers": {
+    "K1": { "label": "Kalibrasyonlu cihaz ölçümü / resmi rapor", "can_confirm_safe": true },
+    "K2": { "label": "Doğrudan görsel kanıt (pano/klemens/buat fotoğrafı)", "can_confirm_safe": "visible_only" },
+    "K3": { "label": "Dolaylı belirti / işlevsel gözlem", "can_confirm_safe": false },
+    "K4": { "label": "Satıcı / emlakçı sözlü beyanı", "can_confirm_safe": false }
+  },
+  "scoring": {
+    "base_score": 100,
+    "penalties": { "A": 35, "B": 15, "C": 4 },
+    "category_a_score_cap": 45,
+    "min_score": 0,
+    "hard_override": "Herhangi bir K1/K2 kanıtlı Kategori A bulgu yüksek puana rağmen GÜVENLİ kararını kesin bloke eder."
+  },
+  "decisions": [
+    "KARAR-1: GUVENLI",
+    "KARAR-2: REVIZYON_SART",
+    "KARAR-3: RISKLI_UZAK_DURULMALI",
+    "KARAR-4: VERI_YETERSIZ_ASKIDA",
+    "KARAR-5: ACIL_CAN_GUVENLIGI_MUDAHALESI",
+    "KARAR-6: KAPSAM_DISI_SEVK"
+  ],
+  "hard_negative_rules": [
+    "20_ohm_yasal_kritik_sinir_degil_saha_pratigidir",
+    "300ma_insan_korumasi_degil_yangin_korumasidir",
+    "rcd_mekanik_t_butonu_gercek_dogrulama_degildir",
+    "multimetre_faz_notr_olcumu_meger_izolasyon_testi_degildir",
+    "4mm2_16_20a_7_9kw_ocak_icin_evrensel_degildir_cihaz_etiketi_esastir",
+    "marka_adi_tse_har_sertifikasi_veya_cca_olmadigi_kaniti_degildir",
+    "risk_puani_kritik_bulguyu_gecersiz_kilamaz",
+    "tek_olcum_k1_paketini_tamamlamaz_toprak_meger_rcd_tn_zs_it_imd_esastir",
+    "string_durumlari_no_boolean_coerce_edilmez_unreadable_varsayilmaz",
+    "termal_hasar_ase_loose_baglantici_ayrir_tek_evet_birlestirilmez",
+    "ac_tipi_rcd_inverter_kaniti_olmasa_otomatik_b_degil_yuk_tipi_dogrulamasi_c_uretir",
+    "20_ohm_yasal_kritik_sinir_degil_saha_pratigidir_tt_formulu_tn_zs_it_imd_esastir"
+  ],
+  "k1_completeness": {
+    "tt_required": ["earth_resistance_ohm", "meger_insulation_mohm", "rcd_test_result"],
+    "tn_required": ["earth_resistance_ohm", "meger_insulation_mohm", "rcd_test_result", "loop_impedance_zs_ohm"],
+    "it_required": ["earth_resistance_ohm", "meger_insulation_mohm", "rcd_test_result", "imd_verified"],
+    "incomplete_clean_decision": "KARAR-4",
+    "incomplete_with_b": "KARAR-2 with K1 eksik"
+  },
+  "severity_rules": {
+    "thermal_damage": "A",
+    "loose_connection_only": "B",
+    "earth_over_20_ohm": "B/practice; TT formula and TN/IT Zs/IMD govern",
+    "type_ac_without_inverter_evidence": "C load verification; B only with inverter evidence"
+  },
+  "out_of_scope_referrals": [
+    { "domain": "canli_calisma_enerjili_mudahale", "referral": "Yetkili elektrikçi / enerji kesme zorunluluğu" },
+    { "domain": "yuksek_gerilim_og_trafo", "referral": "EMO YG İşletme Sorumlusu Elektrik Mühendisi" },
+    { "domain": "atex_patlayici_ortam", "referral": "ATEX / Ex-Proof sertifikalı uzman mühendis" },
+    { "domain": "medikal_mahal_grup1_grup2", "referral": "TS HD 60364-7-710 medikal tesisat uzmanı" },
+    { "domain": "pv_gunes_enerjisi_ve_isi_pompasi_tasarim", "referral": "SMM Elektrik Mühendisi proje onayı" },
+    { "domain": "ev_sarj_istasyonu_ts13912_resmi_muayene", "referral": "TS 13912 akredite muayene kuruluşu / SMM" },
+    { "domain": "yapisal_tasiyici_kiris_kolon_hasari", "referral": "İnşaat Mühendisi / Yapı Denetim" },
+    { "domain": "urun_tse_ce_sertifikasyonu", "referral": "TSE / akredite laboratuvar" }
+  ]
+}

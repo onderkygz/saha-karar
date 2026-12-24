@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saha Karar — Arayüz Tasarımı (2D Canvas)</title>
+<style>
+  :root {
+    --ink: #161d21;
+    --ink-2: #3b444b;
+    --muted: #667085;
+    --paper: #f4f2e9;
+    --board: #e8e5d9;
+    --white: #ffffff;
+    --acid: #ddfe52;
+    --line: #d5d1c3;
+    --blue: #2f6bff;
+    --red: #b42318;
+    --amber: #8a5a12;
+    --green: #17663a;
+    --yellow: #f2dfa8;
+    --gray: #ddd8cb;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(rgba(213, 209, 195, 0.45) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(213, 209, 195, 0.45) 1px, transparent 1px);
+    background-size: 28px 28px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1700px; margin: 0 auto; padding: 24px 20px 44px; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .brand-mark {
+    width: 46px; height: 46px; border-radius: 14px;
+    background: var(--acid); color: var(--ink);
+    display: grid; place-items: center;
+    font-weight: 800; letter-spacing: -0.06em;
+    border: 1px solid #b9dc3f;
+  }
+  .brand strong { display: block; line-height: 1.1; }
+  .brand span { display: block; font-size: 12px; color: var(--muted); }
+  .meta { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .meta strong { color: var(--ink); }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0 10px;
+  }
+  .btn {
+    border: 1px solid #bdb7a9;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .btn:hover { background: #f3f0e6; }
+  .btn.primary { background: var(--acid); border-color: #b9dc3f; }
+  .btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .hint {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .canvas-shell {
+    overflow: auto;
+    border: 1px solid #bdb7a9;
+    border-radius: 22px;
+    background: #d9d5c7;
+    box-shadow: 0 24px 60px rgba(22,29,33,0.18);
+    padding: 20px;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    max-width: 1560px;
+    height: auto;
+    margin: 0 auto;
+    background: #fffdf7;
+    border-radius: 10px;
+  }
+  canvas.zoomed {
+    width: 1900px;
+    max-width: none;
+  }
+  .note {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .note strong { color: var(--ink); }
+  details {
+    margin-top: 18px;
+    background: rgba(255,255,255,0.82);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  details p, details li { font-size: 13px; color: var(--ink-2); }
+  details ul { margin: 8px 0 0; padding-left: 20px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 10px 30px; }
+    .canvas-shell { padding: 10px; }
+    .hint { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand-mark" aria-hidden="true">SK</div>
+    <div class="brand">
+      <strong>Saha Karar</strong>
+      <span>Arayüz tasarımı · 2D canvas · müşteriye sunum örneği</span>
+    </div>
+    <div class="meta"><strong>Örnek veri</strong> · prototip · sertifika/uygunluk belgesi değil</div>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="Arayuz görünümü">
+    <button class="btn primary" type="button" data-view="all" aria-pressed="true">Üçünü gör</button>
+    <button class="btn" type="button" data-view="phone" aria-pressed="false">Telefon</button>
+    <button class="btn" type="button" data-view="tablet" aria-pressed="false">Tablet</button>
+    <button class="btn" type="button" data-view="desktop" aria-pressed="false">Masaüstü</button>
+    <button class="btn" type="button" id="zoom" aria-pressed="false">Büyüt</button>
+    <span class="hint">Canvas 2D ile çizildi; HTML kontrolsürer.</span>
+  </div>
+
+  <div class="canvas-shell" id="shell">
+    <canvas id="uiCanvas" width="1600" height="1100" aria-label="Saha Karar uygulamasının üç cihazda arayüz tasarım örneği. Telefon kapture, tablet plan–Saha, masaüstü karar/rapor."></canvas>
+  </div>
+
+  <div class="note">
+    <div><strong>Ana ilke:</strong> her cihaz birincil işi tek başına tamamlar. Cihaz devri/aktarım opsiyoneldir.</div>
+    <div><strong>Sınır:</strong> canlı uygulama değil; örnek veri; resmi uygunluk/sertifika iddiası yok.</div>
+  </div>
+
+  <details>
+    <summary>Metin görünümü / erişilebilir özet</summary>
+    <p>Bu arayüz örneği 2D canvas üzerinde çizilmiştir. Üç cihaz için tasarım gösterilir: telefon kapture, tablet plan–Saha ve masaüstü karar/rapor. Her ekran örnek veriyle çalışır.</p>
+    <ul>
+      <li>Telefon: yakın çekim, hızlı ışık/ses/ölçüm aksiyonları, kısa not, kaydet ve bu cihazda devam.</li>
+      <li>Tablet: plan kalemi ile saha gözleminin karşılaştırması; farklar teyit etiketli; kalem/metin/ölçüm; bu cihazda tamamla.</li>
+      <li>Masaüstü: VERİ YETERSİZ / K1 ölçüm şart; karar, K1 eksikliği ve 2 teyit; rapor dili, L2 ve PDF/Kopyala.</li>
+      <li>K1 eksikliğinde “GÜVENLİ” üretilmez; çıktı sertifika, resmî uygunluk belgesi veya canlı iş yetkisi değildir.</li>
+      <li>Cihaz devri zorunlu akışta değildir; istenirse ayrı/opsiyonel senaryodur.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById("uiCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = 1600;
+  const H = 1100;
+  let view = "all";
+
+  const INK = "#161d21";
+  const INK2 = "#3b444b";
+  const MUTED = "#667085";
+  const PAPER = "#fffdf7";
+  const ACID = "#ddfe52";
+  const LINE = "#d5d1c3";
+  const YELLOW = "#f2dfa8";
+  const GRAY = "#e6e1d4";
+  const BLUE = "#2f6bff";
+  const RED = "#b42318";
+  const GREEN = "#17663a";
+  const AMBER = "#8a5a12";
+  const FONT = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  const MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace';
+
+  function rounded(x, y, w, h, r) {
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(x, y, w, h, r);
+    } else {
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+  }
+
+  function fill(text, x, y, o = {}) {
+    const {
+      size = 20, weight = 400, color = INK, align = "left", baseline = "alphabetic",
+      family = FONT, spacing = 0
+    } = o;
+    ctx.save();
+    ctx.font = `${weight} ${size}px ${family}`;
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.textBaseline = baseline;
+    if ("letterSpacing" in ctx && spacing) {
+      try { ctx.letterSpacing = spacing + "px"; } catch (e) {}
+    }
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  function wrap(text, x, y, maxWidth, size = 20, lineHeight = 1.38, weight = 400, color = INK2) {
+    const words = String(text).split(/\s+/);
+    const lines = [];
+    let line = "";
+    ctx.save();
+    ctx.font = `${weight} ${size}px ${FONT}`;
+    for (const word of words) {
+      const test = line ? line + " " + word : word;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    ctx.restore();
+    let cy = y;
+    for (const l of lines) {
+      fill(l, x, cy, { size, weight, color });
+      cy += size * lineHeight;
+    }
+    return cy;
+  }
+
+  function shadow(on = true, blur = 24, y = 12) {
+    if (!on) return;
+    ctx.save();
+    ctx.shadowColor = "rgba(22,29,33,0.18)";
+    ctx.shadowBlur = blur;
+    ctx.shadowOffsetY = y;
+  }
+
+  function card(x, y, w, h, r = 18, fillColor = "#fff", stroke = LINE, sw = 1.5) {
+    shadow(true);
+    rounded(x, y, w, h, r);
+    ctx.fillStyle = fillColor;
+    ctx.fill();
+    ctx.restore();
+    rounded(x, y, w, h, r);
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = sw;
+    ctx.stroke();
+  }
+
+  function chip(text, x, y, o = {}) {
+    const {
+      fill = "#fff", stroke = "#bdb7a9", color = INK, size = 14, weight = 800, padX = 10, padY = 6
+    } = o;
+    ctx.save();
+    ctx.font = `${weight} ${size}px ${FONT}`;
+    const w = ctx.measureText(text).width + padX * 2;
+    const h = size * 1.55 + padY * 2;
+    rounded(x, y, w, h, 999);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+    fill(text, x + padX, y + padY + size * 1.15, { size, weight, color });
+    return w;
+  }
+
+  function button(text, x, y, w, h, o = {}) {
+    const {
+      primary = false, small = false, color = INK, bg = "#fff", stroke = "#bdb7a9"
+    } = o;
+    const size = small ? 14 : 17;
+    rounded(x, y, w, h, small ? 8 : 12);
+    ctx.fillStyle = primary ? ACID : bg;
+    ctx.fill();
+    ctx.strokeStyle = primary ? "#b9dc3f" : stroke;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    fill(text, x + w / 2, y + h / 2 + size * 0.35, {
+      size, weight: 800, color: primary ? INK : color, align: "center"
+    });
+  }
+
+  function deviceFrame(x, y, w, h, r = 28) {
+    shadow(true, 36, 18);
+    rounded(x, y, w, h, r);
+    ctx.fillStyle = "#1b2227";
+    ctx.fill();
+    ctx.restore();
+    rounded(x + 10, y + 10, w - 20, h - 20, r - 10);
+    ctx.fillStyle = "#0e1317";
+    ctx.fill();
+  }
+
+  function statusBar(x, y, w, dark = false) {
+    fill("09:41", x + 22, y + 28, { size: 12, weight: 700, color: dark ? "#cfd5da" : INK2, family: MONO });
+    fill("100%", x + w - 22, y + 28, { size: 12, weight: 700, color: dark ? "#cfd5da" : INK2, align: "right", family: MONO });
+    const signalX = x + w - 110;
+    const signalY = y + 20;
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = dark ? "#cfd5da" : INK2;
+      ctx.fillRect(signalX + i * 10, signalY + (3 - i) * 5, 7, 5 * i + 4);
+    }
+    ctx.strokeStyle = dark ? "#cfd5da" : INK2;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(signalX + 60, signalY + 10, 11, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = dark ? "#cfd5da" : INK2;
+    ctx.fillRect(signalX + 50, signalY + 12, 20, 12);
+  }
+
+  function phone(x, y, w, h) {
+    deviceFrame(x, y, w, h, 34);
+    const sx = x + 18, sy = y + 18, sw = w - 36, sh = h - 36;
+    rounded(sx, sy, sw, sh, 22);
+    ctx.fillStyle = PAPER;
+    ctx.fill();
+    statusBar(sx, sy, sw, false);
+
+    const pad = 22;
+    fillText("SAHA · KAPTURE", sx + pad, sy + 72, { size: 12, weight: 800, color: MUTED, family: MONO });
+    fill("Panoyu kaydet", sx + pad, sy + 112, { size: 28, weight: 800, color: INK });
+    chip("K1 eksik", sx + sw - pad - 104, sy + 76, { fill: YELLOW, stroke: "#e2c98d", color: AMBER, size: 13 });
+
+    // photo
+    const py = sy + 148, ph = 210;
+    rounded(sx + pad, py, sw - pad * 2, ph, 18);
+    ctx.fillStyle = "#e9e5d8";
+    ctx.fill();
+    ctx.strokeStyle = "#c9c3b4";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.save();
+    ctx.beginPath();
+    rounded(sx + pad, py, sw - pad * 2, ph, 18);
+    ctx.clip();
+    ctx.strokeStyle = "rgba(22,29,33,0.10)";
+    ctx.lineWidth = 1;
+    for (let i = -ph; i < sw; i += 26) {
+      ctx.beginPath(); ctx.moveTo(sx + pad + i, py); ctx.lineTo(sx + pad + i + ph, py + ph); ctx.stroke();
+    }
+    fill("YAKIN ÇEKİM", sx + sw / 2, py + ph / 2 + 8, { size: 14, weight: 800, color: "rgba(22,29,33,0.55)", align: "center", family: MONO });
+    ctx.restore();
+    fill("Fotoğraf al", sx + sw / 2, py + ph + 34, { size: 17, weight: 800, color: INK, align: "center" });
+
+    // quick actions
+    const qy = sy + 410;
+    const labels = ["Işık", "Ses notu", "Ölçüm"];
+    labels.forEach((label, i) => {
+      const bx = sx + pad + i * ((sw - pad * 2) / 3 - 10);
+      const bw = (sw - pad * 2) / 3 - 10;
+      rounded(bx, qy, bw, 64, 14);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+      ctx.strokeStyle = LINE;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      fill(label, bx + bw / 2, qy + 40, { size: 14, weight: 800, color: INK, align: "center" });
+    });
+
+    // note
+    const ny = sy + 500;
+    rounded(sx + pad, ny, sw - pad * 2, 92, 14);
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+    ctx.strokeStyle = LINE;
+    ctx.stroke();
+    fill("Metin sonraya", sx + pad + 16, ny + 28, { size: 12, weight: 800, color: MUTED, family: MONO });
+    wrap("Kısa not: “3. priz kısmen görünür”. Detay ve düzeltme bu cihazda da tamamlanabilir; başka cihaz isteğe bağlı.", sx + pad + 16, ny + 52, sw - pad * 2 - 32, 14, 1.35, 400, INK2);
+
+    // actions
+    button("Kaydet", sx + pad, sy + sh - 112, 118, 54, { small: true });
+    button("Bu cihazda devam", sx + pad + 130, sy + sh - 112, sw - pad * 2 - 130, 54, { primary: true, small: true });
+    fill("Opsiyonel: başka cihazla senkron/aktarım gerekli değil.", sx + pad, sy + sh - 58, { size: 12, weight: 500, color: MUTED });
+  }
+
+  function tablet(x, y, w, h) {
+    deviceFrame(x, y, w, h, 30);
+    const sx = x + 18, sy = y + 18, sw = w - 36, sh = h - 36;
+    rounded(sx, sy, sw, sh, 20);
+    ctx.fillStyle = PAPER;
+    ctx.fill();
+
+    // top bar
+    rounded(sx + 14, sy + 14, sw - 28, 54, 12);
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    fillText("Saha · Annotate · Tablet + kalem", sx + 30, sy + 49, { size: 13, weight: 700, color: INK2, family: MONO });
+    fill("Örnek Ev", sx + sw - 30, sy + 49, { size: 13, weight: 700, color: MUTED, align: "right", family: MONO });
+
+    const pad = 24;
+    fillText("PLAN–SAH A", sx + pad, sy + 100, { size: 12, weight: 800, color: MUTED, family: MONO });
+    fill("Plan kalemi vs saha", sx + pad, sy + 140, { size: 28, weight: 800, color: INK });
+    wrap("Otomatik “uygunluk” yok; fark + teyit.", sx + pad, sy + 174, sw - pad * 2, 15, 1.35, 400, INK2);
+    button("Kalemle işaretle", sx + sw - pad - 190, sy + 118, 190, 42, { small: true });
+
+    // plan + diff
+    const gy = sy + 210;
+    const gh = sh - gy - 250;
+    const pw = Math.round((sw - pad * 2 - 24) * 0.46);
+    rounded(sx + pad, gy, pw, gh, 16);
+    ctx.fillStyle = "#e9e5d8";
+    ctx.fill();
+    ctx.strokeStyle = "#c9c3b4";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    fillText("PLAN / SAYFA", sx + pad + 18, gy + 34, { size: 12, weight: 800, color: "rgba(22,29,33,0.55)", family: MONO });
+    ctx.save();
+    ctx.beginPath();
+    rounded(sx + pad, gy, pw, gh, 16);
+    ctx.clip();
+    ctx.strokeStyle = "rgba(22,29,33,0.10)";
+    ctx.lineWidth = 1;
+    for (let i = 0; i < pw; i += 32) {
+      ctx.beginPath(); ctx.moveTo(sx + pad + i, gy); ctx.lineTo(sx + pad + i, gy + gh); ctx.stroke();
+    }
+    for (let i = 0; i < gh; i += 32) {
+      ctx.beginPath(); ctx.moveTo(sx + pad, gy + i); ctx.lineTo(sx + pad + pw, gy + i); ctx.stroke();
+    }
+    // marker strokes
+    ctx.strokeStyle = BLUE;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(sx + pad + pw * 0.22, gy + gh * 0.28);
+    ctx.lineTo(sx + pad + pw * 0.58, gy + gh * 0.30);
+    ctx.lineTo(sx + pad + pw * 0.52, gy + gh * 0.62);
+    ctx.lineTo(sx + pad + pw * 0.78, gy + gh * 0.70);
+    ctx.stroke();
+    ctx.fillStyle = BLUE;
+    for (const [px, py] of [[0.28, 0.34], [0.62, 0.45], [0.68, 0.68]]) {
+      ctx.beginPath(); ctx.arc(sx + pad + pw * px, gy + gh * py, 7, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    const dx = sx + pad + pw + 24;
+    const dw = sw - pad * 2 - pw - 24;
+    const items = [
+      ["Priz grubu", "Plan: 4 · Saha: 3", "Teyit gerek", YELLOW, "#e2c98d", AMBER],
+      ["RCD tipi", "AC Tipi · inverter kanıtı yok", "Yük tipi", "#e7efff", "#c9d8ff", BLUE],
+      ["Toprak / pratik", "21 Ω · yasal kritik sınır değil", "Pratik/B", "#f3e8c9", "#e2c98d", AMBER]
+    ];
+    let iy = gy;
+    items.forEach(([title, desc, tag, bg, stroke, tagColor]) => {
+      rounded(dx, iy, dw, Math.min(128, gh - (iy - gy) - 12), 14);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      fill(title, dx + 16, iy + 34, { size: 18, weight: 800, color: INK });
+      wrap(desc, dx + 16, iy + 64, dw - 32, 14, 1.35, 400, INK2);
+      chip(tag, dx + dw - 142, iy + 22, { fill: "#fff", stroke, color: tagColor, size: 12 });
+      iy += Math.min(128, gh - (iy - gy) - 12) + 12;
+    });
+
+    // bottom action
+    button("Bu cihazda tamamla", sx + pad, sy + sh - 104, Math.min(360, sw - pad * 2), 58, { primary: true, small: true });
+    fill("Kalem/metin: işaretleme ve not. Kamera: stand/import/telefon.", sx + pad, sy + sh - 52, { size: 12, weight: 500, color: MUTED });
+  }
+
+  function desktop(x, y, w, h) {
+    // monitor bezel
+    shadow(true, 40, 24);
+    rounded(x, y, w, h, 26);
+    ctx.fillStyle = "#1b2227";
+    ctx.fill();
+    ctx.restore();
+    const sx = x + 18, sy = y + 18, sw = w - 36, sh = h - 36;
+    rounded(sx, sy, sw, sh, 18);
+    ctx.fillStyle = "#0e1317";
+    ctx.fill();
+
+    // stand
+    ctx.fillStyle = "#1b2227";
+    ctx.fillRect(x + w / 2 - 42, y + h - 4, 84, 34);
+    ctx.fillRect(x + w / 2 - 120, y + h + 30, 240, 14);
+    ctx.fillStyle = "#2b343b";
+    ctx.fillRect(x + w / 2 - 150, y + h + 42, 300, 10);
+
+    const pad = 26;
+    // top bar
+    rounded(sx + pad, sy + pad, sw - pad * 2, 52, 12);
+    ctx.fillStyle = "#161d21";
+    ctx.fill();
+    fill("Saha Karar · Örnek Ev · Rol: Eksper", sx + pad + 18, sy + pad + 34, { size: 14, weight: 800, color: "#fff", family: MONO });
+    chip("K1 eksik", sx + sw - pad - 118, sy + pad + 13, { fill: YELLOW, stroke: "#e2c98d", color: AMBER, size: 13 });
+
+    // sidebar
+    const sideW = 190;
+    rounded(sx + pad, sy + pad + 74, sideW, sh - pad * 2 - 74, 16);
+    ctx.fillStyle = "#1b2227";
+    ctx.fill();
+    fillText("WORKSPACE", sx + pad + 20, sy + pad + 112, { size: 12, weight: 800, color: "#9aa5ad", family: MONO });
+    ["Saha", "Plan–Saha", "Karar", "Raporlar", "Ayarlar"].forEach((label, i) => {
+      const yy = sy + pad + 144 + i * 48;
+      const active = label === "Karar";
+      if (active) {
+        rounded(sx + pad + 14, yy - 24, sideW - 28, 36, 10);
+        ctx.fillStyle = "#2a343b";
+        ctx.fill();
+      }
+      fill(label, sx + pad + 26, yy, { size: 15, weight: active ? 800 : 600, color: active ? "#fff" : "#b9c1c8" });
+    });
+
+    // main
+    const mx = sx + pad + sideW + 24;
+    const mw = sw - pad * 2 - sideW - 24;
+    const my = sy + pad + 74;
+    const mh = sh - pad * 2 - 74;
+    rounded(mx, my, mw, mh, 16);
+    ctx.fillStyle = PAPER;
+    ctx.fill();
+
+    fillText("KARAR / RAPOR", mx + 24, my + 44, { size: 12, weight: 800, color: MUTED, family: MONO });
+    fill("VERİ YETERSİZ", mx + 24, my + 88, { size: 32, weight: 800, color: INK });
+    fill("K1 ölçüm şart", mx + 24, my + 124, { size: 18, weight: 600, color: AMBER });
+    wrap("Örnek veri. Bu çıktı sertifika, resmî uygunluk belgesi veya canlı iş yetkisi değildir.", mx + 24, my + 154, mw - 48, 14, 1.35, 400, MUTED);
+
+    // tools
+    button("Rapor dili: Alıcı", mx + mw - 300, my + 42, 160, 40, { small: true });
+    button("L2", mx + mw - 128, my + 42, 58, 40, { small: true });
+    button("PDF / Kopyala", mx + mw - 64, my + 88, 64, 40, { primary: true, small: true });
+
+    // metrics
+    const metrics = [
+      ["Karar", "VERİ YETERSİZ", "K1 ölçüm şart"],
+      ["K1", "Eksik", "Meger, RCD, Zs"],
+      ["Farklar", "2 teyit", "Otomatik uygunluk yok"]
+    ];
+    metrics.forEach((m, i) => {
+      const bx = mx + 24 + i * ((mw - 48) / 3 - 12);
+      const bw = (mw - 48) / 3 - 12;
+      rounded(bx, my + 208, bw, 120, 14);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+      ctx.strokeStyle = LINE;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      fill(m[0], bx + 18, my + 242, { size: 12, weight: 800, color: MUTED, family: MONO });
+      fill(m[1], bx + 18, my + 282, { size: 20, weight: 800, color: INK });
+      wrap(m[2], bx + 18, my + 312, bw - 36, 14, 1.35, 400, INK2);
+    });
+
+    // mini table
+    const ty = my + 360;
+    rounded(mx + 24, ty, mw - 48, 190, 14);
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    fillText("PLAN–SHA A / SİT", mx + 44, ty + 34, { size: 12, weight: 800, color: MUTED, family: MONO });
+    ["Kalem", "Plan", "Saha", "Durum", "Teyit"].forEach((h, i) => {
+      const hx = mx + 44 + i * ((mw - 88) / 5);
+      fill(h, hx, ty + 72, { size: 13, weight: 800, color: INK2, family: MONO });
+    });
+    const rows = [
+      ["Priz grubu", "4", "3", "Fark", "Teyit"],
+      ["RCD tipi", "AC", "?", "Yük tipi", "Teyit"],
+      ["Toprak", "—", "21 Ω", "Pratik", "B"]
+    ];
+    rows.forEach((row, r) => {
+      const ry = ty + 116 + r * 34;
+      row.forEach((cell, i) => {
+        fill(cell, mx + 44 + i * ((mw - 88) / 5), ry, { size: 13, weight: 500, color: INK2 });
+      });
+    });
+
+    // footer
+    fill("Bu çıktı sertifika / resmî uygunluk / canlı iş yetkisi değildir.", mx + 24, sy + sh - 42, { size: 13, weight: 600, color: RED });
+  }
+
+  function drawBackground() {
+    ctx.fillStyle = "#d9d5c7";
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#f4f2e9";
+    ctx.fillRect(28, 20, W - 56, H - 40);
+    ctx.strokeStyle = "rgba(213,209,195,0.55)";
+    ctx.lineWidth = 1;
+    for (let x = 60; x < W - 30; x += 40) {
+      ctx.beginPath(); ctx.moveTo(x, 250); ctx.lineTo(x, H - 90); ctx.stroke();
+    }
+    for (let y = 250; y < H - 90; y += 40) {
+      ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(W - 30, y); ctx.stroke();
+    }
+  }
+
+  function drawHeader() {
+    shadow(true, 30, 14);
+    rounded(44, 34, W - 88, 184, 24);
+    ctx.fillStyle = ACID;
+    ctx.fill();
+    ctx.restore();
+    rounded(44, 34, W - 88, 184, 24);
+    ctx.strokeStyle = "#b9dc3f";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    fill("2D CANVAS · MÜŞTERİ SUNUM ÖRNEĞİ", 80, 90, { size: 14, weight: 800, color: INK2, family: MONO });
+    fill("Saha Karar", 80, 166, { size: 46, weight: 800, color: INK });
+    fill("Kanıtla, ölç, gerekçelendir. Her cihazda tek başına tamamlanabilir.", 80, 216, { size: 21, weight: 500, color: INK2 });
+    chip("Tek cihaz ana akış", W - 470, 96, { fill: "#fff", stroke: "#b9dc3f", color: INK, size: 15 });
+    chip("Cihaz devri opsiyonel", W - 280, 96, { fill: "#fff", stroke: "#b9dc3f", color: INK, size: 15 });
+    fill("Örnek veri · canlı uygulama değil · sertifika/uygunluk belgesi değil.", 80, 248, { size: 15, weight: 600, color: RED });
+  }
+
+  function drawShowcase() {
+    drawHeader();
+
+    // phone
+    phone(90, 270, 280, 590);
+    fillText("TELEFON / KAPTURE", 230, 910, { size: 14, weight: 800, color: INK, align: "center", family: MONO });
+    fillText("Tek cihazda tamamlanır", 230, 936, { size: 14, weight: 600, color: MUTED, align: "center" });
+
+    // tablet
+    tablet(450, 250, 420, 630);
+    fillText("TABLET / PLAN–SAH A", 660, 930, { size: 14, weight: 800, color: INK, align: "center", family: MONO });
+    fillText("Kalem/metin/plan markup", 660, 956, { size: 14, weight: 600, color: MUTED, align: "center" });
+
+    // desktop
+    desktop(940, 290, 610, 520);
+    fillText("MASAÜSTÜ / KARAR–RAPOR", 1245, 870, { size: 14, weight: 800, color: INK, align: "center", family: MONO });
+    fillText("Karşılaştır, düzelt, rapor", 1245, 896, { size: 14, weight: 600, color: MUTED, align: "center" });
+
+    // footer
+    rounded(90, 990, W - 180, 66, 16);
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    fillText("Ana ilke: tek cihazda birincil iş tamamlanır. Cihaz devri/aktarım zorunlu değil; opsiyonel ikinci senaryo.", 120, 1022, { size: 18, weight: 700, color: INK });
+    fill("Örnek veri · gerçek kullanıcı verisi yok · canlı iş/uygunluk belgesi değil.", 120, 1052, { size: 14, weight: 500, color: MUTED });
+  }
+
+  function drawFocus(kind) {
+    drawBackground();
+    fill("2D CANVAS · FOKUS", 80, 82, { size: 14, weight: 800, color: MUTED, family: MONO });
+    fill("Saha Karar", 80, 150, { size: 40, weight: 800, color: INK });
+    fill("Tek cihazda birincil iş tamamlanır. Cihaz devri/aktarım opsiyonel.", 80, 194, { size: 20, weight: 500, color: INK2 });
+    fill("Örnek veri · prototip · sertifika/uygunluk belgesi değil.", 80, 232, { size: 15, weight: 600, color: RED });
+
+    if (kind === "phone") {
+      phone(620, 280, 360, 760);
+      fillText("TELEFON / KAPTURE", 800, 1070, { size: 16, weight: 800, color: INK, align: "center", family: MONO });
+      fillText("Bu cihazda devam · opsiyonel aktarım", 800, 1100, { size: 14, weight: 600, color: MUTED, align: "center" });
+    } else if (kind === "tablet") {
+      tablet(520, 260, 560, 820);
+      fillText("TABLET / PLAN–SAH A", 800, 1110, { size: 16, weight: 800, color: INK, align: "center", family: MONO });
+    } else {
+      desktop(340, 250, 920, 640);
+      fillText("MASAÜSTÜ / KARAR–RAPOR", 800, 940, { size: 16, weight: 800, color: INK, align: "center", family: MONO });
+      fillText("Karşılaştır, düzelt, rapor", 800, 974, { size: 14, weight: 600, color: MUTED, align: "center" });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    if (view === "all") drawShowcase();
+    else drawFocus(view);
+  }
+
+  function setView(next) {
+    view = next;
+    document.querySelectorAll("[data-view]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.view === view));
+    });
+    draw();
+  }
+
+  document.querySelectorAll("[data-view]").forEach((btn) => {
+    btn.addEventListener("click", () => setView(btn.dataset.view));
+  });
+
+  const zoom = document.getElementById("zoom");
+  zoom.addEventListener("click", () => {
+    const zoomed = canvas.classList.toggle("zoomed");
+    zoom.setAttribute("aria-pressed", String(zoomed));
+    zoom.textContent = zoomed ? "Düzelt" : "Büyüt";
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>

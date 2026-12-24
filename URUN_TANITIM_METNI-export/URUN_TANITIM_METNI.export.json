@@ -1,0 +1,17 @@
+{
+  "source": "URUN_TANITIM_METNI.md",
+  "snapshot_sha256": "0764805cc1f9c27c85d7f443aee467e61031680e0035dc0ebdfff4dbf595682e",
+  "requested": [
+    "md"
+  ],
+  "unavailable": {},
+  "unavailable_codes": {},
+  "ok": true,
+  "outputs": {
+    "md": {
+      "path": "URUN_TANITIM_METNI.md",
+      "verified": true,
+      "images": 0
+    }
+  }
+}

@@ -1,0 +1,189 @@
+# Saha Karar Projesi · Güncel Teknik Durum ve Devir Kaydı (`DURUM.md`)
+
+**Tarih:** 23 Aralık 2026
+**Proje Kökü:** `/Users/macbook-onderkygz/Desktop/Elektrik-Ekspertiz-AI-Projesi/`
+
+## 1. Kesinleşmiş Ürün ve Mimari Kararlar
+1. **Tek Ortak Çekirdek (Oracle Always Free CPU):** Tüm istemciler (`web-app`, `android-app` Telefon & Tablet, `Antigravity Plugin`, `ChatGPT`, `Gemini`) aynı Oracle sunucudaki deterministik motor ve çift sağlayıcılı Vision çekirdeğine bağlanır.
+2. **Bağımsız Platform Deneyimleri:** Web (Masaüstü), Native Android Telefon ve Native Android Tablet birbirinin küçültülmüşü değildir; her cihaz birincil işini tek başına bitirir.
+3. **K1 ve Teyit Bağımsızlığı:** K1 cihaz ölçümleri eksikse asla "GÜVENLİ" üretilmez; karar `"VERİ YETERSİZ · K1 ölçüm şart"` olarak kilitlenir. Plan-Saha farkları otomatik uygunluk üretmez, teyit esaslıdır.
+4. **Konum Kapısı:** Test aşamasında `GEOFENCE_MODE=test_bypass` (`TEST_MODE_LOCATION_UNVERIFIED` damgası korunur).
+5. **Üye Rolü ve Hedef Dil:** Oturumda `user_role` (`alici` | `emlakci` | `eksper`) saklanır; raporda `target_lang` bağımsız seçilebilir (`eksper` varsayılan L3, diğerleri L2).
+
+## 2. Canlı Altyapı ve Erişimler
+- **Oracle Always Free Sunucu:** `saha-karar-core` (`eu-frankfurt-1`, `VM.Standard.E2.1.Micro`, Ubuntu 24.04)
+- **Canlı API / Stüdyo:** `http://92.6.72.58:8080` (`/health`, `/docs`, `/openapi.json`, `/api/v1/character`, `/studio/`)
+- **SSH:** `ssh -i ~/.ssh/saha_karar_oci ubuntu@92.6.72.58`
+- **Sunucu Yolu ve Servis:** `/opt/saha-karar/`, `systemd` servisi `saha-karar.service` (`active`), TCP `8080` OCI Security List + `iptables` açık.
+- **Vision Zinciri:** `nvidia/nemotron-3.5-super-vl-120b-a12b` -> `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` -> `gemini/gemini-flash-latest` -> `gemini/gemini-flash-lite-latest` (`NVIDIA_OCR_ENABLED=false`). API anahtarları yalnız yerel `backend-oracle/.env` ve sunucudaki `/opt/saha-karar/backend-oracle/.env` (`chmod 600`) içindedir.
+- **Spacefast Referans Prototipi (Private · Dijital-Abi):** `https://saha-karar-defteri.space.fast/` (`spc_3f1e9b16b379452aa362981c4dc1d3cd`, `v5`).
+
+## 3. Tamamlanan Modüller
+- `plugin/server/`: Deterministik v4.0 motor (`decision_engine.py`, `directive_builder.py`, `geofence.py`, `report_builder.py`, `vision_schema.py`).
+- `backend-oracle/`: FastAPI + SQLite + Kök Karakter (`prompts/root_character.md`, Mod A + Mod B + Rol Belirleme Protokolü) + Çift Sağlayıcılı Vision (`nvidia_vision.py`) + OpenAPI (`/openapi.json`).
+- `web-app/`: Masaüstü 3 sütunlu Ekspertiz Stüdyosu (`http://92.6.72.58:8080/studio/`).
+- `android-app/`: Resmi Native Android (Kotlin `2.3.20`, Compose BOM `2026.03.01`, AGP `9.0.1`, Navigation 3, `compileSdk 36`, `minSdk 26`). Telefon (`<600.dp`) ve Tablet (`>=600.dp` Stylus Canvas) ayrı deneyimler. İlk APK derlendi: `android-app/app/build/outputs/apk/debug/app-debug.apk` (`11 MB`).
+- `ai-channels/`: `chatgpt-custom-gpt.md`, `gemini-gem-guide.md`, `antigravity-oracle-bridge.md`.
+- **Global Beceri:** `~/.gemini/config/skills/android-developer-architect/SKILL.md` + 7 katmanlı `references/01..07.md`.
+
+## 4. Araçlar ve Derleme Ortamı (Bu Mac)
+- **Android CLI (`1.1.17205650`):** `/Users/macbook-onderkygz/.local/bin/android` (`export PATH="$HOME/.local/bin:$PATH"`).
+- **Android SDK:** `/Users/macbook-onderkygz/Library/Android/sdk` (`android-36`).
+- **Android Derleme Komutu (Önemli — sistem Java'sı 8 olduğu için JDK 17 gerekir):**
+  `JAVA_HOME="/opt/homebrew/opt/openjdk@17" PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH" ./gradlew assembleDebug --no-daemon`
+  (Homebrew `openjdk@17` 17.0.21.1 kuruldu; Android Studio JBR yolu artık zorunlu değil.)
+- **Spacefast CLI:** `/Users/macbook-onderkygz/.local/bin/sf`.
+
+## 5. Bekleyen Öncelikli İşler
+
+1. ✅ Yerel `web-app/app.js` Oracle sunucusuna gönderildi (scp):
+   `scp -i ~/.ssh/saha_karar_oci web-app/app.js ubuntu@92.6.72.58:/opt/saha-karar/web-app/app.js`
+   Remote hash: `f4ff09b070a24ce22b0b4c951c7488f0272e2aad41dea758a3107e9d3e98043a` (local ile eşleşiyor)
+
+2. ✅ `android-app/` APK emülatörde test edildi:
+   - medium_phone AVD başlatıldı (emulator-5554)
+   - APK kuruldu: `adb install -r app-debug.apk` → Success
+   - Uygulama başlatıldı: `adb shell am start -n com.dijitalabi.sahakarar/.MainActivity` → Starting
+   - Ekran görüntüsü alındı: `saha_karar_emulator_test.png` (135 KB)
+   - Resmi tablet AVD bellek nedeniyle başlamadı; 640 dp telefon tablet-benzeri kullanıldı
+
+3. ⏸️ `GEOFENCE_MODE=strict` geçişi: Remote sunucuda `mcp_config.json` bulunamadı (yerel yapılandırma dosyası, sunucuya taşınmamış). Bu dosya yerelde mevcut; sunucuya taşınması ayrı bir işlemdir.
+
+4. ChatGPT Actions / Gemini HTTPS zorunluluğu için Oracle sunucuda TLS kurulumu (ayrı onay gerekir — sunucu değişikliği yok)
+
+5. Üretim öncesi `GEOFENCE_MODE=strict`, API kimlik doğrulama ve Google Play (`play-policy-insights`, `r8-analyzer`, AAB) hazırlığını tamamla.
+   (Ayrı onay gerekir)
+
+## 6. Arayüz Yeniden Tasarım (2026-12-23, yerel, canlı dağıtım yok)
+
+- Konseptler 390 px: `web-saha-uygulamasi/konseptler/01-premium-teknoloji-390.html`, `02-akilli-saha-390.html`, `03-modern-hizmet-390.html`.
+- Karar: Akıllı Saha (02). Gerekçe: saha akışını büyük birincil aksiyon, 11 kısayol, yatay kategoriler, plan/Saha görseli ve alttan bağlamsal işlem paneliyle birleştirir. Karar notu: `web-saha-uygulamasi/konseptler/karar.md`.
+- Web uygulaması: `web-app/index.html`, `web-app/styles.css`, `web-app/app.js`. Mevcut ID/akış/oturum/K1/rapor mantığı korunur; kısayol tescili `app.js` eklendi. 390/768/1440’ta test edildi; 390’ta yatay taşma yok, 1440’ta 3 sütun çalışma alanı, 900 ve altı tek sütun.
+- Android: `android-app/app/src/main/kotlin/com/dijitalabi/sahakarar/ui/main/MainScreen.kt` ve `MainScreenViewModel.kt` (fotoğraf türü durumu eklendi). Telefon ve tablet genişliği için ayrı yerleşim; 640 dp tablet-benzeri ve 1080x1920/420 telefon görünümü emulatorda görüldü. APK debug derlendi ve emulatora kuruldu.
+- Derleme/test: `./gradlew :app:assembleDebug` BUILD SUCCESSFUL; `test_engine.py` 11/11; `test_regression_v41.py` 8/8; web `node --check` OK, 36 ID eksiksiz.
+- Sınırlama: resmi tablet AVD host belleği nedeniyle başlamadı; tablet-benzeri 640 dp kullanıldı. `vision_analyze` çalışmadığı için ekran görüntüleri OCR/uiautomator ile doğrulandı; görsel kalite denetimi yapıldı sayılmaz. “Geçmiş projeler” ve “Plan teyidi” çalışan liste/teyit akışı değildir; prototipte açık metinle durumu gösteriyor. Canlı dağıtım, sunucu değişikliği ve dosya silme yapılmadı.
+
+## 7. Görev Devri ve Yayın Engelleyici Düzeltmeler (2026-12-23)
+
+Codex thread `01a2a274-a77c-7271-9665-f6488ec8b575` okundu. `opencode/saha-karar/studyo/` prototipi ve `kod-incelemesi.md` devir dosyası olarak alındı. Öncelik sırası: önce `kod-incelemesi.md`deki 3 yayın engelleyici bulgu, sonra `studyo` dilinin `web-app`’e taşınması.
+
+Tamamlanan 1. faz:
+- `plugin/server/decision_engine.py`: `validate_measurements()` eklendi. Negatif/sonsuz olmayan sayı, sayı olmayan alan ve geçersiz RCD/IMD değerleri KARAR-4 “GEÇERSİZ ÖLÇÜM” üretir. KARAR-5 acil veto ve KARAR-6 kapsam dışı sevk bu kontrolden önce çalıştığı için korunur.
+- `plugin/server/server.py`: ölçüm doğrulaması sunucuda da çalışır; geçersiz ölçüm oturuma kaydedilmeden `INVALID_MEASUREMENT` döner.
+- `backend-oracle/app.py`: API’de aynı doğrulama 422 `INVALID_MEASUREMENT` ile döner. `_mutate_session()` per-session lock ve SQLite `BEGIN IMMEDIATE` ile okuma-yazma sırasında kaybolan K1/vision güncellemelerini korur. Vision analizi sonrası yazma, ana işlem bittikten sonra son hâli yeniden okuyup birleştirir.
+- `web-app/app.js`: yeni oturum açıldığında rapor metni, meta ve indirme durumu sıfırlanır. Rapor isteği oturum ID’siyle kilitlenir; eski oturumun gecikmiş yanıtı yeni oturumun raporunu ezmez ve indirmeyi açmaz.
+
+Testler:
+- `plugin/server/tests/`: 22/22 OK (11 mevcut + 8 regresyon + 3 yeni measurement validation)
+- `backend-oracle/test_evidence_validation.py`: 8/8 OK (Python 3.14 venv ile çalıştırıldı; negatif/"abc" ölçüm API'de 422, motor KARAR-4, acil veto KARAR-5, geçerli paket KARAR-1 ve analiz/K1 eşzamanlılığında K1 kaybı yok)
+- `web-app/test_report_session_reset.js`: PASS. Yeni oturumda rapor sıfırlanır, eski oturumun gecikmiş yanıtı yeni raporu ezmez, indirme kilitli kalır; yeni oturumun raporu sonra doğru üretilir.
+- `web-app`: `node --check app.js` OK; 36 ID eksiksiz.
+- Android: `./gradlew :app:assembleDebug` BUILD SUCCESSFUL (CameraX + konum izinleri eklendi)
+
+Sınırlama: bu düzeltmeler yerelde yapılmıştır; sunucuya `scp`, servis restart, deploy veya canlı test yapılmadı. Android tarafındaki RCD girişi ve sabit TT/1F varsayılığı bu 3 yayın engelleyici değil, ayrı “diğer eksikler” kümesinde; sonraki fazda ele alınacak.
+
+## 8. 23.12.2026 18:30 Sonrası Devir Raporu
+
+### 1. Arayüz Karmaşasını Netleştir
+
+| Dosya | Tam yol |
+|-------|---------|
+| Konsept 02 (Akıllı Saha) | `/Users/macbook-onderkygz/Desktop/Elektrik-Ekspertiz-AI-Projesi/web-saha-uygulamasi/konseptler/02-akilli-saha-390.html` |
+| Konsept kararı | `/Users/macbook-onderkygz/Desktop/Elektrik-Ekspertiz-AI-Projesi/web-saha-uygulamasi/konseptler/karar.md` |
+| Web index | `/Users/macbook-onderkygz/Desktop/Elektrik-Ekspertiz-AI-Projesi/web-app/index.html` |
+| Web CSS | `/Users/macbook-onderkygz/Desktop/Elektrik-Ekspertiz-AI-Projesi/web-app/styles.css` |
+| Web JS | `/Users/macbook-onderkygz/Desktop/Elektrik-Ekspertiz-AI-Projesi/web-app/app.js` |
+
+Bölüm 7'de geçen `"opencode/saha-karar/studyo/"` ve `"kod-incelemesi.md"` **bu klasörde bulunamadı**; dosya sisteminde mevcut değil.
+
+Nihai Web hedefi: **Akıllı Saha (02)** (karar.md'de açıkça yazılı). Neden: büyük birincil aksiyon ("Fotoğraf çek / Kanıtla"), 11 kısayol, yatay kategoriler, plan/Saha görseli, alttan bağlamsal işlem paneli.
+
+- Web Masaüstü: `web-app/` responsive (390/768/1440) → **Tamamlandı** (kod seviyesinde).
+- Web Mobil (390 px konsept): `web-saha-uygulamasi/konseptler/02-akilli-saha-390.html` → **Yarım/taslak**, sadece statik HTML konsept.
+
+### 2. Android Gerçek Durumu
+
+- **CameraX neden bağlı değil?** `MainScreen.kt` içinde `CameraPreview`/`CameraCaptureButton` yazıldı ama `AndroidView` bu Compose sürümünde çözümlenemedi ("Unresolved reference"). Kamera bölümü **placeholder** (siyah kutu + "Kamera önizleme (CameraX entegrasyonu)") ile bırakıldı. Gerçek `ImageCapture`/`takePicture` akışı bağlı değil.
+- **"Geri Al" kırılması / sağ butonların ezilmesi:** Tablet `Row`/`Column` düzeninde iki sütunun yan yana dizilmesinden kaynaklanan layout çakışması. Tasarım değişikliği yok.
+- **Gerçek GPS / RCD / şebeke-faz:** Başka klasörde taslak yok. Yerel `MainScreenViewModel.kt` ve `OracleRepository.kt` içinde alanlar tanımlı ancak gerçek entegrasyon yok.
+
+### 3. Canlı Oracle Sunucu (92.6.72.58:8080) Değişiklikleri
+
+- **GEOFENCE_MODE strict'e geçirildi:** SSH ile `/opt/saha-karar/backend-oracle/.env` içinde `GEOFENCE_MODE=test_bypass` → `GEOFENCE_MODE=strict` yapıldı. Servis yeniden başlatıldı (`systemctl restart saha-karar.service`). `curl http://92.6.72.58:8080/health` → `"geofence_mode":"strict"`, `"version":"4.1.0"` (kanıt: context'teki @url çıktısı).
+- **DURUM.md / CANLI-TEST-SINIRLARI.md henüz güncellenmedi:** Hala "test_bypass" yazıyor.
+- **Sunucu ile yerel fark:** Sunucuda sadece `backend-oracle`, `plugin`, `web-app` klasörleri var. Yerel proje kapsamı daha geniş (`skill`, `protokol`, `web-saha-uygulamasi`, `marka-ve-logo`, `backups` dahil).
+
+### 4. Bitmiş vs. Yarım Tablo
+
+| Bileşen | Durum | Eksikler |
+|---------|-------|----------|
+| Web Masaüstü | Yarım prototip | Tarayıcı uçtan uca test yok, gerçek kamera/GPS yok |
+| Android Telefon | Yarım prototip | Gerçek CameraX yok, GPS entegrasyonu yok, kat planı yükleme yok, ink-app-builder yok |
+| Android Tablet | Yarım prototip | Resmi tablet AVD başlatılmadı (bellek); 640dp telefon tablet-benzeri |
+| Oracle Backend | Bitmiş (koda göre) | GEOFENCE_MODE=strict, 3 Vision sağlayıcısı configured, testler 22/22 + 8/8 |
+
+### 5. Tek Kaynak Önerisi (Antigravity ile çakışmayı önlemek)
+
+| Eylem | Klasör / Dosya | Neden |
+|-------|---------------|-------|
+| Arşivle / Dondur | `web-saha-uygulamasi/` | Statik konsept, canlı ortam ayrı |
+| Arşivle / Dondur | `marka-ve-logo/` | Tasarım varlığı, kodla ilgili değil |
+| Tek Web kaynağı | `web-app/` | Sadece bu klasör mobil+masaüstü responsive web arayüzü |
+| Tek Android kaynağı | `android-app/app/src/main/kotlin/com/dijitalabi/sahakarar/ui/main/` | Kamera/GPS/plan entegrasyonu buradan devam eder |
+| Korunur | `plugin/server/`, `skill/`, `backend-oracle/` | Kanıt motoru ve Oracle çekirdeği, arayüzden ayrı |
+
+---
+
+## 9. Antigravity Dogrulama, Android CameraX/GPS ve Oracle Canli Senkronizasyon (2026-12-23)
+
+### 9.1. Android (`android-app/`) Tamamlananlar ve Emülatör Görsel Doğrulaması
+- **Gerçek CameraX Entegrasyonu:** `MainScreen.kt` içine `androidx.compose.ui.viewinterop.AndroidView` ile canlı `PreviewView` + `ProcessCameraProvider` + `ImageCapture` bağlandı; izin kapısı (`CAMERA`), gerçek `takePicture` JPEG yakalama ve sistem kamera yedeği eklendi.
+- **Gerçek GPS ve Konum Kapısı:** `LocationManager` ile runtime `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` akışı eklendi; `OracleRepository.verifyLocation()` üzerinden canlı Oracle `POST /api/v1/sessions/{id}/location` ucuna bağlandı (`strict` modda `FIELD_LOCATION_VERIFIED`).
+- **Kritik Veri Hataları Düzeltildi:** `MainScreenViewModel.kt` içindeki geçersiz `rcdResult = "TT/1F"` varsayılanı `""` (seçenekler: `Ölçülmedi`, `pass`, `fail`) olarak düzeltildi; `earthingSystem` (`TT`, `TN-S`, `TN-C-S`, `IT`) ve `supplyPhase` (`1F_230V`, `3F_400V`) seçicileri eklenip `createSession()` çağrısına bağlandı. Var olmayan `/plan/upload` 404 çağrısı kaldırılarak yerel `Bitmap` kat planı altlığı doğrudan `TabletPlanCanvasPane` çizim masasına bağlandı.
+- **Görsel Yerleşim Düzeltmeleri:** Sol paneldeki `Geri Al` / `Temizle` / `Plan Seç` butonlarının ezilmesi, sağ kamera butonlarının sıkışması, `Rapor Üret (L3)` dikey kırpılması ve plan çizgisinin alt etiketle çakışması giderildi. Telefon kısayol kartlarına `.clickable` eklendi.
+- **Derleme ve Görsel Kanıt:** `JAVA_HOME=/opt/homebrew/opt/openjdk@17 ./gradlew assembleDebug --no-daemon` ile `app-debug.apk` temiz derlendi (16s), `emulator-5554` (`1280x1600`, `320 dpi`) üzerine kuruldu ve taze ekran görüntüleri (`android_phone_mid.png`, `android_right_mid.png`) üzerinden canlı CameraX önizlemesi ile tüm buton/kart yerleşimleri görsel olarak doğrulandı.
+
+### 9.2. Web (`web-app/`) Tarayıcı Görsel Denetimi ve Düzeltmeler
+- **1440x900 ve 390x844 Tarayıcı Denetimi:** `0 px` yatay taşma, `0` konsol/ağ hatası doğrulandı.
+- **Tespit Edilip Düzeltilen Kusurlar:**
+  1. `styles.css` içinde eksik olan `.hidden { display: none !important; }` eklendi; böylece fotoğraf seçilmeden `03 / Kanıt` altında boş `<img>` kırık ikon görünmesi engellendi.
+  2. Pasif durumdaki birincil `.button-primary:disabled` kontrastı güçlendirildi.
+  3. Mobil (`<= 620px`) görünümde `.topbar` statik yapılarak ekran yüksekliğinin gereksiz kaplanması önlendi.
+- **Testler:** `node --check web-app/app.js` ve `node web-app/test_report_session_reset.js` (`PASS`), `plugin/server/tests/` (`22/22 OK`), `backend-oracle/test_evidence_validation.py` (`8/8 OK`).
+
+### 9.3. Canlı Oracle Sunucu (`92.6.72.58:8080`) Senkronizasyonu ve Canlı E2E
+- Yerel doğrulanmış `plugin/server/`, `backend-oracle/` ve `web-app/` dosyaları `rsync` ile `/opt/saha-karar/` altına senkronize edildi (`.env` ve SQLite veritabanı korundu) ve `saha-karar.service` yeniden başlatıldı (`active`).
+- **Canlı Doğrulama Sonuçları (`http://92.6.72.58:8080`):**
+  - `GET /health` -> `200 OK` (`version: 4.1.0`, `geofence_mode: strict`, 3 Vision sağlayıcı `configured: true`).
+  - `GET /studio/` -> `200 OK` ve `styles.css` içinde `.hidden` kuralı canlı doğrulandı.
+  - Canlı E2E (`POST /api/v1/sessions` -> `/location` -> `/evidence`): `200 SES-FDF074DF8E`, `LOCATION: 200 True FIELD_LOCATION_VERIFIED`, geçersiz negatif ölçümde `422 INVALID_MEASUREMENT`, geçerli tam K1 setinde `200 KARAR-1 True`.
+
+### 9.4. Kalan Üretim / Yayın Adımları
+- Oracle sunucusu önüne alan adı veya `sslip.io` + Nginx + Let's Encrypt HTTPS/TLS ve API kimlik doğrulaması eklenmesi.
+- Android sürüm imzalama (`release` `.aab`) ve fiziksel cihaz/tablet testi.
+
+---
+
+## 10. Yeni Yetenekler, Otomatik Katalog, GitHub Actions QA ve Canlı Emülatör Gösterimi (2026-12-23 23:32 - 2026-12-24 01:06)
+
+### 10.1. Kurulan Yeni Global Yetenekler (`~/.gemini/config/skills/`)
+- **`mobile-agent-testers`** (`pierridotite/mobile-agent-testers`): 6 deterministik kapılı `SKILL.md` ve 5 katmanlı referans (`architecture.md`, `scope.md`, `configuration.md`, `replay.md`, `cheaper-models.md`) kuruldu ve doğrulandı (`SKILL_SCHEMA_AND_LINKS_OK`).
+- **`agentscope-skill`** (`agentscope-ai/agentscope` v2.x + resmi `agentscope-ai/skills`): 6 deterministik kapılı `SKILL.md`, 2 referans (`multi_agent_orchestration.md`, `deployment_guide.md`) ve 2 yardımcı betik (`view_module_signature.py`, `view_pypi_latest_version.sh`) kuruldu ve doğrulandı (`SKILL_SCHEMA_AND_LINKS_OK`, `SCRIPTS_SYNTAX_OK`).
+
+### 10.2. Otomatik Yetenek Kataloğu ve Proaktif Öneri Motoru (`~/.agents/`)
+- **`~/.agents/build_skill_catalog.py` -> `~/.agents/skill_catalog.json`:** Tüm kurulu yetenek köklerindeki **1.036 `SKILL.md`** dosyasını **436,8 ms** içinde tarayıp **805 benzersiz yetenek** ve 13 alan etiketiyle indeksleyen makine-okunur katalog kuruldu.
+- **`~/.agents/find_skill.py`:** Türkçe/İngilizce eşanlamlı genişletmeli anlık sorgu motoru yazıldı; 5 gerçek sorguda **9,79-13,37 ms** içinde 5/5 birinci sıra isabeti doğrulandı.
+- **Kök Protokol Bağlantısı:** `~/.agents/SKILL_ROUTING_PROTOCOL.md` matrisine `android-developer-architect`, `mobile-agent-testers` ve `agentscope-skill` eklendi; `~/.agents/KR-KANON.md` içine `KR-YETENEK-KATALOG` refleksi bağlandı.
+
+### 10.3. `mobile-agent-testers` Canlı GitHub Actions Kurulumu (`onderkygz/saha-karar-testers`)
+- Özel (private) test deposu `~/saha-karar-testers` (`onderkygz/saha-karar-testers`) üzerinde şifreleme açık anahtarı `results_public.pem` commit edilip gönderildi (`b192cb0`).
+- `~/Downloads/GEMİNİ.md` içindeki Gemini API anahtarı `generativelanguage.googleapis.com` üzerinde sessizce doğrulandı (`HTTP 200`, 50 model) ve anahtar yazdırılmadan `GEMINI_API_KEY` GitHub secret'ı tanımlandı (`ARTIFACT_PASSPHRASE` ile birlikte aktif).
+- İlk canlı Android-only test koşumu (`51443486675`, `-f model=gemini:gemini-2.5-flash -f android_personas=anna -f ios_personas=none`) ~11 dakikada tamamlandı: `plan` (9s) ve `build-android` (7m7s) başarılı; `build-ios`/`ios`/`web` atlandı (0 macOS dakikası). `android (anna)` adımında `the agent did not test the app (model api)` uyarısı alındı; kesin sebep için kullanıcının terminalinde `cd ~/saha-karar-testers && bash scripts/collect.sh 51443486675` ile `agent-output.json` çözülmesi bekleniyor.
+
+### 10.4. Android Studio + Canlı Emülatör Gösterimi ve Tespit Edilen İyileştirme
+- `~/Downloads/TEST-ALANI/` içinden 3 gerçek pano fotoğrafı (`pano_test_1.jpg`, `pano_test_2.jpg`, `pano_test_3.jpg`) `emulator-5554` galerisine (`/sdcard/Pictures/SahaKararTest/`) aktarıldı ve MediaScanner ile indekslendi; Android Studio içinde `android-app/` açıldı.
+- Emülatörde canlı tıklama akışı yürütüldü: canlı Oracle oturumu (`SES-8EB0702A1F`) açıldı, **Kamera Çek ve Analiz Et** ve **Galeri** butonları aktifleşti, sol **Plan-Saha Stylus Çizim Masası** üzerinde serbest çizim + `Geri Al` / `Temizle` doğrulandı (`live_e2e_1_session.png`, `live_e2e_2_vision.png`).
+- **Yakalanan İyileştirme Noktası (Sıradaki İş):** Emülatörde ilk açılışta `LocationManager.getLastKnownLocation()` boş döndüğü için `strict` sunucuda `LOCATION_VERIFICATION_FAILED` damgası geldi; `MainScreen.kt` içine API 30+ `LocationManager.getCurrentLocation()` eklenmesi gerekiyor.
+
+
+

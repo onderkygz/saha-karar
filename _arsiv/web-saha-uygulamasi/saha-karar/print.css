@@ -1,0 +1,40 @@
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11.5pt !important;
+  }
+
+  .topbar,
+  .status-strip,
+  .qa-drawer,
+  .report-controls,
+  .capture-bar-mobile,
+  .no-print,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  .app-main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .view {
+    display: none !important;
+  }
+  #view-rapor {
+    display: block !important;
+  }
+
+  .report-paper {
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .card, .report-table tr {
+    break-inside: avoid;
+  }
+}

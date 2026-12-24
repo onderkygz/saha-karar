@@ -1,0 +1,17 @@
+{
+  "source": "WEB_TASARIM_KURULUS_ANALIZI.md",
+  "snapshot_sha256": "a76e032c1d253ddf31033edd93b1ce079e6d1b33d0095b461bc5ecaf7b6a220f",
+  "requested": [
+    "md"
+  ],
+  "unavailable": {},
+  "unavailable_codes": {},
+  "ok": true,
+  "outputs": {
+    "md": {
+      "path": "WEB_TASARIM_KURULUS_ANALIZI.md",
+      "verified": true,
+      "images": 0
+    }
+  }
+}

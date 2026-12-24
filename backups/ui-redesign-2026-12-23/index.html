@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · Masaüstü Ekspertiz Stüdyosu (Canlı Oracle Çekirdek)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="studio-topbar">
+    <div class="studio-brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="#161D21"/>
+          <path d="M12 42L32 58L52 42" stroke="#161D21" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="#161D21"/>
+          <path d="M33.5 29.5L28 36.5H32.5L30.5 42.5L36 35.5H31.5L33.5 29.5Z" fill="#DDFE52"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Saha Karar · Masaüstü Stüdyo</div>
+        <div class="brand-sub">Bağımsız Masaüstü İstemcisi · Canlı Oracle Çekirdek</div>
+      </div>
+    </div>
+
+    <div class="studio-controls">
+      <label class="inline-field">
+        <span>Sunucu</span>
+        <input id="apiBaseInput" type="url" value="" placeholder="http://92.6.72.58:8080">
+      </label>
+      <button type="button" id="checkHealthBtn" class="btn btn-dark btn-sm">Bağlantıyı doğrula</button>
+      <span id="healthBadge" class="badge badge-neutral">Kontrol ediliyor...</span>
+    </div>
+  </header>
+
+  <main class="studio-grid">
+    <!-- Sol Sütun: Oturum, Üye Rolü ve K1 Ölçüm Girişi -->
+    <section class="panel" aria-label="Oturum ve K1 ölçüm girişi">
+      <div class="panel-head">
+        <h2>1. Oturum ve Üye Rolü</h2>
+        <span id="sessionIdBadge" class="badge badge-neutral mono">Oturum yok</span>
+      </div>
+
+      <form id="sessionForm" class="stack">
+        <div class="field">
+          <label for="addrInput">Yapı / Daire Adresi</label>
+          <input id="addrInput" type="text" required value="İstanbul Kadıköy Caferağa Örnek Daire" placeholder="Adres girin">
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="roleSelect">Üye Rolü (user_role)</label>
+            <select id="roleSelect">
+              <option value="eksper">Eksper (Varsayılan L3)</option>
+              <option value="alici">Alıcı (Varsayılan L2)</option>
+              <option value="emlakci">Emlakçı (Varsayılan L2)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="facilitySelect">Tesis Sınıfı</label>
+            <select id="facilitySelect">
+              <option value="konut">Konut</option>
+              <option value="ticari">Ticari / İş Yeri</option>
+              <option value="endustriyel">Endüstriyel</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="earthingSelect">Şebeke Tipi</label>
+            <select id="earthingSelect">
+              <option value="TT">TT (Türkiye Konut)</option>
+              <option value="TN-S">TN-S</option>
+              <option value="TN-C-S">TN-C-S</option>
+              <option value="IT">IT</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="phaseSelect">Besleme Fazı</label>
+            <select id="phaseSelect">
+              <option value="1F_230V">Monofaze (1F 230V)</option>
+              <option value="3F_400V">Trifaze (3F 400V)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Canlı oturum başlat</button>
+      </form>
+
+      <div id="locationStampBox" class="notice notice-neutral" style="margin-top:12px;">
+        Oturum açıldığında konum kapısı damgası (`test_bypass` / `strict`) burada görünür.
+      </div>
+
+      <hr class="divider">
+
+      <div class="panel-head">
+        <h2>2. K1 Cihaz Ölçümleri</h2>
+        <span class="badge badge-info">Bağımsız K1</span>
+      </div>
+      <form id="k1Form" class="stack">
+        <div class="row-2">
+          <div class="field">
+            <label for="earthOhmInput">Topraklama (Ω)</label>
+            <input id="earthOhmInput" type="number" step="0.1" placeholder="Örn: 21">
+          </div>
+          <div class="field">
+            <label for="megerInput">Yalıtım / Meger (MΩ)</label>
+            <input id="megerInput" type="number" step="0.1" placeholder="Örn: 2.5">
+          </div>
+        </div>
+        <div class="field">
+          <label for="rcdTestSelect">30 mA RCD Açma Testi</label>
+          <select id="rcdTestSelect">
+            <option value="">Ölçülmedi (Eksik)</option>
+            <option value="pass">Geçti (Pass)</option>
+            <option value="fail">Kaldı / Açmadı (Fail)</option>
+          </select>
+        </div>
+        <button type="submit" id="saveK1Btn" class="btn btn-dark" disabled>K1 ölçümlerini değerlendir</button>
+      </form>
+    </section>
+
+    <!-- Orta Sütun: Gerçek Fotoğraf Yükleme, Canlı Vision K2 ve Bulgular -->
+    <section class="panel" aria-label="Canlı fotoğraf analizi ve bulgular">
+      <div class="panel-head">
+        <h2>3. Canlı Fotoğraf Analizi (K2 Vision)</h2>
+        <span id="visionModelBadge" class="badge badge-neutral mono">Hazır</span>
+      </div>
+
+      <div class="dropzone" id="photoDropzone">
+        <input id="photoFileInput" type="file" accept="image/*" class="sr-only">
+        <div class="row-between">
+          <div>
+            <strong>Sigorta Panosu / Priz / Buat Fotoğrafı Yükle</strong>
+            <div class="muted">Fotoğraf Oracle sunucuda SHA-256 ile damgalanır ve NVIDIA / Gemini Vision zinciriyle K2 şemasına çıkarılır.</div>
+          </div>
+          <div class="btn-row">
+            <select id="photoTypeSelect" aria-label="Fotoğraf türü">
+              <option value="pano">Sigorta Panosu</option>
+              <option value="priz">Priz / Anahtar</option>
+              <option value="sayac_kofre">Sayaç / Kofre</option>
+              <option value="banyo_islak_hacim">Banyo / Islak Hacim</option>
+              <option value="asma_tavan_buat">Asma Tavan / Buat</option>
+              <option value="endustriyel_pano_kompanzasyon">Endüstriyel Pano</option>
+            </select>
+            <label for="photoFileInput" class="btn btn-primary btn-sm" role="button" tabindex="0">Fotoğraf seç</label>
+          </div>
+        </div>
+      </div>
+
+      <div id="photoPreviewWrap" class="preview-box hidden">
+        <img id="photoPreviewImg" alt="Yüklenen saha fotoğrafı önizlemesi">
+        <div class="preview-meta">
+          <span id="photoFileName" class="mono"></span>
+          <button type="button" id="analyzeBtn" class="btn btn-primary btn-sm" disabled>Canlı AI ile analiz et</button>
+        </div>
+      </div>
+
+      <div id="visionStatusBox" class="notice notice-neutral" style="margin-top:12px;">
+        Önce soldan canlı oturum başlatın, ardından gerçek pano/priz fotoğrafı seçip analizi çalıştırın.
+      </div>
+
+      <div id="findingsSection" class="stack" style="margin-top:16px;">
+        <div class="panel-head">
+          <h3>Tespit Edilen Bulgular (Deterministik Motor)</h3>
+          <span id="findingsCountBadge" class="badge badge-neutral">0 bulgu</span>
+        </div>
+        <div id="findingsList" class="stack">
+          <p class="muted">Henüz değerlendirme yapılmadı.</p>
+        </div>
+
+        <details id="k2RawDetails" class="raw-details">
+          <summary>Ham K2 Görsel Çıkarım JSON ve Kör Noktalar</summary>
+          <pre id="k2RawPre" class="code-box">{}</pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- Sağ Sütun: Deterministik Karar + Mod B 3 Dilde AI Rapor -->
+    <section class="panel" aria-label="Karar ve 3 dilde rapor">
+      <div class="panel-head">
+        <h2>4. Karar ve 3 Dilde Rapor (Mod B)</h2>
+        <span id="decisionCodeBadge" class="badge badge-neutral">Bekliyor</span>
+      </div>
+
+      <div id="decisionSummaryCard" class="decision-card">
+        <div class="muted">Oturum ve kanıt yüklendiğinde deterministik karar (KARAR-1..6), skor ve K1 durumu burada kilitlenir.</div>
+      </div>
+
+      <div class="stack" style="margin-top:14px;">
+        <div class="row-2">
+          <div class="field">
+            <label for="targetLangSelect">Hedef Rapor Dili</label>
+            <select id="targetLangSelect">
+              <option value="alici">Alıcı Dili</option>
+              <option value="eksper">Eksper Dili</option>
+              <option value="emlakci">Emlakçı Dili</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reportLevelSelect">Rapor Seviyesi</label>
+            <select id="reportLevelSelect">
+              <option value="L2">L2 Özet</option>
+              <option value="L3">L3 Detay (Bilirkişi)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="generateAiReportBtn" class="btn btn-primary" disabled>Kök Karakter (Mod B) Rapor Üret</button>
+          <button type="button" id="downloadReportBtn" class="btn btn-dark" disabled>HTML İndir</button>
+        </div>
+      </div>
+
+      <div id="reportMetaLine" class="muted mono" style="font-size:12px;margin-top:10px;"></div>
+      <article id="reportOutputBox" class="report-output">
+        Rapor çıktısı burada görünecektir.
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

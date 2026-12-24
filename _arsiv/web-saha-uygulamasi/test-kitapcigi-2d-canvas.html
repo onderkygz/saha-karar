@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saha Karar — Test Kitapçığı (2D Canvas)</title>
+<style>
+  :root {
+    --ink: #161d21;
+    --ink-2: #3b444b;
+    --muted: #667085;
+    --paper: #f3f1e8;
+    --board: #e8e5d9;
+    --white: #ffffff;
+    --acid: #ddfe52;
+    --line: #d5d1c3;
+    --blue: #2f6bff;
+    --red: #b42318;
+    --amber: #8a5a12;
+    --green: #17663a;
+    --yellow: #f2dfa8;
+    --gray: #ddd8cb;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(rgba(213, 209, 195, 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(213, 209, 195, 0.5) 1px, transparent 1px);
+    background-size: 26px 26px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 18px 40px; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .brand-mark {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--acid); color: var(--ink);
+    display: grid; place-items: center;
+    font-weight: 800; letter-spacing: -0.05em;
+    border: 1px solid #b9dc3f;
+  }
+  .brand strong { display: block; line-height: 1.1; }
+  .brand span { display: block; font-size: 12px; color: var(--muted); }
+  .meta { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .meta strong { color: var(--ink); }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0 10px;
+  }
+  .btn {
+    border: 1px solid #bdb7a9;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .btn:hover { background: #f3f0e6; }
+  .btn.primary { background: var(--acid); border-color: #b9dc3f; }
+  .btn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .page-indicator {
+    margin-left: auto;
+    font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--ink-2);
+    background: rgba(255,255,255,0.75);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 12px;
+  }
+  .canvas-shell {
+    overflow: auto;
+    border: 1px solid #bdb7a9;
+    border-radius: 20px;
+    background: #d9d5c7;
+    box-shadow: 0 22px 50px rgba(22,29,33,0.16);
+    padding: 18px;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+    margin: 0 auto;
+    background: #fffdf7;
+    border-radius: 8px;
+  }
+  canvas.zoomed {
+    width: 1400px;
+    max-width: none;
+  }
+  .hint {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .hint strong { color: var(--ink); }
+  details {
+    margin-top: 18px;
+    background: rgba(255,255,255,0.82);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  details p, details li { font-size: 13px; color: var(--ink-2); }
+  details ul { margin: 8px 0 0; padding-left: 20px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 14px 10px 30px; }
+    .canvas-shell { padding: 10px; }
+    .page-indicator { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand-mark" aria-hidden="true">SK</div>
+    <div class="brand">
+      <strong>Saha Karar</strong>
+      <span>Test Kitapçığı · 2D canvas editon · v1.0</span>
+    </div>
+    <div class="meta"><strong>Prototip:</strong> <code>urun-prototip.html</code> · <strong>Süre:</strong> 45–60 dk · <strong>Örnek veri</strong></div>
+  </div>
+
+  <div class="toolbar" role="group" aria-label="Sayfa ve yakınlaştırma">
+    <button class="btn" type="button" id="prev">Önceki</button>
+    <button class="btn primary" type="button" id="next">Sonraki</button>
+    <button class="btn" type="button" id="zoom" aria-pressed="false">Büyüt</button>
+    <span class="page-indicator" id="indicator">1 / 6</span>
+  </div>
+
+  <div class="canvas-shell" id="shell">
+    <canvas id="booklet" width="1000" height="1400" aria-label="Test kitapçığı sayfası. Kanvas üzerinde sayfa geçişi ile okunur."></canvas>
+  </div>
+
+  <div class="hint">
+    <div><strong>Kullanım:</strong> ok ve sol oklarla sayfa geç. “Büyüt” canvas’ı kaydırılabilir hâle getirir.</div>
+    <div><strong>Not:</strong> Bu bir test tasarımıdır; gerçek kullanıcı verisi değildir. Örnek proje/veriyle çalışır.</div>
+  </div>
+
+  <details>
+    <summary>Metin görünümü / erişilebilir özet</summary>
+    <p>Bu kitapçık, <code>urun-prototip.html</code> prototipini test etmek için tasarlanmıştır. Amaç: her bir cihazda tek başına tamamlanabilirliği, K1/plan–Saha anlayışını, rapor dilini ve üyelik kavramını ölçmek. Cihaz devri opsiyonel ikinci senaryodur.</p>
+    <ul>
+      <li>Görev 1: Telefonla başlat ve bu cihazda bitir: yakın çekim + kısa not + “Bu cihazda devam”.</li>
+      <li>Görev 2: Tablet’le başlat ve bu cihazda bitir: plan–Saha farklarını oku, teyit gerektirenleri söyle, “Bu cihazda tamamla”.</li>
+      <li>Görev 3: Masaüstünde K1 durumu ve rapor dilini değiştir; hangi dil işine uygun?</li>
+      <li>Görev 4: Üyelik kavramı (alıcı tek seferlik, eksper lisans/ekip, emlakçı ofis/paket) için ödeyen/kullanıcı ayrımını tart.</li>
+      <li>Opsiyonel ikinci senaryo: kullanıcı isterse cihaz devri/aktarımı deneyin; zorunlu değil. Prototipte işlevi yoksa beklenti/engel notu tutun.</li>
+      <li>Gözlem: süre, yardım, hata, anlama, güven, cihaz tercihi, alıntı.</li>
+      <li>Sonuç: K1 yanlış anlaşılıyorsa kopya; platform aksiyon karmaşasıysa yeniden tasarla; üyelik belirsizse fiyat/kişi netleştir; devir zorunlu gibi görünüyorsa akışı sadeleştir.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById("booklet");
+  const ctx = canvas.getContext("2d");
+  const PW = 1000;
+  const PH = 1400;
+  const indicator = document.getElementById("indicator");
+  const prev = document.getElementById("prev");
+  const next = document.getElementById("next");
+  const zoom = document.getElementById("zoom");
+  const shell = document.getElementById("shell");
+
+  let page = 0;
+  const total = 6;
+
+  const INK = "#161d21";
+  const INK2 = "#3b444b";
+  const MUTED = "#667085";
+  const PAPER = "#fffdf7";
+  const ACID = "#ddfe52";
+  const LINE = "#d5d1c3";
+  const YELLOW = "#f2dfa8";
+  const GRAY = "#e6e1d4";
+  const BLUE = "#2f6bff";
+  const RED = "#b42318";
+  const GREEN = "#17663a";
+  const AMBER = "#8a5a12";
+  const FONT = 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+  const MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace';
+
+  function rounded(x, y, w, h, r) {
+    ctx.beginPath();
+    if (ctx.roundRect) {
+      ctx.roundRect(x, y, w, h, r);
+    } else {
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+  }
+
+  function fillText(text, x, y, opts = {}) {
+    const {
+      size = 20, weight = 400, color = INK, align = "left", baseline = "alphabetic",
+      family = FONT, letterSpacing = 0
+    } = opts;
+    ctx.save();
+    ctx.font = `${weight} ${size}px ${family}`;
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.textBaseline = baseline;
+    if ("letterSpacing" in ctx && letterSpacing) {
+      try { ctx.letterSpacing = letterSpacing + "px"; } catch (e) {}
+    }
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  function wrapText(text, x, y, maxWidth, size = 20, lineHeight = 1.38, weight = 400, color = INK) {
+    const words = String(text).split(/\s+/);
+    const lines = [];
+    let line = "";
+    ctx.save();
+    ctx.font = `${weight} ${size}px ${FONT}`;
+    for (const word of words) {
+      const test = line ? line + " " + word : word;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    ctx.restore();
+    let cy = y;
+    for (const l of lines) {
+      fillText(l, x, cy, { size, weight, color });
+      cy += size * lineHeight;
+    }
+    return cy;
+  }
+
+  function bullets(items, x, y, maxWidth, size = 19, gap = 10) {
+    let cy = y;
+    for (const item of items) {
+      ctx.save();
+      ctx.fillStyle = INK;
+      rounded(x, cy - size * 0.75, 7, 7, 2);
+      ctx.fill();
+      ctx.restore();
+      cy = wrapText(item, x + 18, cy, maxWidth - 18, size, 1.38, 400, INK2) + gap;
+    }
+    return cy;
+  }
+
+  function chip(text, x, y, opts = {}) {
+    const { fill = "#fff", stroke = "#bdb7a9", color = INK, size = 15, weight = 700, padX = 10, padY = 6 } = opts;
+    ctx.save();
+    ctx.font = `${weight} ${size}px ${FONT}`;
+    const w = ctx.measureText(text).width + padX * 2;
+    const h = size * 1.5 + padY * 2;
+    rounded(x, y, w, h, 999);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+    fillText(text, x + padX, y + padY + size * 1.15, { size, weight, color });
+    return w;
+  }
+
+  function pageFrame(no, title, subtitle) {
+    // desk/background
+    ctx.fillStyle = "#d9d5c7";
+    ctx.fillRect(0, 0, PW, PH);
+    ctx.fillStyle = "#fffdf7";
+    rounded(34, 24, PW - 68, PH - 48, 18);
+    ctx.fill();
+    ctx.strokeStyle = "#bdb7a9";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // subtle grid on page
+    ctx.save();
+    ctx.strokeStyle = "rgba(213,209,195,0.55)";
+    ctx.lineWidth = 1;
+    for (let x = 54; x < PW - 34; x += 40) {
+      ctx.beginPath(); ctx.moveTo(x, 130); ctx.lineTo(x, PH - 80); ctx.stroke();
+    }
+    for (let y = 170; y < PH - 80; y += 40) {
+      ctx.beginPath(); ctx.moveTo(54, y); ctx.lineTo(PW - 34, y); ctx.stroke();
+    }
+    ctx.restore();
+
+    // header
+    ctx.fillStyle = ACID;
+    rounded(34, 24, PW - 68, 122, 18);
+    ctx.fill();
+    fillText("TEST KİTAPÇIĞI / v1.0", 64, 70, { size: 14, weight: 800, color: INK2, family: MONO });
+    fillText(title, 64, 116, { size: 38, weight: 800, color: INK });
+    fillText(subtitle, 64, 148, { size: 16, weight: 400, color: INK2 });
+
+    // page number
+    fillText(String(no).padStart(2, "0") + " / " + String(total).padStart(2, "0"), PW - 80, PH - 58, { size: 13, weight: 700, color: MUTED, family: MONO });
+    fillText("Saha Karar · örnek veri", 64, PH - 58, { size: 12, weight: 500, color: MUTED });
+  }
+
+  function miniDevice(type, x, y, w, h) {
+    ctx.save();
+    if (type === "phone") {
+      rounded(x, y, w, h, 18);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+      ctx.strokeStyle = "#bdb7a9"; ctx.lineWidth = 2; ctx.stroke();
+      rounded(x + 12, y + 34, w - 24, h - 110, 10);
+      ctx.fillStyle = "#ece8db"; ctx.fill();
+      ctx.strokeStyle = "#bdb7a9"; ctx.stroke();
+      ctx.fillStyle = INK;
+      ctx.beginPath(); ctx.arc(x + w / 2, y + h - 34, 12, 0, Math.PI * 2); ctx.fill();
+    } else if (type === "tablet") {
+      rounded(x, y, w, h, 16);
+      ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.strokeStyle = "#bdb7a9"; ctx.lineWidth = 2; ctx.stroke();
+      rounded(x + 12, y + 34, w - 24, h - 120, 8);
+      ctx.fillStyle = "#ece8db"; ctx.fill();
+      ctx.strokeStyle = "#bdb7a9"; ctx.stroke();
+      ctx.fillStyle = INK;
+      ctx.beginPath(); ctx.arc(x + w / 2, y + h - 30, 11, 0, Math.PI * 2); ctx.fill();
+    } else {
+      rounded(x, y + 40, w, h * 0.62, 8);
+      ctx.fillStyle = "#fff"; ctx.fill();
+      ctx.strokeStyle = "#bdb7a9"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = INK;
+      ctx.fillRect(x + w * 0.42, y + h * 0.78, w * 0.16, h * 0.18);
+      ctx.fillRect(x + w * 0.26, y + h * 0.94, w * 0.48, 8);
+    }
+    ctx.restore();
+  }
+
+  function taskCard(no, title, prompt, observe, success, x, y, w, h) {
+    rounded(x, y, w, h, 14);
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // number badge
+    ctx.fillStyle = ACID;
+    rounded(x + 16, y + 16, 44, 34, 10);
+    ctx.fill();
+    fillText(String(no).padStart(2, "0"), x + 38, y + 42, { size: 18, weight: 800, color: INK, align: "center", family: MONO });
+
+    fillText(title, x + 76, y + 42, { size: 22, weight: 800, color: INK });
+    let cy = y + 76;
+    cy = wrapText(prompt, x + 20, cy, w - 40, 18, 1.4, 400, INK2) + 14;
+    fillText("GÖR / ÖLÇ", x + 20, cy, { size: 12, weight: 800, color: MUTED, family: MONO });
+    cy += 24;
+    cy = wrapText(observe, x + 20, cy, w - 40, 16, 1.38, 400, INK2) + 12;
+    fillText("BAŞARILI", x + 20, cy, { size: 12, weight: 800, color: MUTED, family: MONO });
+    cy += 24;
+    wrapText(success, x + 20, cy, w - 40, 16, 1.38, 400, GREEN);
+  }
+
+  function drawPage1() {
+    pageFrame(1, "Saha Karar", "Prototip kullanıcı testi · 2D canvas editon");
+    fillText("Beyin fırtınası → nihai tasarım / prototip", 64, 210, { size: 18, weight: 500, color: INK2 });
+    fillText("Kanıtla, ölç, gerekçelendir.", 64, 292, { size: 46, weight: 800, color: INK });
+    fillText("Saha hızlı, inceleme derin. “Güvenli” iddiası kanıt ve teyitle gelir; yoksa veri yetersizdir.", 64, 336, { size: 20, weight: 400, color: INK2 });
+    // mini devices
+    miniDevice("phone", 80, 470, 150, 300);
+    miniDevice("tablet", 280, 470, 220, 300);
+    miniDevice("desktop", 550, 500, 250, 240);
+    fillText("TELEFON", 155, 815, { size: 12, weight: 800, color: MUTED, align: "center", family: MONO });
+    fillText("TABLET", 390, 815, { size: 12, weight: 800, color: MUTED, align: "center", family: MONO });
+    fillText("MASAÜSTÜ", 675, 790, { size: 12, weight: 800, color: MUTED, align: "center", family: MONO });
+
+    // sticky note
+    ctx.save();
+    ctx.translate(720, 440);
+    ctx.rotate(-0.06);
+    rounded(0, 0, 220, 160, 4);
+    ctx.fillStyle = YELLOW;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(22,29,33,0.15)";
+    ctx.stroke();
+    ctx.restore();
+    fillText("ÖRNEK VERİ", 738, 470, { size: 12, weight: 800, color: INK2, family: MONO });
+    fillText("Sertifika / resmî uygunluk / canlı iş değil.", 738, 500, { size: 18, weight: 600, color: INK });
+    fillText("Canlı uygulama veya gerçek müşteri verisi test edilmez.", 738, 528, { size: 15, weight: 400, color: INK2 });
+
+    // aim box
+    rounded(64, 880, 430, 330, 14);
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+    ctx.strokeStyle = LINE;
+    ctx.stroke();
+    fillText("AMAÇ", 88, 918, { size: 13, weight: 800, color: MUTED, family: MONO });
+    bullets([
+      "3 cihazın her birinde tek başına tamamlanabilirlik test edilir; cihaz devri opsiyonel.",
+      "K1 eksikliğinin neden ‘GÜVENLİ’ değil olduğunu gör.",
+      "Plan–Saha farkının otomatik uygunluk olmadığını test et.",
+      "Rapor dilinin alıcı/eksper/emlakçı için nasıl değiştiğini gör.",
+      "Üyelik/ödeme kavramının netliğini test et."
+    ], 88, 948, 380, 17, 10);
+
+    // scope box
+    rounded(530, 880, 406, 330, 14);
+    ctx.fillStyle = "#fff";
+    ctx.fill();
+    ctx.strokeStyle = LINE;
+    ctx.stroke();
+    fillText("KAPSAM / SINIRLAR", 554, 918, { size: 13, weight: 800, color: MUTED, family: MONO });
+    bullets([
+      "Test edilir: prototip akışı, etiketler, aksiyonlar, dil, kavram.",
+      "Test edilmez: zorunlu cihaz devri, canlı uygulama, gerçek ödeme, gerçek cihaz entegrasyonu.",
+      "Canlı iş, müdahale, teknik onay iddiası yok.",
+      "Örnek proje/veri; kişisel/görüntü verisi yok.",
+      "Sonuç: karar, revizyon ve sonraki test."
+    ], 554, 948, 356, 17, 10);
+  }
+
+  function drawPage2() {
+    pageFrame(2, "Test kümesi ve koşullar", "Kim, nerede, nasıl test edilir");
+    fillText("KİTLE", 64, 220, { size: 14, weight: 800, color: MUTED, family: MONO });
+    fillText("3–5 katılımcı", 64, 262, { size: 34, weight: 800, color: INK });
+    bullets([
+      "Karışım: 2 saha/eksper benzeri, 1 alıcı/borçlu-benzeri, 1 emlakçı/örgütsel. Mümkünse 1 farklı cihaz alışkanlığı.",
+      "Roller: moderatör + not alanı. Katılımcı görev yapar; moderatör ipucu vermez.",
+      "Cihaz: katılımcının bildiği telefon/tablet/bilgisayar; prototip responsive.",
+      "Süre: 45–60 dk; görevler arası molaya açık.",
+      "Onay: amaç, örnek veri, kayıt/not, gizlilik, istekle çıkma."
+    ], 64, 302, 440, 18, 12);
+
+    fillText("KOŞULLAR", 550, 220, { size: 14, weight: 800, color: MUTED, family: MONO });
+    rounded(550, 248, 386, 360, 14);
+    ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = LINE; ctx.stroke();
+    bullets([
+      "Prototip: urun-prototip.html; tarayıcı; sayfalar.",
+      "Örnek proje: Örnek Ev; K1 eksik; 2 plan–Saha teyidi.",
+      "Görevler: tek cihazda tamamlanır; devir yalnızca opsiyonel ikinci senaryo.",
+      "Canlı kamera/photo yerine prototip düğmesi; gerçek dosya yükleme zorunlu değil.",
+      "Notlar: süre, yardım, hata, anlama, alıntı, cihaz.",
+      "Ekran görüntüsü/kayıt: onay varsa; yoksa sadece gözlem notu."
+    ], 574, 280, 336, 18, 12);
+
+    rounded(64, 650, 872, 300, 14);
+    ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = LINE; ctx.stroke();
+    fillText("MODERATOR SCRIPTİ", 90, 690, { size: 14, weight: 800, color: MUTED, family: MONO });
+    fillText("“Bu bir prototip testi. Doğru/yanlış yok; neyi anladığınızı ve neyin zor olduğunu paylaşın. Görev bitince sorularım olacak.”", 90, 732, { size: 22, weight: 600, color: INK });
+    fillText("Görev öncesi özellik/sorusu açıklama. Görev sırasında yardım gerekirse: “Ne yapmayı denedin?” diye sor.", 90, 790, { size: 18, weight: 400, color: INK2 });
+    fillText("“Bu çıktı bir sertifika değildir; prototip örneğidir.” uyarısını koru.", 90, 824, { size: 18, weight: 400, color: RED });
+
+    fillText("TEST EDİLEMEZ / İLERİ FAZ", 64, 1010, { size: 14, weight: 800, color: MUTED, family: MONO });
+    bullets([
+      "Canlı sistem, ödeme, gerçek cihaz eşleştirme/BLE kontrolü.",
+      "Hukuki kesinlik/resmî uygunluk vaadi.",
+      "Gerçek müşteri fotoğrafı/adres/verisi."
+    ], 64, 1050, 430, 18, 10);
+    fillText("BAŞARI ÖLÇÜMÜ", 550, 1010, { size: 14, weight: 800, color: MUTED, family: MONO });
+    bullets([
+      "Görev tamamlama / kısmi tamamlama.",
+      "Süre, yardım sayısı, hata/tekrar.",
+      "Anlama: K1, plan–Saha, rapor dili, üyelik.",
+      "Güven/kararsızlık; cihaz tercihi.",
+      "Alıntılar ve kararlara dönüşen notlar."
+    ], 550, 1050, 386, 18, 10);
+  }
+
+  function drawPage3() {
+    pageFrame(3, "Görevler 1–2", "Telefon kapture ve tablet plan–Saha");
+    taskCard(
+      1, "Telefon: kapture ve tek cihaz tamamlama",
+      "Prototipte Telefon seç. “Panoyu kaydet” ekranında yakın çekim yap, kısa not al, “Bu cihazda devam”e bas. Bu cihazda tamamlanabilir mi?",
+      "İlk eylem; yazma yükü; kamera/ışık/ses aksiyonlarının anlaşılması; sonraki adımın tek cihazda kalması.",
+      "Çekim/not akışı başladı; gereksiz uzun yazma yok; “bu cihazda devam” anlaşılıyor; başka cihaza geçiş gerekmiyor."
+    , 64, 210, 416, 520);
+    taskCard(
+      2, "Tablet: plan–Saha ve tek cihaz tamamlama",
+      "Tablet seç. Plan–Saha ekranındaki 3 satırı oku; hangilerinin teyit gerektiğini söyle; “Bu cihazda tamamla”ya bas. Bu cihazda bitir.",
+      "Fark/teyit ayrımı; K1 etiketi; “otomatik uygunluk” varsayımı; kalem/metin/aksiyon; tek cihaz tamamlama.",
+      "En az 2 farkı söylüyor; teyit gerektirenleri ayırıyor; otomatik uygunluk olmadığını anlatıyor; bu cihazda bitiriyor."
+    , 520, 210, 416, 520);
+
+    rounded(64, 790, 872, 330, 14);
+    ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = LINE; ctx.stroke();
+    fillText("GÖZLEM ODAK NOKTASI", 90, 830, { size: 14, weight: 800, color: MUTED, family: MONO });
+    bullets([
+      "Telefonda metin/uzun form baskısı var mı? “Bu cihazda devam” tek cihaz tamamlama olarak okunuyor mu?",
+      "Tablet’te plan/Saha farkları ile K1 etiketi karışıyor mu?",
+      "“Teyit” ve “otomatik uygunluk” aynı sanılıyor mu?",
+      "Hangi aksiyon ilk seçiliyor? Kalem/metin/measurement nasıl keşfediliyor?",
+      "Devir/aktarım butonu opsiyonel mi, zorunlu gibi mi? Zorunluysa neden?"
+    ], 90, 870, 820, 19, 14);
+  }
+
+  function drawPage4() {
+    pageFrame(4, "Görevler 3–4", "Masaüstü karar/rapor ve üyelik kavramı");
+    taskCard(
+      3, "Masaüstü: karar, K1 ve rapor dili",
+      "Masaüstü seç. Karar ekranındaki K1 durumunu ve 2 farkı oku. Rapor dilini Alıcı → Eksper → Emlakçı değiştir; hangisi işine uygun?",
+      "VERİ YETERSİZ / K1 ölçüm şart anlaşılmalı; “GÜVENLİ” üretilmedi; dil farkı; sertifika yanılgısı.",
+      "K1 eksikliğini ve karar kesinleşmediğini anlıyor; dil farkını örnekli açıklıyor."
+    , 64, 210, 416, 520);
+
+    // concept card
+    rounded(520, 210, 416, 520, 14);
+    ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = LINE; ctx.stroke();
+    fillText("04", 544, 252, { size: 22, weight: 800, color: INK, family: MONO });
+    fillText("Üyelik kavramı", 596, 252, { size: 22, weight: 800, color: INK });
+    fillText("Alıcı: tek seferlik rapor + isteğe bağlı takip.", 544, 300, { size: 17, weight: 500, color: INK2 });
+    fillText("Eksper: saha lisansı / ekip lisansı; kullanım/rapor kotu.", 544, 334, { size: 17, weight: 500, color: INK2 });
+    fillText("Emlakçı: ofis aboneliği + ilan/rapor paketi; marka/paylaşım.", 544, 368, { size: 17, weight: 500, color: INK2 });
+    fillText("Kimin ödediği? Kimin kullandığı? Hangi paket net?", 544, 414, { size: 18, weight: 800, color: AMBER });
+    bullets([
+      "Alıcıda tek seferlik mantık doğru mu?",
+      "Eksperde lisans/kotı sürdürülebilir mi?",
+      "Emlakçıda ofis/ilanço paketi kimin bütçesine girer?",
+      "Hangi segmentte ödeme/kullanıcı karışıklığı var?",
+      "Ne kadar bedel/şeffaflık bekleniyor?"
+    ], 544, 450, 348, 17, 12);
+
+    rounded(64, 790, 872, 330, 14);
+    ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = LINE; ctx.stroke();
+    fillText("GÖZLEM / KAVRAM SORULARI", 90, 830, { size: 14, weight: 800, color: MUTED, family: MONO });
+    bullets([
+      "“VERİ YETERSİZ” ne anlama geliyor? Neden “GÜVENLİ” değil?",
+      "Rapor dili değişince ne değişiyor? Senin işine hangisi?",
+      "Üyelikte kullanıcı ve ödeyen aynı mı? Emin değilsin?",
+      "Hangi paket sana mantıklı? Neden? Ne kadar?",
+      "Bu ürün sertifika sanılıyor mu? Sinyal ne?"
+    ], 90, 870, 820, 19, 14);
+  }
+
+  function drawPage5() {
+    pageFrame(5, "Gözlem formu ve anket", "Kayıt, sorular, ölçekler");
+    fillText("GÖZLEM TABLOSU", 64, 210, { size: 14, weight: 800, color: MUTED, family: MONO });
+    // table header
+    rounded(64, 238, 872, 430, 14);
+    ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = LINE; ctx.stroke();
+    const cols = [64, 180, 300, 410, 520, 650, 790];
+    const headers = ["Görev", "Süre", "Yardım", "Hata/tekrar", "Anlama", "Güven", "Not/alıntı"];
+    headers.forEach((h, i) => fillText(h, cols[i] + 12, 274, { size: 13, weight: 800, color: MUTED, family: MONO }));
+    ctx.strokeStyle = LINE; ctx.beginPath(); ctx.moveTo(76, 292); ctx.lineTo(PW - 92, 292); ctx.stroke();
+    const rows = [
+      ["1 Telefon", "", "", "", "", "", ""],
+      ["2 Tablet", "", "", "", "", "", ""],
+      ["3 Masaüstü", "", "", "", "", "", ""],
+      ["4 Üyelik kavramı", "", "", "", "", "", ""],
+      ["5 Devir (opsiyonel)", "", "", "", "", "", ""]
+    ];
+    let ry = 330;
+    rows.forEach((row, idx) => {
+      row.forEach((cell, i) => fillText(cell, cols[i] + 12, ry + 18, { size: 15, weight: 400, color: INK2 }));
+      if (idx < rows.length - 1) {
+        ctx.strokeStyle = "#e4dfd2"; ctx.beginPath(); ctx.moveTo(76, ry + 48); ctx.lineTo(PW - 92, ry + 48); ctx.stroke();
+      }
+      ry += 64;
+    });
+
+    fillText("ANKET / KONVERSASYON", 64, 720, { size: 14, weight: 800, color: MUTED, family: MONO });
+    bullets([
+      "K1 eksikliği neden “GÜVENLİ” değil? Senin dilinle açıkla.",
+      "Plan–Saha farkı neden otomatik uygunluk değil?",
+      "Hangi cihaz hangi iş için daha uygun? Neden?",
+      "Tek cihazda tamamlanıyor mu? Devir zorunlu mu, opsiyonel mi?",
+      "Rapor dilinin değişmesi işine yarar mı? Hangisi?",
+      "Üyelik/ödeme kavramında belirsizlik var mı? Kimin ödediğini ne duyuyorsun?",
+      "En çok neyi karaladın? Neyi sevdin? Sıradaki adım ne olmalı?"
+    ], 64, 760, 540, 19, 14);
+
+    rounded(650, 720, 286, 350, 14);
+    ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = LINE; ctx.stroke();
+    fillText("ÖLÇEK (1–5)", 674, 760, { size: 13, weight: 800, color: MUTED, family: MONO });
+    fillText("Anlaşılırlık", 674, 810, { size: 16, weight: 600, color: INK });
+    for (let i = 1; i <= 5; i++) {
+      rounded(674 + (i - 1) * 40, 826, 30, 30, 8);
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.stroke();
+      fillText(String(i), 689 + (i - 1) * 40, 847, { size: 14, weight: 700, color: INK, align: "center" });
+    }
+    fillText("Güven", 674, 910, { size: 16, weight: 600, color: INK });
+    for (let i = 1; i <= 5; i++) {
+      rounded(674 + (i - 1) * 40, 926, 30, 30, 8);
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.stroke();
+      fillText(String(i), 689 + (i - 1) * 40, 947, { size: 14, weight: 700, color: INK, align: "center" });
+    }
+    fillText("Kullanılabilirlik", 674, 1010, { size: 16, weight: 600, color: INK });
+    for (let i = 1; i <= 5; i++) {
+      rounded(674 + (i - 1) * 40, 1026, 30, 30, 8);
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.stroke();
+      fillText(String(i), 689 + (i - 1) * 40, 1047, { size: 14, weight: 700, color: INK, align: "center" });
+    }
+  }
+
+  function drawPage6() {
+    pageFrame(6, "Karar ve sonraki adımlar", "Testten tasarıma");
+    fillText("KARAR KURALI", 64, 210, { size: 14, weight: 800, color: MUTED, family: MONO });
+    bullets([
+      "K1 yanlış anlaşılıyorsa: kopya/ekran dili/netlik; “GÜVENLİ” yok.",
+      "Plan–Saha’da otomatik uygunluk yanılgısı varsa: teyit/etiket/netlik.",
+      "Devir/aktarım zorunlu gibi görünüyorsa: akışı sadeleştir; tek cihaz testini bozmuyor mus?",
+      "Platform aksiyon karmaşası varsa: görev–cihaz eşleşmesini sadeleştir.",
+      "Üyelik/ödeme belirsizliği varsa: kullanıcı/ödeyen/paket netleşsin.",
+      "Rapor dili işe yarıyorsa koru; değilse ama farklı ihtiyaçlara göre ayr."
+    ], 64, 250, 872, 20, 16);
+
+    fillText("KAYDET", 64, 540, { size: 14, weight: 800, color: MUTED, family: MONO });
+    bullets([
+      "Görev süresi, tamamlama/kısmi, yardım, hata/tekrar.",
+      "Anlama alıntıları; güven/kararsızlık; cihaz tercihi.",
+      "Hangi ekranda takıldı? Hangi aksiyon keşfedilmedi?",
+      "Üyelik/fiyat/segmentle ilgili belirsizlik.",
+      "Bir sonraki prototip değişikliği önerisi."
+    ], 64, 580, 430, 19, 14);
+
+    fillText("Sıradaki ADIMLAR", 550, 540, { size: 14, weight: 800, color: MUTED, family: MONO });
+    rounded(550, 580, 386, 260, 14);
+    ctx.fillStyle = "#fff"; ctx.fill(); ctx.strokeStyle = LINE; ctx.stroke();
+    bullets([
+      "Önce tek cihaz tamamlama: her cihazda 3–5 katılımcı; aynı görevler.",
+      "Sonra opsiyonel devir/aktarım senaryosu: zorunlu değil; beklenti/engel notu.",
+      "Plan–Saha’yı manuel pilotla; PDF/IMG verisiyle sınırla.",
+      "Alıcı/eksper/emlakçı paketleri için fiyat/ödeme testi.",
+      "Sonucu: koru / değiştir / test et; notları prototipe geri koy.",
+      "Canlı uygulama/BLE/uzak kontrol ayrı faz."
+    ], 574, 610, 336, 18, 12);
+
+    // footer warning
+    rounded(64, 900, 872, 190, 14);
+    ctx.fillStyle = "#f7e6c8"; ctx.fill(); ctx.strokeStyle = "#e5c79b"; ctx.stroke();
+    fillText("SINIR / SORUMLULUK", 90, 940, { size: 14, weight: 800, color: AMBER, family: MONO });
+    fillText("Bu test, prototip ve kavram tasarımını değerlendirir. Resmî uygunluk, sertifika, hukuki görüş veya canlı iş yetkisi doğrulamaz.", 90, 982, { size: 20, weight: 600, color: INK });
+    fillText("Raporun sorumluluğu/uzman statüsü/veri hukuku ayrı bir değerlendirmedir. Bu kitapçık örnek test tasarımıdır.", 90, 1030, { size: 17, weight: 400, color: INK2 });
+  }
+
+  const pages = [drawPage1, drawPage2, drawPage3, drawPage4, drawPage5, drawPage6];
+
+  function draw() {
+    ctx.clearRect(0, 0, PW, PH);
+    pages[page]();
+    indicator.textContent = (page + 1) + " / " + total;
+    prev.disabled = page === 0;
+    next.disabled = page === total - 1;
+  }
+
+  function setPage(nextPage) {
+    page = Math.max(0, Math.min(total - 1, nextPage));
+    draw();
+  }
+
+  prev.addEventListener("click", () => setPage(page - 1));
+  next.addEventListener("click", () => setPage(page + 1));
+  zoom.addEventListener("click", () => {
+    const zoomed = canvas.classList.toggle("zoomed");
+    zoom.setAttribute("aria-pressed", String(zoomed));
+    zoom.textContent = zoomed ? "Düzelt" : "Büyüt";
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target.matches("input, textarea, select")) return;
+    if (e.key === "ArrowLeft") setPage(page - 1);
+    if (e.key === "ArrowRight") setPage(page + 1);
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Defteri · Elektrik Tesisatı Karar Destek Arayüzü (Örnek Ev)</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Ana içeriğe geç</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="#161D21"/>
+            <path d="M12 42L32 58L52 42" stroke="#161D21" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="32" cy="36" rx="13" ry="8" fill="#161D21"/>
+            <path d="M33.5 29.5L28 36.5H32.5L30.5 42.5L36 35.5H31.5L33.5 29.5Z" fill="#DDFE52"/>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <div class="brand-title">Saha Defteri</div>
+          <div class="brand-sub">Örnek Ev · Yerel Prototip</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Ana bölümler">
+        <button type="button" class="nav-tab" data-view="projeler" aria-current="page">Projeler</button>
+        <button type="button" class="nav-tab" data-view="saha" aria-current="false">Saha</button>
+        <button type="button" class="nav-tab" data-view="plan" aria-current="false">Plan-Saha <span class="nav-badge" id="badgePlanCount">2</span></button>
+        <button type="button" class="nav-tab" data-view="karar" aria-current="false">Karar <span class="nav-badge" id="badgeKararCount">3</span></button>
+        <button type="button" class="nav-tab" data-view="rapor" aria-current="false">Rapor</button>
+      </nav>
+
+      <div class="top-meta">
+        <button type="button" class="k1-toggle-btn" id="k1ScenarioToggle" aria-pressed="false">Senaryo: K1 Eksik</button>
+        <span class="pill-local" id="offlinePill">Yerel · Çevrimdışı</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="liveRegion" class="sr-only" aria-live="polite"></div>
+
+  <div class="status-strip" id="statusStrip"></div>
+
+  <main id="mainContent" class="app-main">
+    <section id="view-projeler" class="view active" aria-label="Projeler"></section>
+    <section id="view-saha" class="view" aria-label="Saha çekimi ve hızlı ölçüm"></section>
+    <section id="view-plan" class="view" aria-label="Plan-Saha karşılaştırması"></section>
+    <section id="view-karar" class="view" aria-label="Karar ve K1 incelemesi"></section>
+    <section id="view-rapor" class="view" aria-label="Rapor önizleme ve indirme"></section>
+  </main>
+
+  <!-- QA / Test Durumu Simülasyon Çekmecesi -->
+  <div class="qa-drawer">
+    <details>
+      <summary>Test ve Durum Simülasyonu (Yerel Prototip Kontrolleri)</summary>
+      <div class="btn-row" style="margin-top:10px;">
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="qaOffline" checked> Çevrimdışı rozeti</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="qaLoading"> Yükleme gecikmesi</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="qaStorageErr"> Yerel kayıt hatası</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="qaDownloadErr"> İndirme hatası</label>
+        <button type="button" class="btn btn-sm" id="qaEmptyEvidence">Boş kanıt dene</button>
+        <button type="button" class="btn btn-sm btn-dark" id="qaResetAll">Örnek veriyi sıfırla</button>
+      </div>
+    </details>
+  </div>
+
+  <!-- + Bulgu Ekle Modalı -->
+  <div id="findingModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="fmHeading">
+      <div class="card-head" style="margin-bottom:0;">
+        <h2 id="fmHeading">Yeni Bulgu Ekle</h2>
+        <button type="button" class="btn btn-sm" data-close-modal aria-label="Kapat">Kapat</button>
+      </div>
+      <form id="findingModalForm" style="display:grid;gap:12px;">
+        <div class="field">
+          <label for="fmTitle">Bulgu başlığı (zorunlu)</label>
+          <input id="fmTitle" type="text" required placeholder="Örnek: Banyo priz noktası · Plan 2 / Saha 1">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="field">
+            <label for="fmRoom">Oda / Konum</label>
+            <input id="fmRoom" type="text" placeholder="Örnek: Banyo">
+          </div>
+          <div class="field">
+            <label for="fmDiffType">Fark türü</label>
+            <select id="fmDiffType">
+              <option value="Eksik">Eksik</option>
+              <option value="Fazla">Fazla</option>
+              <option value="Değişim">Değişim</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fmSeverity">Şiddet sınıfı</label>
+          <select id="fmSeverity">
+            <option value="major">Majör</option>
+            <option value="kritik">Kritik</option>
+            <option value="minor">Minör</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fmRationale">Gerekçe / Gözlem (zorunlu)</label>
+          <textarea id="fmRationale" required placeholder="Kısa ve net saha gözlemini yazın..."></textarea>
+        </div>
+        <div class="field">
+          <label for="fmNextStep">Sonraki adım</label>
+          <input id="fmNextStep" type="text" placeholder="Örnek: Yerinde kontrol ve teyit kaydı">
+        </div>
+        <div id="fmError" class="muted" style="color:var(--danger-ink);font-weight:700;" role="alert"></div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-sm" data-close-modal>Vazgeç</button>
+          <button type="submit" class="btn btn-sm btn-primary">Bulguyu kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="api-adapter.js"></script>
+  <script src="model.js"></script>
+  <script src="saha.js"></script>
+  <script src="plan.js"></script>
+  <script src="karar.js"></script>
+  <script src="rapor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

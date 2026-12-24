@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Saha Karar Tablet",
+    "slug": "saha-karar-tablet",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "extra": {
+      "oracleApiBase": "http://92.6.72.58:8080"
+    }
+  }
+}

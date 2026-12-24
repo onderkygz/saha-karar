@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saha Karar — Konsept 02: Akıllı Saha (390 px)</title>
+<style>
+  :root{
+    --paper:#F4F1EA;
+    --paper-2:#EAE5D9;
+    --ink:#161D21;
+    --ink-2:#263138;
+    --muted:#5C676D;
+    --line:#CFC8BA;
+    --acid:#DDFE52;
+    --signal:#FF6B35;
+    --ok:#1E7A46;
+    --warn:#8A5A00;
+    --danger:#A3271F;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;display:grid;place-items:center;background:#b9c0c5;
+    font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;
+  }
+  .phone{
+    width:390px;height:844px;background:var(--paper);color:var(--ink);
+    display:flex;flex-direction:column;overflow:hidden;position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,.25);border-radius:34px;
+  }
+  .status{height:34px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 6px;font-size:11px;font-weight:700;letter-spacing:.06em;color:#3E484D}
+  .main{flex:1;overflow:auto;padding:8px 16px 118px;scrollbar-width:none}
+  .main::-webkit-scrollbar{display:none}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 12px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .mark{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center;color:var(--acid);font-weight:900;font-size:14px}
+  .brand strong{display:block;font-size:14px;line-height:1.1}
+  .brand span{display:block;font-size:9px;color:var(--muted);margin-top:2px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.55);border-radius:999px;padding:6px 8px;font-size:9px;font-weight:800;color:#3B454A;white-space:nowrap}
+  .chip.acid{background:var(--acid);border-color:var(--ink)}
+  .hero{position:relative;margin:4px 0 14px;background:var(--ink);color:var(--paper);border-radius:24px;overflow:hidden;min-height:252px}
+  .hero:before{content:"";position:absolute;inset:0;background:
+    radial-gradient(circle at 76% 18%,rgba(221,254,82,.22),transparent 34%),
+    radial-gradient(circle at 18% 84%,rgba(255,107,53,.22),transparent 38%),
+    linear-gradient(150deg,#243038,#0C1114 68%);}
+  .plan-map{position:absolute;inset:0;opacity:.9}
+  .plan-map:before{content:"";position:absolute;left:18px;right:18px;top:72px;bottom:58px;border:1px solid rgba(221,254,82,.35);border-radius:16px;background:rgba(6,10,12,.35)}
+  .plan-map:after{content:"";position:absolute;left:18px;top:72px;width:104px;height:98px;border:1px solid rgba(221,254,82,.55);border-radius:12px;background:rgba(221,254,82,.10)}
+  .plan-room{position:absolute;left:140px;top:88px;width:112px;height:104px;border:1px solid rgba(244,241,234,.45);border-radius:10px;background:rgba(244,241,234,.08)}
+  .plan-zone{position:absolute;left:270px;top:96px;width:86px;height:64px;border:1px solid var(--signal);border-radius:10px;background:rgba(255,107,53,.18)}
+  .plan-label{position:absolute;z-index:2;left:20px;top:20px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--acid);font-weight:900}
+  .plan-label2{position:absolute;z-index:2;right:20px;top:20px;text-align:right;font-size:9px;line-height:1.4;color:#D8DEE2}
+  .hero-body{position:relative;z-index:2;padding:16px;margin-top:auto}
+  .hero-body .kicker{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--acid);font-weight:900}
+  .hero-body h1{font-size:25px;line-height:1.08;letter-spacing:-.035em;margin:6px 0 5px}
+  .hero-body p{margin:0;font-size:11px;line-height:1.45;color:#C7CDD1;max-width:310px}
+  .hero-actions{display:flex;gap:8px;margin-top:12px}
+  .btn{min-height:44px;border-radius:12px;font-size:11px;font-weight:900;padding:0 13px;border:1px solid transparent;cursor:pointer}
+  .btn.primary{background:var(--acid);color:var(--ink);border-color:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--paper);border-color:rgba(244,241,234,.45)}
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin:16px 0 8px}
+  .section-head h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:0}
+  .section-head span{font-size:9px;color:var(--muted)}
+  .shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .shortcut{border:1px solid var(--line);background:rgba(255,255,255,.55);border-radius:14px;padding:10px;min-height:94px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:var(--ink)}
+  .shortcut svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .shortcut b{font-size:10px;line-height:1.15;font-weight:900}
+  .shortcut i{font-style:normal;font-size:9px;color:var(--muted);line-height:1.25}
+  .cats{display:flex;gap:7px;overflow:auto;padding:2px 0 4px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{border:1px solid var(--line);background:transparent;color:#3B454A;border-radius:999px;padding:9px 11px;font-size:10px;font-weight:800;white-space:nowrap}
+  .cat.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#FFFDF8;border-top:1px solid var(--line);padding:10px 14px 18px;z-index:5;border-radius:24px 24px 0 0}
+  .handle{width:34px;height:3px;border-radius:999px;background:#C9C0B2;margin:0 auto 9px}
+  .sheet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .sheet-top strong{display:block;font-size:14px;line-height:1.2}
+  .sheet-top span{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+  .sheet-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+  .btn.small{min-height:44px;font-size:11px}
+  .nav{position:absolute;left:12px;right:12px;bottom:14px;height:62px;background:rgba(255,253,248,.94);border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;z-index:6;box-shadow:0 12px 30px rgba(22,29,33,.12)}
+  .nav button{appearance:none;border:0;background:transparent;color:#687278;font-size:9px;font-weight:800;display:grid;justify-items:center;gap:3px;padding:0}
+  .nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .nav button.active{color:var(--ink)}
+  .nav button.active svg{stroke:var(--signal)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  @media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="phone" aria-label="Saha Karar Akıllı Saha konsepti, 390 px">
+  <div class="status"><span>09:41</span><span>5G ▮▮▮ ▮▮▮ 100%</span></div>
+  <div class="main">
+    <div class="topbar">
+      <div class="brand">
+        <div class="mark">SK</div>
+        <div><strong>Saha Karar</strong><span>Saha / Inceleme / Karar</span></div>
+      </div>
+      <div class="chips">
+        <span class="chip">SES-8A5298577B</span>
+        <span class="chip acid">K1 eksik</span>
+      </div>
+    </div>
+
+    <section class="hero" aria-label="Aktif proje">
+      <div class="plan-map" aria-hidden="true"></div>
+      <div class="plan-label">Plan / Saha</div>
+      <div class="plan-label2">Ölçek tanımsız<br>Teyit katmanı</div>
+      <div class="hero-body">
+        <div class="kicker">Aktif proje / Örnek Ev</div>
+        <h1>Pano: 4 plan, 3 saha.</h1>
+        <p>Bir priz farkı bekliyor. K1 eksik; toprak 21 Ω pratik/B, RCD ölçümü kayıtlı değil.</p>
+        <div class="hero-actions">
+          <button class="btn primary" type="button">Fotoğraf çek / Kanıtla</button>
+          <button class="btn ghost" type="button">Plan kıyası</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head"><h2>Saha komutları</h2><span>11 kısayol</span></div>
+    <div class="shortcuts">
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg><b>Yeni</b><i>ekspertiz</i></button>
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><path d="M4 12s2-6 8-6 8 6 8 6-2 6-8 6-8-6-8-6Z"/><circle cx="12" cy="12" r="3"/></svg><b>Devam</b><i>inceleme</i></button>
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg><b>Teyit</b><i>2 bekleyen</i></button>
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><path d="M4 19V8l8-4 8 4v11M4 19h16M9 19v-5h6v5"/></svg><b>Geçmiş</b><i>projeler</i></button>
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><b>Pano</b><i>sigorta</i></button>
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><path d="M8 3h8l2 5v13H6V8l2-5Z"/><path d="M9 12h6M9 16h6"/></svg><b>Priz</b><i>bağlantı</i></button>
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg><b>Termal</b><i>ısınma</i></button>
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><path d="M4 18V8l8-4 8 4v10M4 18h16M9 18v-5h6v5"/></svg><b>Plan</b><i>kıyas</i></button>
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><path d="M4 19V9l8-5 8 5v10M4 19h16M9 19v-5h6v5"/></svg><b>Ölçüm</b><i>K1</i></button>
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3Z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15Z"/></svg><b>AI</b><i>analiz</i></button>
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z"/><path d="M9 8h6M9 12h6"/></svg><b>Rapor</b><i>düşü</i></button>
+      <button class="shortcut" type="button"><svg viewBox="0 0 24 24"><path d="M4 19V10l8-5 8 5v9M4 19h16M9 19v-5h6v5"/></svg><b>Teyit</b><i>plan</i></button>
+    </div>
+
+    <div class="section-head"><h2>Kanıt kategorileri</h2><span>yatay</span></div>
+    <div class="cats" role="list">
+      <button class="cat active" type="button" role="listitem">Pano</button>
+      <button class="cat" type="button" role="listitem">Priz</button>
+      <button class="cat" type="button" role="listitem">Termal</button>
+      <button class="cat" type="button" role="listitem">Plan</button>
+      <button class="cat" type="button" role="listitem">Ölçüm</button>
+      <button class="cat" type="button" role="listitem">AI</button>
+    </div>
+  </div>
+
+  <section class="sheet" aria-label="Bağlamsal işlem paneli">
+    <div class="handle"></div>
+    <div class="sheet-top">
+      <div><strong>Pano kanıtı</strong><span>3. kat / plan 4, saha 3 / 21 Ω / 2.5 MΩ</span></div>
+      <span class="chip">Teyit gerek</span>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn small" type="button">İşaretle</button>
+      <button class="btn small primary" type="button">Devam</button>
+    </div>
+  </section>
+
+  <nav class="nav" aria-label="Ana navigasyon">
+    <button class="active" type="button"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v10H4z"/></svg>Saha</button>
+    <button type="button"><svg viewBox="0 0 24 24"><path d="M5 19V10l7-5 7 5v9M5 19h14M9 19v-5h6v5"/></svg>Plan</button>
+    <button type="button"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/></svg>Karar</button>
+    <button type="button"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>Rapor</button>
+  </nav>
+  <p class="sr-only">Konsept örneği. Örnek veri, canlı uygulama veya sertifika değil.</p>
+</main>
+</body>
+</html>

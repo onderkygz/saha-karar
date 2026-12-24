@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "elektrik-ekspertiz": {
+      "command": "python3",
+      "args": [
+        "/Users/macbook-onderkygz/.gemini/config/plugins/elektrik-ekspertiz-plugin/server/server.py"
+      ],
+      "env": {
+        "GEOFENCE_MODE": "strict"
+      }
+    }
+  }
+}

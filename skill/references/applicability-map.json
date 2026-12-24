@@ -1,0 +1,37 @@
+{
+  "schema_version": "3.1.0",
+  "live_spacefast_tool": {
+    "url": "https://konut-elektrik-ekspertiz.space.fast/",
+    "space_id": "spc_9dfd56d623e34fe5ab1177dac2dfdc8c",
+    "team": "Dijital-Abi",
+    "access": "private"
+  },
+  "use_cases_360": [
+    { "id": "UC-01", "name": "Konut Satın Alma Öncesi Teknik Ekspertiz", "trigger_level": "L2", "primary_output": "0-100 Skor + KARAR-1..4" },
+    { "id": "UC-02", "name": "Tadilat Kabul ve Hak Ediş Denetimi", "trigger_level": "L2", "primary_output": "Kusur Listesi + Ödeme Tutma Şartları" },
+    { "id": "UC-03", "name": "Kiracı / Ev Sahibi Ayıp ve Acil Güvenlik Tespiti", "trigger_level": "L1-L2", "primary_output": "KARAR-5 Acil Uyarı + Sorumluluk Ayrımı" },
+    { "id": "UC-04", "name": "Gizli Ayıp (TBK m.219-231 / TKHK m.8-12) Bilirkişi Ön Raporu", "trigger_level": "L3", "primary_output": "7 Bölümlü Teknik Mütalaa + Hukuki Domino" },
+    { "id": "UC-05", "name": "Emlakçı / Müteahhit Yazılı Sorgulama ve Pazarlık Dosyası", "trigger_level": "L1-L2", "primary_output": "5 Yazılı Soru + Revizyon Kapsamı" },
+    { "id": "UC-06", "name": "Yangın / Kısa Devre ve Sigorta Hasar Teknik İlliyet Analizi", "trigger_level": "L3", "primary_output": "Kök Neden Hipotezi + Kanıt Zinciri" },
+    { "id": "UC-07", "name": "Apartman / Site Ortak Alan, Kofre ve Sayaç Panosu Denetimi", "trigger_level": "L2", "primary_output": "EİT md.18 Uyum + KMK Revizyon Önceliği" },
+    { "id": "UC-08", "name": "Yüksek Güçlü Cihaz (7-9 kW Ocak / EV Wallbox TS 13912) Hazırlığı", "trigger_level": "L1-L2", "primary_output": "Kolon/Sigorta/RCD Uygunluk veya Sevk" }
+  ],
+  "conditional_causal_rules": [
+    { "condition": "earthing_system == TT AND rcd_30ma == missing", "result": "CRITICAL (Kat A)", "reason": "TT sistemde 30 mA RCD olmadan dokunma gerilimi koruması kurulamaz." },
+    { "condition": "earthing_system IN (TN-S, TN-C-S) AND loop_impedance_zs == missing", "result": "INSUFFICIENT_EVIDENCE (KARAR-4)", "reason": "TN sistemde yalnızca toprak direnci ölçümü yetmez, Zs çevrim empedansı gerekir." },
+    { "condition": "earthing_system == IT AND imd_check == missing", "result": "OUT_OF_SCOPE_OR_INSUFFICIENT", "reason": "IT sistemde izolasyon izleme cihazı (IMD) doğrulaması şarttır." },
+    { "condition": "single_meter_building == true", "result": "NO_KOFRE_REQUIRED", "reason": "EİT md. 18 gereği yapıda tek sayaç varsa kofre tesis edilmez." },
+    { "condition": "appliance_power_kw >= 7.0 AND phase == 1F", "result": "CHECK_6_OR_10MM2_32_40A", "reason": "4 mm² / 16-20A evrensel değildir; cihaz etiketi ve üretici akımı esastır." },
+    { "condition": "rcd_test == mechanical_button_only", "result": "NOT_VERIFIED", "reason": "Pano T butonu gerçek IΔn ve açma süresi (<300ms/<40ms) doğrulaması değildir." },
+    { "condition": "bathroom_socket_distance_cm <= 60", "result": "CRITICAL (Kat A)", "reason": "TS HD 60364-7-701 Zon 0/1/2 içinde IP44 kapaklı olsa dahi 230V priz yasaktır." },
+    { "condition": "evidence == K4_only", "result": "KARAR-4 (VERI_YETERSIZ)", "reason": "Satıcı/emlakçı sözlü beyanı sıfır teknik kanıttır." }
+  ],
+  "verified_local_domino_skills": {
+    "upstream_ocr": ["macos-turkish-ocr", "paddleocr-v3", "ocr-and-documents"],
+    "downstream_legal": ["tuketici-uyusmazlik-ve-itiraz-uzmani", "uyap-udf-converter", "idare-hukuku-ve-yargilama-uzmani"],
+    "downstream_documents": ["executive-document-engine", "pdf-official", "docx-official", "xlsx-official"],
+    "downstream_publish_and_cloud": ["spacefast", "google-workspace"],
+    "optional_engineering": ["cad-ecad", "gemcad-spice-power"],
+    "explicitly_excluded": ["kasko-police-analisti", "video-creation", "songwriting-and-ai-music", "bioinformatics", "polymarket"]
+  }
+}

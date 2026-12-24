@@ -1,0 +1,13 @@
+{
+  "name": "elektrik-ekspertiz-plugin",
+  "displayName": "Elektrik Ekspertiz AI Plugin",
+  "version": "4.0.1",
+  "description": "Ev (konut), ticari iş yeri ve endüstriyel elektrik tesisatları için konum kilitli (Geofence Gate), araç-güdümlü dinamik görsel tarama talimatlı ve 360 derece mevzuat hakimiyetli bağımsız AI ekspertiz motoru.",
+  "author": "Dijital-Abi",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Bu dairenin sigorta panosu fotoğrafını tarayıp ekspertiz raporu çıkar",
+    "Konum kilidini strict modda test ederek sahte adres koruması doğrula",
+    "Girilen ölçüm ve pano bulgularıyla 7 bölümlü L3 Bilirkişi Ön Raporu üret"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": "4.0.1",
+  "purpose": "360 Derece Türkiye ve Dünya Elektrik Tesisatı Standartları Veritabanı (Konut, Ticari İş Yeri ve Endüstriyel)",
+  "facility_classes": {
+    "konut": {
+      "label": "Konut (Ev / Apartman / Villa)",
+      "core_regulations": [
+        "Elektrik İç Tesisleri Yönetmeliği (md. 18 dahil: kofrede 300 mA yangın, kolonda 30 mA hayat koruması; tek sayaçta kofre yok)",
+        "Elektrik Tesislerinde Topraklamalar Yönetmeliği (TT: RA x IΔn <= 50V, ıslak mahal 25V)",
+        "TS HD 60364-4-41 / 6 (500V DC Meger >= 1 MΩ) / 7-701 (Banyo Zon 0/1/2 60 cm priz yasağı)",
+        "TS EN 61008-1 (30 mA A Tipi RCD <300ms @1x, <40ms @5x)",
+        "TS 40 / IEC 60884-1 (Tip F Schuko 230V/16A priz)",
+        "TS HD 308 S2 (Faz: Kahverengi/Siyah/Gri, Nötr: Mavi, PE: Sarı-Yeşil)",
+        "TS 13912 (EV Wallbox şarj tesisatı ve yıllık kontrol)"
+      ],
+      "mandatory_panel_checks": [
+        "30 mA RCD varlığı ve inverter yüklerde A Tipi sembolü",
+        "Aydınlatma B10 (min. 1.5 mm² sorti / 2.5 mm² linye, maks 9 sorti) ve priz B16/C16 (min. 2.5 mm², maks 7 sorti)",
+        "Mutfak yüksek güçlü cihazlar (fırın, 7-9 kW ocak cihaz etiketi esas, bulaşık, buzdolabı, tezgah) ayrı linye",
+        "Nötr barası mavi kablo sayısı vs aktif sigorta sayısı (ortak nötr kontrolü)",
+        "Ayrı sarı-yeşil PE barası (sıfırlama köprüsü kesin yasak)",
+        "230V pano içinde TV splitter / CAT6 / modem adaptörü olmaması"
+      ],
+      "breaker_breaking_capacity_min_ka": 4.5
+    },
+    "ticari": {
+      "label": "Ticari / İş Yeri (Ofis, Mağaza, Restoran, Klinik)",
+      "core_regulations": [
+        "İş Ekipmanlarının Kullanımında Sağlık ve Güvenlik Şartları Yönetmeliği (Yıllık zorunlu EMO/yetkili periyodik kontrol)",
+        "Binaların Yangından Korunması Hakkında Yönetmelik (BYKHY: halojen-free H07Z1-U/N2XH, acil aydınlatma, yangın pompası ayrı besleme)",
+        "Elektrik İç Tesisleri Yönetmeliği + Topraklamalar Yönetmeliği",
+        "TS HD 60364 serisi + TS EN 61008-1 / 61009-1 (A Tipi veya F/B Tipi RCD)",
+        "TS EN 61643-11 (Tip 1+2 / Tip 2 Parafudr - SPD aşırı gerilim koruması)"
+      ],
+      "mandatory_panel_checks": [
+        "Yıllık periyodik kontrol etiketi / ölçüm raporu güncelliği",
+        "3 faz (L1-L2-L3) dengeli yük dağılımı ve 4 kutuplu ana kesici / TMŞ",
+        "300 mA selektif yangın koruması + tüm priz/ıslak alanlarda 30 mA A Tipi RCD",
+        "Parafudr (SPD) durum penceresi (yeşil=sağlam, kırmızı=arızalı/değişim şart)",
+        "Ticari mutfak/ıslak alan prizlerinde en az IP55/IP65 kapaklı koruma",
+        "Halojen-free alev yaymayan kablolama, tek-hat şeması ve eksiksiz devre etiketlemesi",
+        "Kuvvetli/zayıf akım (POS, kamera, network) kesin fiziksel ayrımı"
+      ],
+      "breaker_breaking_capacity_min_ka": 6.0
+    },
+    "endustriyel": {
+      "label": "Endüstriyel (Fabrika, Atölye, Depo, Makine Parkı)",
+      "core_regulations": [
+        "TS EN 61439-1 / 2 (Alçak Gerilim Anahtarlama ve Kontrol Düzenleri - Tip Testli Pano)",
+        "TS EN 60204-1 (Makinelerde Güvenlik - Makine Elektrik Teçhizatı: Acil Stop, Kilitlemeli Ana Şalter, LOTO)",
+        "IEC 60309 (Endüstriyel CEE Prizler: Kırmızı 400V 3F+N+PE, Mavi 230V 1F+N+PE)",
+        "Topraklamalar Yönetmeliği (TN-S / TN-C-S Zs çevrim empedansı + IT sistemde IMD)",
+        "TS EN 62305 (Yıldırımdan Korunma ve Eşpotansiyel Kuşaklama)",
+        "İş Ekipmanları Yönetmeliği (Yıllık zorunlu topraklama, Meger, termal kamera ve RCD periyodik kontrolü)"
+      ],
+      "mandatory_panel_checks": [
+        "Pano IP koruma sınıfı, metal gövde-kapak esnek topraklama köprüsü (süreklilik)",
+        "Ana giriş TMŞ (MCCB) kısa devre kesme kapasitesi (>= 10 kA - 25 kA+, tesis kısa devre akımına uygun)",
+        "Motor devrelerinde Motor Koruma Şalteri (MKS) / termik röle + kontaktör ve doğru faz sırası (L1/L2/L3)",
+        "Çok telli kablolarda yüksük (ferrule), kablo pabucu, kablo kanalı ve DIN ray düzeni",
+        "Kompanzasyon panosu varsa kondansatörlerde şişme/yağ sızıntısı, kontaktör yanığı, harmonik filtre ve deşarj direnci",
+        "CEE 400V/230V prizlerde kırık kapak, gevşek rakor, korumasız seyyar kablo kontrolü",
+        "Pano önünde izole halı, tehlike uyarı levhası, tek-hat şeması ve kilitleme (LOTO) uygunluğu"
+      ],
+      "out_of_scope_hard_referrals": [
+        "1 kV üzeri Orta/Yüksek Gerilim (OG/YG) hücre ve trafolar -> EMO YG İşletme Sorumlusu",
+        "ATEX patlayıcı ortamlar (Zone 0/1/2/20/21/22) -> Ex-Proof sertifikalı uzman mühendis",
+        "Medikal Grup 1/2 mahaller (TS HD 60364-7-710) -> Sağlık tesisi elektrik uzmanı"
+      ],
+      "breaker_breaking_capacity_min_ka": 10.0
+    }
+  },
+  "wire_color_standards": {
+    "TR_EU_IEC_TS_HD_308_S2": {
+      "standard": "TS HD 308 S2 / IEC 60446",
+      "phase_L1": ["kahverengi", "brown"],
+      "phase_L2": ["siyah", "black"],
+      "phase_L3": ["gri", "gray"],
+      "neutral_N": ["mavi", "blue"],
+      "earth_PE": ["sari-yesil", "yellow-green"],
+      "forbidden_rules": [
+        "Sarı-yeşil (PE) iletken KESİNLİKLE faz veya nötr köprüsü olarak kullanılamaz (Kat A).",
+        "Mavi iletken faz olarak kullanılamaz.",
+        "Kırmızı tek damar faz eski/standart dışı uygulamadır."
+      ]
+    },
+    "UK_BS_7671": { "harmonized": { "L": "kahverengi", "N": "mavi", "PE": "sari-yesil" }, "legacy_pre_2004": { "L": "kirmizi", "N": "siyah", "PE": "yesil-sari" } },
+    "US_NEC": { "L": ["siyah", "kirmizi"], "N": ["beyaz", "gri"], "PE": ["yesil", "ciplak-bakir"] },
+    "CN_GB_T_6995": { "L": ["sari", "yesil", "kirmizi"], "N": ["acik-mavi"], "PE": ["sari-yesil"] }
+  },
+  "cable_gauge_and_breaker_table_copper": [
+    { "section_mm2": 1.5, "max_breaker_A": 10, "breaker_type": "B10", "use": "Aydınlatma sortisi (maks 9 sorti)", "scope": "konut/ticari" },
+    { "section_mm2": 2.5, "max_breaker_A": 16, "breaker_type": "B16 / C16", "use": "Standart priz linyesi (maks 7 sorti)", "scope": "konut/ticari" },
+    { "section_mm2": 4.0, "max_breaker_A": 25, "breaker_type": "B20 / C25", "use": "Orta-yüksek cihaz / küçük 3F motor", "scope": "konut/ticari/endustriyel" },
+    { "section_mm2": 6.0, "max_breaker_A": 32, "breaker_type": "B32 / C32", "use": "Monofaze kolon / 7.2 kW ocak / EV / 3F 32A CEE", "scope": "tumu" },
+    { "section_mm2": 10.0, "max_breaker_A": 40, "breaker_type": "B40 / C40", "use": "Monofaze/Trifaze kolon / 9 kW+ özel yük", "scope": "tumu" },
+    { "section_mm2": 16.0, "max_breaker_A": 63, "breaker_type": "C63 / TMŞ", "use": "Ticari / endüstriyel tali dağıtım beslemesi", "scope": "ticari/endustriyel" },
+    { "section_mm2": 25.0, "max_breaker_A": 80, "breaker_type": "TMŞ 80A", "use": "Endüstriyel ana/tali pano beslemesi (hesap/düşüm esas)", "scope": "endustriyel" }
+  ],
+  "socket_outlet_standards": {
+    "TR_EU_Type_F_Schuko": { "standard": "TS 40 / IEC 60884-1", "spec": "230V 50Hz 16A, min. 2.5 mm², orta klemens kesinlikle PE sarı-yeşil, yanlar L/N" },
+    "Industrial_CEE_IEC_60309": { "standard": "IEC 60309", "spec": "Kırmızı 400V (3F+N+PE, 16A/32A/63A, 6h saat konumu), Mavi 230V (1F+N+PE, 16A/32A); IP44/IP67 kapak zorunlu" },
+    "world_comparison": [
+      { "region": "Türkiye / AB (Tip F Schuko)", "standard": "TS 40 / IEC 60884-1", "spec": "230V 50Hz 16A" },
+      { "region": "Fransa / Belçika (Tip E)", "standard": "NF C 61-314", "spec": "230V 50Hz 16A, erkek toprak pimi" },
+      { "region": "İngiltere (Tip G)", "standard": "BS 1363", "spec": "230V 50Hz 13A, fiş içi sigortalı" },
+      { "region": "ABD / Kanada (Tip B)", "standard": "NEMA 5-15 / UL 498", "spec": "120V 60Hz 15A, polarized" },
+      { "region": "Çin / Avustralya (Tip I)", "standard": "GB 2099 / AS/NZS 3112", "spec": "220-230V 50Hz 10A/16A" }
+    ]
+  }
+}

@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saha Karar — Ürün Prototipi ve Plan</title>
+<style>
+  :root {
+    --ink: #161d21;
+    --ink-2: #3b444b;
+    --muted: #667085;
+    --paper: #f3f1e8;
+    --board: #e8e5d9;
+    --white: #ffffff;
+    --acid: #ddfe52;
+    --acid-deep: #c7ef45;
+    --line: #d5d1c3;
+    --blue: #2f6bff;
+    --red: #b42318;
+    --amber: #8a5a12;
+    --green: #17663a;
+    --yellow: #f2dfa8;
+    --gray: #ddd8cb;
+    --shadow: 0 18px 40px rgba(22, 29, 33, 0.10);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(rgba(213, 209, 195, 0.55) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(213, 209, 195, 0.55) 1px, transparent 1px);
+    background-size: 26px 26px;
+    line-height: 1.45;
+  }
+  [hidden] { display: none !important; }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { font-size: clamp(28px, 3.2vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 8px; }
+  h2 { font-size: clamp(20px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 6px; }
+  h3 { font-size: 16px; line-height: 1.2; margin-bottom: 4px; }
+  p { margin-bottom: 8px; }
+  small { font-size: 12px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-variant-numeric: tabular-nums; }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  .muted { color: var(--muted); }
+  .tiny { font-size: 12px; line-height: 1.4; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 22px;
+    background: var(--ink);
+    color: #fff;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 240px; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--acid); color: var(--ink);
+    display: grid; place-items: center;
+    font-weight: 800; letter-spacing: -0.05em;
+  }
+  .brand strong { display: block; line-height: 1.1; }
+  .brand span { display: block; font-size: 11px; color: #c9d0d5; }
+  .topnav { display: flex; gap: 6px; margin-left: auto; }
+  .topnav button, .device-switch button {
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .topnav button:hover, .device-switch button:hover { background: rgba(255,255,255,0.10); }
+  .topnav button.active { background: var(--acid); color: var(--ink); }
+  .top-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: #d9dee2;
+    white-space: nowrap;
+  }
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--acid);
+    display: inline-block;
+  }
+
+  .view { padding: 20px; }
+  .prototype {
+    max-width: 1840px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .board-left {
+    background: rgba(232, 229, 217, 0.96);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 76px;
+  }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  .board-head h2 { font-size: 18px; margin: 0; }
+  .board-head p { margin: 0; font-size: 11px; color: var(--muted); }
+  .notes { display: flex; flex-wrap: wrap; gap: 11px; }
+  .sticky {
+    width: 142px;
+    min-height: 118px;
+    padding: 13px 12px 12px;
+    border-radius: 3px;
+    background: var(--yellow);
+    color: var(--ink);
+    box-shadow: 0 8px 16px rgba(22,29,33,0.13);
+    transform: rotate(var(--rot, -1deg));
+    position: relative;
+  }
+  .sticky.white { background: #fbfaf5; }
+  .sticky.gray { background: var(--gray); }
+  .sticky.acid { background: var(--acid); }
+  .sticky::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 64px;
+    height: 20px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .sticky span { display: block; font: 700 10px/1 ui-monospace, monospace; letter-spacing: 0.08em; opacity: 0.7; margin-bottom: 8px; }
+  .sticky h3 { font-size: 13px; line-height: 1.18; margin: 0 0 5px; }
+  .sticky p { font-size: 11px; line-height: 1.32; margin: 0; }
+  .sticky.small { min-height: 92px; }
+  .sticky.wide { width: 218px; }
+  .note-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(22,29,33,0.25);
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .note-foot strong { display: block; font-size: 11px; margin-bottom: 3px; }
+
+  .board-right { min-width: 0; }
+  .decision-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .decision {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 12px;
+    min-height: 92px;
+  }
+  .decision span {
+    display: inline-block;
+    font: 700 10px/1 ui-monospace, monospace;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  .decision strong { display: block; font-size: 13px; line-height: 1.2; margin-bottom: 4px; }
+  .decision p { font-size: 11px; line-height: 1.35; margin: 0; color: var(--ink-2); }
+
+  .prototype-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 12px;
+  }
+  .prototype-head h1 { font-size: clamp(26px, 2.8vw, 42px); margin: 0; }
+  .prototype-head p { margin: 0; color: var(--muted); font-size: 13px; }
+  .device-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    background: rgba(255,255,255,0.82);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    white-space: nowrap;
+  }
+  .device-switch button {
+    border: 0;
+    background: transparent;
+    border-radius: 999px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+  .device-switch button.active { background: var(--ink); color: #fff; }
+  .stage {
+    background: rgba(255,255,255,0.58);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+  }
+  .screen { width: 100%; }
+  .device-frame {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    background: var(--white);
+    border: 1px solid #c9c4b6;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .stage-caption {
+    max-width: 1120px;
+    margin: 12px auto 0;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* Phone */
+  .phone-frame {
+    max-width: 420px;
+    margin: 0 auto;
+    border: 1px solid #bdb7a9;
+    border-radius: 34px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow);
+  }
+  .phone-status {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    font-size: 11px;
+    color: var(--muted);
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .phone-app { padding: 16px; }
+  .app-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+  .app-head h2 { font-size: 22px; margin: 0; }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .pill.warn { background: #f7e6c8; color: #6b410c; border-color: #e5c79b; }
+  .pill.info { background: #e5edff; color: #1b45a8; border-color: #bfd0ff; }
+  .pill.ok { background: #e1f0e6; color: #14512d; border-color: #b9d7c2; }
+  .progress {
+    display: flex;
+    gap: 5px;
+    margin: 0 0 14px;
+  }
+  .progress span { height: 5px; border-radius: 999px; background: #e4dfd2; flex: 1; }
+  .progress span.done { background: var(--ink); }
+  .capture-card {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    background: #fbfaf5;
+  }
+  .photo-box {
+    width: 112px;
+    height: 112px;
+    border-radius: 10px;
+    background:
+      linear-gradient(90deg, transparent 44%, rgba(22,29,33,0.16) 45%, rgba(22,29,33,0.16) 55%, transparent 56%),
+      linear-gradient(0deg, transparent 44%, rgba(22,29,33,0.16) 45%, rgba(22,29,33,0.16) 55%, transparent 56%),
+      #e9e5d8;
+    border: 1px solid #c9c4b6;
+    position: relative;
+  }
+  .photo-box::after {
+    content: "KAMERAYI DENEY";
+    position: absolute;
+    left: 8px; right: 8px; bottom: 8px;
+    font: 700 8px/1.2 ui-monospace, monospace;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+  }
+  .capture-card h3 { font-size: 15px; margin: 0 0 3px; }
+  .capture-card p { font-size: 11px; color: var(--muted); margin: 0 0 9px; }
+  .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 10px 0; }
+  .quick-grid button, .btn {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .quick-grid button:hover, .btn:hover { background: #f3f0e6; }
+  .btn.primary { background: var(--acid); border-color: #b9dc3f; }
+  .btn.ghost { background: transparent; }
+  .note-card {
+    margin: 10px 0;
+    border: 1px dashed #b9b3a3;
+    border-radius: 12px;
+    padding: 10px 11px;
+    background: #fffdf4;
+  }
+  .note-card strong { display: block; font-size: 12px; margin-bottom: 2px; }
+  .note-card p { font-size: 11px; margin: 0; color: var(--ink-2); }
+  .phone-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; }
+  .phone-actions .btn { padding: 11px 8px; }
+
+  /* Tablet */
+  .tablet-frame { max-width: 940px; margin: 0 auto; }
+  .tablet-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    background: #fbfaf5;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .tablet-app { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.8fr); min-height: 430px; }
+  .tablet-main { padding: 16px; border-right: 1px solid var(--line); min-width: 0; }
+  .tablet-side { padding: 16px; background: #fbfaf5; min-width: 0; }
+  .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .panel-head h2, .panel-head h3 { margin: 0; }
+  .panel-head p { margin: 0; font-size: 11px; color: var(--muted); }
+  .plan-grid { display: grid; grid-template-columns: minmax(180px, 0.9fr) minmax(0, 1.1fr); gap: 12px; align-items: stretch; }
+  .plan-view {
+    min-height: 260px;
+    border: 1px solid #c9c4b6;
+    border-radius: 12px;
+    background:
+      linear-gradient(90deg, transparent 44%, rgba(22,29,33,0.14) 45%, rgba(22,29,33,0.14) 55%, transparent 56%),
+      linear-gradient(0deg, transparent 44%, rgba(22,29,33,0.14) 45%, rgba(22,29,33,0.14) 55%, transparent 56%),
+      #ece8db;
+    position: relative;
+    overflow: hidden;
+  }
+  .plan-view span {
+    position: absolute;
+    left: 10px; top: 10px;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 7px;
+    font-size: 9px;
+    font-weight: 700;
+  }
+  .plan-view::after {
+    content: "PLAN / SAYFA";
+    position: absolute;
+    left: 10px; bottom: 9px;
+    font: 700 9px/1 ui-monospace, monospace;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+  }
+  .diff-list { display: flex; flex-direction: column; gap: 7px; }
+  .diff-row {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px;
+    background: #fff;
+  }
+  .diff-row strong { display: block; font-size: 12px; }
+  .diff-row span:not(.tag) { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .tag {
+    display: inline-block;
+    margin-top: 5px;
+    border-radius: 999px;
+    padding: 2px 6px;
+    font-size: 9px;
+    font-weight: 800;
+    border: 1px solid transparent;
+  }
+  .tag.warn { background: #f7e6c8; color: #6b410c; border-color: #e5c79b; }
+  .tag.info { background: #e5edff; color: #1b45a8; border-color: #bfd0ff; }
+  .tag.ok { background: #e1f0e6; color: #14512d; border-color: #b9d7c2; }
+  .checklist { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+  .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 11px;
+    line-height: 1.3;
+    padding: 6px 0;
+    border-bottom: 1px dashed #ddd8cb;
+  }
+  .checklist input { margin-top: 2px; accent-color: var(--ink); }
+  .side-actions { display: grid; gap: 6px; margin-top: 10px; }
+  .side-actions .btn { padding: 9px 8px; font-size: 11px; }
+  .tablet-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--line);
+    background: #fff;
+  }
+  .tablet-actions .btn { padding: 9px 12px; font-size: 11px; }
+
+  /* Desktop */
+  .desktop-frame { max-width: 1120px; }
+  .desktop-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--line);
+    background: #fbfaf5;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .desktop-app { display: grid; grid-template-columns: 168px minmax(0, 1fr) 260px; min-height: 520px; }
+  .desktop-nav {
+    border-right: 1px solid var(--line);
+    background: #fbfaf5;
+    padding: 14px 10px;
+    font-size: 11px;
+  }
+  .desktop-nav strong { display: block; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .desktop-nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    border-radius: 7px;
+    padding: 7px 8px;
+    margin-bottom: 3px;
+    color: var(--ink-2);
+    font-size: 11px;
+  }
+  .desktop-nav button.active { background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-weight: 700; }
+  .desktop-main { padding: 16px; min-width: 0; }
+  .desktop-side { border-left: 1px solid var(--line); background: #fbfaf5; padding: 14px; min-width: 0; }
+  .report-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+  .report-head h2 { font-size: 24px; margin: 0; }
+  .report-head p { margin: 3px 0 0; font-size: 11px; color: var(--muted); }
+  .report-tools { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .report-tools .btn { padding: 8px 10px; font-size: 11px; }
+  .metric-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .metric {
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: #fff;
+    padding: 10px;
+  }
+  .metric span { display: block; font-size: 10px; color: var(--muted); margin-bottom: 2px; }
+  .metric strong { display: block; font-size: 17px; line-height: 1.15; letter-spacing: -0.02em; }
+  .metric small { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .desktop-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .panel {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    padding: 11px;
+    min-width: 0;
+  }
+  .panel h3 { font-size: 13px; margin: 0 0 7px; }
+  .finding {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 8px;
+    margin-bottom: 6px;
+    background: #fffdf4;
+  }
+  .finding strong { display: block; font-size: 12px; }
+  .finding p { margin: 2px 0 5px; font-size: 10px; color: var(--ink-2); }
+  .finding .tag { margin-top: 0; }
+  .table { width: 100%; border-collapse: collapse; font-size: 10px; }
+  .table th, .table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 5px 4px;
+    border-bottom: 1px solid #e4dfd2;
+  }
+  .table th { color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .side-block { border-bottom: 1px solid #ddd8cb; padding-bottom: 10px; margin-bottom: 10px; }
+  .side-block:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+  .side-block h3 { font-size: 12px; margin: 0 0 6px; }
+  .evidence-list { display: flex; flex-direction: column; gap: 5px; }
+  .evidence-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 6px 7px;
+    background: #fff;
+    font-size: 10px;
+  }
+  .evidence-item span:last-child { color: var(--muted); white-space: nowrap; }
+  .next-list { margin: 0; padding-left: 16px; font-size: 10px; line-height: 1.4; }
+  .next-list li { margin-bottom: 3px; }
+
+  .prototype-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .prototype-foot strong { color: var(--ink); }
+
+  /* Plan view */
+  .plan-wrap { max-width: 1240px; margin: 0 auto; }
+  .plan-head { display: flex; justify-content: space-between; gap: 18px; align-items: flex-end; margin-bottom: 16px; }
+  .plan-head p { margin: 0; color: var(--muted); max-width: 760px; }
+  .plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .plan-card {
+    background: rgba(255,255,255,0.88);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 8px 22px rgba(22,29,33,0.06);
+  }
+  .plan-card.wide { grid-column: 1 / -1; }
+  .plan-card h2 { font-size: 20px; margin: 0 0 6px; }
+  .plan-card p { margin: 0 0 8px; font-size: 12px; color: var(--ink-2); }
+  .plan-card ul, .plan-card ol { margin: 6px 0 0; padding-left: 18px; font-size: 12px; }
+  .plan-card li { margin-bottom: 4px; }
+  .table-wrap { overflow-x: auto; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 11px; min-width: 620px; }
+  table.data th, table.data td {
+    text-align: left;
+    vertical-align: top;
+    padding: 7px 6px;
+    border-bottom: 1px solid #e4dfd2;
+  }
+  table.data th { font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .checklist-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 12px; }
+  .checklist-list li { position: relative; padding-left: 16px; }
+  .checklist-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+  .phase-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #ddd8cb; font-size: 12px; }
+  .phase-row:last-child { border-bottom: 0; }
+  .phase-row strong { display: block; font-size: 11px; }
+  .phase-row span { color: var(--muted); }
+  .open-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 12px; }
+  .open-list li { border-left: 3px solid var(--yellow); padding-left: 8px; }
+
+  @media (max-width: 1180px) {
+    .prototype { grid-template-columns: 300px minmax(0, 1fr); }
+    .decision-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .desktop-app { grid-template-columns: 140px minmax(0, 1fr) 220px; }
+    .tablet-app { grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr); }
+  }
+  @media (max-width: 900px) {
+    .view { padding: 12px; }
+    .topbar { flex-wrap: wrap; }
+    .brand { min-width: auto; }
+    .topnav { margin-left: 0; }
+    .top-status { display: none; }
+    .prototype { grid-template-columns: 1fr; }
+    .board-left { position: static; }
+    .notes { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+    .sticky { flex: 0 0 150px; }
+    .stage { min-height: 0; padding: 14px; }
+    .prototype-head { align-items: flex-start; flex-direction: column; }
+    .device-switch { align-self: flex-start; }
+    .tablet-app, .desktop-app { grid-template-columns: 1fr; }
+    .tablet-main { border-right: 0; border-bottom: 1px solid var(--line); }
+    .tablet-side { border-top: 1px solid var(--line); }
+    .desktop-nav { border-right: 0; border-bottom: 1px solid var(--line); display: flex; gap: 4px; overflow-x: auto; }
+    .desktop-nav strong { display: none; }
+    .desktop-nav button { width: auto; white-space: nowrap; }
+    .desktop-side { border-left: 0; border-top: 1px solid var(--line); }
+    .desktop-columns { grid-template-columns: 1fr; }
+    .metric-row { grid-template-columns: 1fr; }
+    .plan-grid { grid-template-columns: 1fr; }
+    .checklist-list, .open-list { grid-template-columns: 1fr; }
+    .plan-head { flex-direction: column; align-items: flex-start; }
+    .phone-actions { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">SK</div>
+    <div>
+      <strong>Saha Karar</strong>
+      <span>Beyin fırtınası → nihai tasarım / prototip v1</span>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="Görünüm">
+    <button type="button" data-view-target="prototype" class="active">Prototip</button>
+    <button type="button" data-view-target="plan">Plan</button>
+  </nav>
+  <div class="top-status"><span class="status-dot" aria-hidden="true"></span> Örnek veri · Sertifika/uygunluk belgesi değil</div>
+</header>
+
+<main>
+  <section id="view-prototype" class="view" aria-label="Nihai ürün prototipi">
+    <div class="prototype">
+      <aside class="board-left" aria-labelledby="fikir-head">
+        <div class="board-head">
+          <h2 id="fikir-head">Fikir tahtası</h2>
+          <p>Postitler · solda</p>
+        </div>
+        <div class="notes" aria-label="Beyin fırtınası postitleri">
+          <article class="sticky acid" style="--rot:-1.4deg">
+            <span>P1</span>
+            <h3>Ürün</h3>
+            <p>Form değil; saha karar destek + kanıt yönetimi.</p>
+          </article>
+          <article class="sticky white" style="--rot:0.9deg">
+            <span>P2</span>
+            <h3>Platform</h3>
+            <p>Telefon kapture, tablet annotasyon, masaüstü karar.</p>
+          </article>
+          <article class="sticky gray" style="--rot:-0.7deg">
+            <span>P3</span>
+            <h3>Müşteri</h3>
+            <p>Alıcı / eksper / emlakçı aynı değil; üretici ve tüketici.</p>
+          </article>
+          <article class="sticky acid" style="--rot:1.1deg">
+            <span>P4</span>
+            <h3>Plan–Saha</h3>
+            <p>Plan kalemi ile saha gözlemi; otomatik “uygunluk” değil.</p>
+          </article>
+          <article class="sticky white" style="--rot:-1deg">
+            <span>P5</span>
+            <h3>Kanıt</h3>
+            <p>K1 eksikse “GÜVENLİ” üretilmez; eksik alanlar açık.</p>
+          </article>
+          <article class="sticky acid" style="--rot:0.6deg">
+            <span>P6</span>
+            <h3>Cihaz devri (opsiyonel)</h3>
+            <p>Tek cihazda tamamlama ana akış; devir/QR/senkron ileri faz.</p>
+          </article>
+          <article class="sticky yellow" style="--rot:-0.8deg">
+            <span>P7</span>
+            <h3>Aksiyon</h3>
+            <p>Platforma göre aksiyon seti; yetenek yoksa alternatif.</p>
+          </article>
+          <article class="sticky white" style="--rot:1.3deg">
+            <span>P8</span>
+            <h3>Rapor</h3>
+            <p>L2 özet + L3 detay; alıcı/eksper/emlakçı dili farklı.</p>
+          </article>
+          <article class="sticky gray" style="--rot:-1.2deg">
+            <span>P9</span>
+            <h3>Güven</h3>
+            <p>Sertifika değil; sorumluluk ve uzman sınırı korunur.</p>
+          </article>
+          <article class="sticky acid" style="--rot:0.8deg">
+            <span>P10</span>
+            <h3>Test</h3>
+            <p>Eldiven/güneş/tek el/offline; 44–48 px; 3 cihaz.</p>
+          </article>
+          <article class="sticky white small" style="--rot:-0.5deg">
+            <span>X1</span>
+            <h3>Çıkarılan</h3>
+            <p>Tek responsive, her cihazda her buton, otomatik güvenlik iddiası.</p>
+          </article>
+          <article class="sticky yellow small" style="--rot:1deg">
+            <span>X2</span>
+            <h3>Ertelenen</h3>
+            <p>BLE uzak kontrol, dış kamera, otomatik CAD fark analizi.</p>
+          </article>
+        </div>
+        <div class="note-foot">
+          <strong>Nasıl okunur?</strong>
+          Soldaki postitler fikir; sağdaki karar etiketleri (D1–D10) nihai tasarım. Plan görünümünde her postitin hangi karara gittiği listelenir.
+        </div>
+      </aside>
+
+      <section class="board-right" aria-labelledby="prototip-head">
+        <div class="decision-strip" aria-label="Nihai kararlar">
+          <div class="decision"><span>D1</span><strong>Ürün</strong><p>Kanıtla karar destek; form değil.</p></div>
+          <div class="decision"><span>D2</span><strong>Platform</strong><p>Telefon / tablet / masaüstü; ortak veri.</p></div>
+          <div class="decision"><span>D3</span><strong>Segment</strong><p>Üretici ve tüketici; üyelik farklı.</p></div>
+          <div class="decision"><span>D4</span><strong>Plan–Saha</strong><p>Fark + teyit; otomatik uygunluk yok.</p></div>
+        </div>
+
+        <div class="prototype-head">
+          <div>
+            <p class="eyebrow">Nihai ürün tasarımı</p>
+            <h1 id="prototip-head">Saha çalışma alanı</h1>
+            <p>Ana akış: tek cihazda tamamlanabilir. Cihaz seçici yalnızca karşılaştırma/design; devir opsiyonel.</p>
+          </div>
+          <div class="device-switch" role="group" aria-label="Cihaz seçimi">
+            <button type="button" data-device="phone" class="active" aria-pressed="true">Telefon</button>
+            <button type="button" data-device="tablet" aria-pressed="false">Tablet</button>
+            <button type="button" data-device="desktop" aria-pressed="false">Masaüstü</button>
+          </div>
+        </div>
+
+        <div class="stage">
+          <section class="screen" data-screen="phone" aria-label="Telefon prototipi">
+            <div class="phone-frame">
+              <div class="phone-status">
+                <span>09:41 · Saha</span>
+                <span>Offline · kayıt local</span>
+              </div>
+              <div class="phone-app">
+                <div class="app-head">
+                  <div>
+                    <p class="eyebrow">Saha · Kapture</p>
+                    <h2>Panoyu kaydet</h2>
+                  </div>
+                  <span class="pill warn">K1 eksik</span>
+                </div>
+                <div class="progress" aria-label="İlerleme">
+                  <span class="done"></span><span class="done"></span><span></span><span></span><span></span>
+                </div>
+                <div class="capture-card">
+                  <div class="photo-box" aria-hidden="true"></div>
+                  <div>
+                    <h3>Yakın çekim</h3>
+                    <p>Priz / konektör / etiket. Telefonu detaya yaklaştır; tablet için ayrı çekim.</p>
+                    <button class="btn primary" type="button">Fotoğraf al</button>
+                  </div>
+                </div>
+                <div class="quick-grid" aria-label="Hızlı aksiyonlar">
+                  <button type="button">Işık</button>
+                  <button type="button">Ses notu</button>
+                  <button type="button">Ölçüm</button>
+                </div>
+                <div class="note-card">
+                  <strong>Metin sonraya</strong>
+                  <p>Kısa not: “3. priz kısmen görünür”. Detay ve düzeltme bu cihazda da tamamlanabilir; başka cihaz isteğe bağlı.</p>
+                </div>
+                <div class="phone-actions">
+                  <button class="btn ghost" type="button">Kaydet</button>
+                  <button class="btn primary" type="button">Bu cihazda devam</button>
+                </div>
+                <p class="tiny muted" style="margin:8px 0 0">Opsiyonel: başka cihazla senkron/aktarım gerekli değil.</p>
+              </div>
+            </div>
+            <p class="stage-caption">Telefon: kamera, yakın detay, ışık, ses. Uzun metin zorlanmaz; tek cihazda tamamlanabilir. Devir opsiyonel.</p>
+          </section>
+
+          <section class="screen" data-screen="tablet" aria-label="Tablet prototipi" hidden>
+            <div class="tablet-frame device-frame">
+              <div class="tablet-bar">
+                <span>Saha · Annotate · Tablet + kalem</span>
+                <span>Örnek proje: Örnek Ev</span>
+              </div>
+              <div class="tablet-app">
+                <div class="tablet-main">
+                  <div class="panel-head">
+                    <div>
+                      <p class="eyebrow">Plan–Saha</p>
+                      <h2>Plan kalemi vs saha</h2>
+                      <p>Otomatik “uygunluk” yok; fark + teyit.</p>
+                    </div>
+                    <button class="btn" type="button">Kalemle işaretle</button>
+                  </div>
+                  <div class="plan-grid">
+                    <div class="plan-view" aria-label="Plan önizlemesi"><span>PLAN / SAYFA</span></div>
+                    <div class="diff-list">
+                      <div class="diff-row">
+                        <strong>Priz grubu</strong>
+                        <span>Plan: 4 · Saha: 3</span>
+                        <span class="tag warn">Teyit gerek</span>
+                      </div>
+                      <div class="diff-row">
+                        <strong>RCD tipi</strong>
+                        <span>AC Tipi · inverter kanıtı yok</span>
+                        <span class="tag info">Yük tipi</span>
+                      </div>
+                      <div class="diff-row">
+                        <strong>Toprak / pratik</strong>
+                        <span>21 Ω · yasal kritik sınır değil</span>
+                        <span class="tag warn">Pratik/B</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <aside class="tablet-side">
+                  <div class="panel-head">
+                    <div>
+                      <h3>Kontrol</h3>
+                      <p>7/12 tamam</p>
+                    </div>
+                    <span class="pill info">K1</span>
+                  </div>
+                  <div class="checklist">
+                    <label><input type="checkbox" checked> Pano / bölme</label>
+                    <label><input type="checkbox" checked> Sigorta / ayar</label>
+                    <label><input type="checkbox"> RCD tipi / yük</label>
+                    <label><input type="checkbox"> Topraklama</label>
+                    <label><input type="checkbox"> İzolasyon</label>
+                    <label><input type="checkbox"> Temsil / kesme</label>
+                    <label><input type="checkbox"> Görsel kanıt</label>
+                  </div>
+                  <div class="side-actions">
+                    <button class="btn" type="button">Metin ekle</button>
+                    <button class="btn" type="button">Ölçüm gir</button>
+                  </div>
+                </aside>
+              </div>
+              <div class="tablet-actions">
+                <span class="tiny muted">Kalem/metin: işaretleme ve not. Kamera: stand/import/telefon.</span>
+                <button class="btn primary" type="button">Bu cihazda tamamla</button>
+              </div>
+            </div>
+            <p class="stage-caption">Tablet: kalem/metin/plan markup, ölçüm, karşılaştırma. Tek cihazda tamamlanabilir; devir opsiyonel.</p>
+          </section>
+
+          <section class="screen" data-screen="desktop" aria-label="Masaüstü prototipi" hidden>
+            <div class="desktop-frame device-frame">
+              <div class="desktop-bar">
+                <span>Saha Karar · Örnek Ev · Rol: Eksper</span>
+                <span>K1 eksik · karar kesinleşmedi</span>
+              </div>
+              <div class="desktop-app">
+                <nav class="desktop-nav" aria-label="Ana bölümler">
+                  <strong>Workspace</strong>
+                  <button class="active" type="button">Saha</button>
+                  <button type="button">Plan–Saha</button>
+                  <button type="button">Karar</button>
+                  <button type="button">Raporlar</button>
+                  <button type="button">Ayarlar</button>
+                </nav>
+                <main class="desktop-main">
+                  <div class="report-head">
+                    <div>
+                      <p class="eyebrow">Karar / Rapor</p>
+                      <h2>VERİ YETERSİZ · K1 ölçüm şart</h2>
+                      <p>Örnek veri. Bu çıktı sertifika, resmi uygunluk belgesi veya canlı iş yetkisi değildir.</p>
+                    </div>
+                    <div class="report-tools">
+                      <button class="btn" type="button" id="langBtn" aria-live="polite">Rapor dili: Alıcı</button>
+                      <button class="btn" type="button">L2</button>
+                      <button class="btn primary" type="button">PDF / Kopyala</button>
+                    </div>
+                  </div>
+                  <div class="metric-row">
+                    <div class="metric"><span>Karar</span><strong>VERİ YETERSİZ</strong><small>K1 ölçüm şart</small></div>
+                    <div class="metric"><span>K1</span><strong>Eksik</strong><small>Meger, RCD, Zs</small></div>
+                    <div class="metric"><span>Farklar</span><strong>2 teyit</strong><small>Otomatik uygunluk yok</small></div>
+                  </div>
+                  <div class="desktop-columns">
+                    <section class="panel">
+                      <h3>Bulgu / fark</h3>
+                      <div class="finding">
+                        <strong>Priz grubu: plan 4, saha 3</strong>
+                        <p>Gözlem eksik/gözlemlenemez; neden teyit gerekir. Otomatik “eksik priz” sayılmaz.</p>
+                        <span class="tag warn">Teyit</span>
+                      </div>
+                      <div class="finding">
+                        <strong>RCD AC Tipi · inverter kanıtı yok</strong>
+                        <p>Yük tipi doğrulanmadı; otomatik kritik değil. Teyit sonrası değerlendirme.</p>
+                        <span class="tag info">Yük tipi</span>
+                      </div>
+                    </section>
+                    <section class="panel">
+                      <h3>Plan–Saha</h3>
+                      <div class="table-wrap">
+                        <table class="table">
+                          <thead><tr><th>Kalem</th><th>Plan</th><th>Saha</th><th>Durum</th></tr></thead>
+                          <tbody>
+                            <tr><td>Priz grubu</td><td>4</td><td>3</td><td>Teyit</td></tr>
+                            <tr><td>RCD / yük</td><td>AC</td><td>Kanıt yok</td><td>Teyit</td></tr>
+                            <tr><td>Toprak pratik</td><td>—</td><td>21 Ω</td><td>Pratik/B</td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                  <p class="tiny muted" style="margin:10px 0 0"><strong id="langSummary">Alıcı dili:</strong> kısa özet, öncelikli adımlar, görsel kanıt; teknik ek ayrı.</p>
+                </main>
+                <aside class="desktop-side">
+                  <div class="side-block">
+                    <h3>Kanıt</h3>
+                    <div class="evidence-list">
+                      <div class="evidence-item"><span>Priz fotoğrafı</span><span>SHA-256</span></div>
+                      <div class="evidence-item"><span>Ölçüm notu</span><span>14:02</span></div>
+                      <div class="evidence-item"><span>Plan sayfası</span><span>v3</span></div>
+                    </div>
+                  </div>
+                  <div class="side-block">
+                    <h3>Sıradaki adım</h3>
+                    <ol class="next-list">
+                      <li>K1 ölçümlerini gir.</li>
+                      <li>Farkları teyit et.</li>
+                      <li>L2/L3 raporu oluştur.</li>
+                    </ol>
+                  </div>
+                  <div class="side-block">
+                    <h3>Yetki</h3>
+                    <p class="tiny" style="margin:0">Saha/ekip/rapor rolleri. Rapor dili alıcı/eksper/emlakçı arasında değişir.</p>
+                  </div>
+                </aside>
+              </div>
+            </div>
+            <p class="stage-caption">Masaüstü: karşılaştırma, düzeltme, rapor. Kamera için upload/scan/dış kamera; klavye/fare.</p>
+          </section>
+        </div>
+
+        <div class="prototype-foot">
+          <div><strong>Akış:</strong> Kapture → Annotate → Karar/Rapor. Her cihazda tek başına tamamlanabilir; devir opsiyonel.</div>
+          <button class="btn" type="button" id="togglePlan">Planı gör</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="view-plan" class="view" hidden aria-label="Ürün planı">
+    <div class="plan-wrap">
+      <div class="plan-head">
+        <div>
+          <p class="eyebrow">Plan</p>
+          <h1>Postitlerden nihai ürün tasarımına</h1>
+        </div>
+        <p>Bu plan, prototiptaki kararları kaynak postitlere bağlar. Canlı uygulama/test edilmemiştir; prototip örnektir.</p>
+      </div>
+
+      <div class="plan-grid">
+        <section class="plan-card wide">
+          <h2>Postit → nihai karar</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Postit</th><th>Fikir</th><th>Nihai karar / kullanım</th></tr></thead>
+              <tbody>
+                <tr><td>P1</td><td>Form değil, karar destek + kanıt</td><td>D1: çekirdek; ölçüm/kanıt/K1/bulgu/rapor.</td></tr>
+                <tr><td>P2</td><td>Telefon / tablet / masaüstü</td><td>D2: üç platform modu; ortak veri motoru; aksiyon seti farklı.</td></tr>
+                <tr><td>P3</td><td>Alıcı / eksper / emlakçı aynı değil</td><td>D3: üretici ile tüketici; üyelik ve rapor dili farklı.</td></tr>
+                <tr><td>P4</td><td>Plan–Saha kıyası</td><td>D4: plan kalemi + saha gözlemi; fark/teyit; otomatik uygunluk yok.</td></tr>
+                <tr><td>P5</td><td>K1 eksikse güvenli değil</td><td>D5: K1 paketi; eksikse VERİ YETERSİZ veya REVİZYON + K1 notu.</td></tr>
+                <tr><td>P6</td><td>Cihaz devri (opsiyonel) / BLE</td><td>D6: ana akışta devir yok; tek cihaz tamamlanır. Devir/QR/senkron ileri faz.</td></tr>
+                <tr><td>P7</td><td>Platform aksiyon seti</td><td>D7: telefonda kapture, tablette annotasyon, masaüstünde karar.</td></tr>
+                <tr><td>P8</td><td>L2/L3 rapor</td><td>D8: L2 hızlı özet; L3 teknik detay; dil/şablon farklı.</td></tr>
+                <tr><td>P9</td><td>Sertifika değil</td><td>D9: sorumluluk/uzman sınırı; rapor dili ve uyarılar.</td></tr>
+                <tr><td>P10</td><td>Saha testi</td><td>D10: 3 cihaz, eldiven/güneş/tek el/offline, 44–48 px.</td></tr>
+                <tr><td>X1</td><td>Çıkarılan: tek responsive, her buton, otomatik güvenlik</td><td>Kapsam dışı; platform adaptif ve kanıt gate.</td></tr>
+                <tr><td>X2</td><td>Ertelenen: BLE kontrol, dış kamera, CAD fark</td><td>İleri faz; gerekçe/güvenlik/entegrasyon sonrası.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="plan-card">
+          <h2>Ürün tezi</h2>
+          <p>Kanıtla, ölç, gerekçelendir; saha hızlı, inceleme derin. “Güvenli” iddiası kanıt ve teyitle birlikte gelir; yoksa veri yetersizdir.</p>
+          <ul>
+            <li>Saha: hızlı kanıt, az metin, büyük dokunuş, offline.</li>
+            <li>İnceleme: yoğun veri, karşılaştırma, teyit, rapor.</li>
+            <li>Rapor: L2 özet + L3 detay; alıcı/eksper/emlakçı dili.</li>
+            <li>Sınır: sertifika/resmî uygunluk/canlı iş değil.</li>
+          </ul>
+        </section>
+
+        <section class="plan-card">
+          <h2>Segment ve üyelik</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Kitle</th><th>İş / ödeyen</th><th>Üyelik</th></tr></thead>
+              <tbody>
+                <tr><td>Ev alıcı</td><td>Satın alma/kiralama; çoğu zaman alıcı/ev sahibi</td><td>Tek seferlik rapor + isteğe bağlı takip/revizyon; çok ev/portföy ayrı</td></tr>
+                <tr><td>Eksper/elektrikçi</td><td>Saha üretimi; profesyonel/şirket</td><td>Saha lisansı + ekip lisansı; kullanım/rapor kotası; kurumsal</td></tr>
+                <tr><td>Emlakçı/ofis</td><td>İlan/transaction; ofis/ekip</td><td>Ofis aboneliği + aktiv ilan/rapor paketi; marka/paylaşım/CRM</td></tr>
+                <tr><td>Yönetici/portföy</td><td>Tekrarlı inceleme; yönetim</td><td>Portföy aboneliği (ileride)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="plan-card">
+          <h2>Platform modları</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Cihaz</th><th>Güçlü</th><th>Zayıf/kısıt</th><th>Ana aksiyon</th></tr></thead>
+              <tbody>
+                <tr><td>Telefon</td><td>Kamera, yakın detay, ışık, ses, GPS</td><td>Uzun metin, plan kanvası, yoğun tablo</td><td>Fotoğraf, ışık, ses, hızlı ölçüm, bu cihazda tamamla</td></tr>
+                <tr><td>Tablet</td><td>Kalem/metin, büyük ekran, plan markup</td><td>Tek elde kamera ergonomisi; flaş her cihazda yok</td><td>İşaretle, metin, ölçüm, karşılaştır</td></tr>
+                <tr><td>Masaüstü</td><td>Klavye/fare, tablo, rapor, yazdırma</td><td>Mobil kamera/tek elde</td><td>Karşılaştır, düzelt, dışa aktar, paylaş</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="plan-card">
+          <h2>Plan–Saha akışı</h2>
+          <ol>
+            <li>Plan yükle/sürüm: tür, sayfa, kaynak, tarih, revizyon, birim/ölçek.</li>
+            <li>Plan kalemleri: önce elle; sonra OCR/AI öneri + insan onayı.</li>
+            <li>Saha gözlemi: fotoğraf/not/ölçüm; plan kalemine bağlanabilir.</li>
+            <li>Eşleştirme: öneri + teyit; “aynı görünüyor” otomatik uyumlu değil.</li>
+            <li>Kıyas: uyumlu/eksik/fazla/değişim/karşılaştırılamaz/teyit.</li>
+            <li>Rapor: plan sürümü, saha tarihi, yöntem, sınırlamalar; karar sertifikası değil.</li>
+          </ol>
+        </section>
+
+        <section class="plan-card">
+          <h2>Cihaz devri / bağlantı (opsiyonel)</h2>
+          <ul>
+            <li><strong>Ana ilke:</strong> tek cihazda birincil iş tamamlanır; devir/aktarım zorunlu değil.</li>
+            <li>Önce: hesap cihaz listesi + QR/kısa kod + yerel ağ/bulut senkron; yalnızca kullanıcı isterse.</li>
+            <li>BLE: eşleştirme/durum/hafif komut; büyük fotoğraf/video için uygun değil.</li>
+            <li>Uzak kontrol: varsayılan kapalı; açık onay, görünür oturum, iptal.</li>
+            <li>Senkron: yerel önce, olay kaydı, idempotent, hash’li kanıt, çakışma yan yana; sessiz ezme yok. “Local only/senkron bekliyor” görünür.</li>
+            <li>Platform kısıtları: web/PWA BLE/arka plan; native gerekebilir.</li>
+          </ul>
+        </section>
+
+        <section class="plan-card">
+          <h2>MVP ve yol haritası</h2>
+          <div class="phase-row"><span>0 · Doğrulama</span><span>15–30 görüşme/kitle; konkür MVP; fiyat/ödeme testi; üretici-talep pilotu.</span></div>
+          <div class="phase-row"><span>1 · Tasarım</span><p>Bu prototip; 3 cihaz, tek cihaz tamamlama; devir opsiyonel; plan–Saha; erişilebilirlik; durumlar.</p></div>
+          <div class="phase-row"><span>2 · Saha MVP</span><p>Proje/oturum, kanıt, ölçüm, checklist, K1, bulgu, L2/L3, offline.</p></div>
+          <div class="phase-row"><span>3 · Rapor/ekip</span><p>Versiyon, karşılaştırma, rolleri, ofis/portföy, dışa aktarma.</p></div>
+          <div class="phase-row"><span>4 · Cihaz/BLE</span><p>QR/hesap senkron; BLE hafif kontrol; dış camera; uzak kontrol ayrı politika.</p></div>
+        </section>
+
+        <section class="plan-card">
+          <h2>Kabul kriterleri</h2>
+          <ul class="checklist-list">
+            <li>K1 eksikse “GÜVENLİ” üretilmez.</li>
+            <li>Plan–Saha’da otomatik “uygunluk” yok; teyit/eksik kırmızı/yellow durum.</li>
+            <li>Telefonda uzun metin zorunlu değil; detay sonraya kayar.</li>
+            <li>Tablet kalem/metin; kamera stand/import alternatifi.</li>
+            <li>Masaüstünde kıyas/düzeltme/rapor; klavye/fare.</li>
+            <li>Tek cihaz akış çalışır; cihaz devri opsiyonel. Devir butonu zorunlu akışta olmasın.</li>
+            <li>Offline/local-only görünür; senkron/çakışma şeffaf.</li>
+            <li>44–48 px hedef, kontrast, klavye, ekran okuyucu, reduced motion.</li>
+            <li>Rapor/sertifika sınırı ve sorumluluk uyarısı.</li>
+            <li>Örnek veri; sahte metrik/testimonial yok.</li>
+          </ul>
+        </section>
+
+        <section class="plan-card">
+          <h2>Açık sorular</h2>
+          <ul class="open-list">
+            <li>Hangi kitle ilk ödedi? Alıcı mı, eksper mi, emlakçı ofisi mi?</li>
+            <li>Plan verisi ne kadar yapılandırılmış? PDF/IMG mi, CAD mi?</li>
+            <li>Eksper üretimi elimizde mi, partner mi? Kalite/sorumluluk kim?</li>
+            <li>Ücretsiz alıcı raporu mümkün mü; yoksa tümü ödemeli mi?</li>
+            <li>BLE/uzak kontrol gerçekten ihtiyaç mı, yoksa cihaz devri yeterli mi?</li>
+            <li>Rapor dili/şablonları hukuki/sorumluluk açısından kim onaylar?</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const viewButtons = document.querySelectorAll("[data-view-target]");
+  const prototypeView = document.getElementById("view-prototype");
+  const planView = document.getElementById("view-plan");
+  const deviceButtons = document.querySelectorAll("[data-device]");
+  const screens = document.querySelectorAll("[data-screen]");
+  const langBtn = document.getElementById("langBtn");
+  const langSummary = document.getElementById("langSummary");
+  const languages = ["Alıcı", "Eksper", "Emlakçı"];
+  let langIndex = 0;
+
+  function setView(view) {
+    const isPrototype = view === "prototype";
+    prototypeView.hidden = !isPrototype;
+    planView.hidden = isPrototype;
+    viewButtons.forEach((btn) => {
+      const active = btn.dataset.viewTarget === view;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function setDevice(device) {
+    deviceButtons.forEach((btn) => {
+      const active = btn.dataset.device === device;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    screens.forEach((screen) => {
+      screen.hidden = screen.dataset.screen !== device;
+    });
+  }
+
+  viewButtons.forEach((btn) => {
+    btn.addEventListener("click", () => setView(btn.dataset.viewTarget));
+  });
+
+  deviceButtons.forEach((btn) => {
+    btn.addEventListener("click", () => setDevice(btn.dataset.device));
+  });
+
+  langBtn.addEventListener("click", () => {
+    langIndex = (langIndex + 1) % languages.length;
+    const lang = languages[langIndex];
+    langBtn.textContent = "Rapor dili: " + lang;
+    if (lang === "Alıcı") {
+      langSummary.textContent = "Alıcı dili: kısa özet, öncelikli adımlar, görsel kanıt; teknik ek ayrı.";
+    } else if (lang === "Eksper") {
+      langSummary.textContent = "Eksper dili: ölçüm/kanıt/standart referansı/K1/kör noktalar; teknik ek.";
+    } else {
+      langSummary.textContent = "Emlakçı dili: müşteriye uygun özet, hızlı paylaşım, öncelikli adımlar; teknik ek ayrı.";
+    }
+  });
+
+  document.getElementById("togglePlan").addEventListener("click", () => setView("plan"));
+
+  setDevice("phone");
+  setView("prototype");
+</script>
+</body>
+</html>

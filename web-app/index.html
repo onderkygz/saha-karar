@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161D21">
+  <title>Saha Karar · Masaüstü Ekspertiz Stüdyosu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#ana-içerik">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+          <path d="M33.5 29.5L28 36.5H32.5L30.5 42.5L36 35.5H31.5L33.5 29.5Z" fill="#161D21"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>Masaüstü Ekspertiz Stüdyosu</span>
+      </div>
+    </div>
+
+    <div class="topbar-status">
+      <span class="status-pill" id="healthBadge" role="status">Kontrol ediliyor...</span>
+      <label class="server-field" for="apiBaseInput">
+        <span>Sunucu</span>
+        <input id="apiBaseInput" type="url" value="" placeholder="http://92.6.72.58:8080" autocomplete="off">
+      </label>
+      <button type="button" id="checkHealthBtn" class="button button-ghost">Bağlantıyı doğrula</button>
+    </div>
+  </header>
+
+  <nav class="view-nav" aria-label="Saha bölümleri">
+    <a class="view-nav-link is-active" href="#projeler-view">Projeler</a>
+    <a class="view-nav-link" href="#saha-view">Saha</a>
+    <a class="view-nav-link" href="#k1-view">K1</a>
+    <a class="view-nav-link" href="#karar-view">Karar</a>
+    <a class="view-nav-link" href="#rapor-view">Rapor</a>
+  </nav>
+
+  <main id="ana-içerik" class="studio-shell">
+    <section class="project-strip" id="projeler-view" aria-labelledby="proje-basligi">
+      <div class="project-main">
+        <p class="eyebrow">Aktif proje / Örnek veri</p>
+        <h1 id="proje-basligi">Örnek Ev <span>· Kadıköy</span></h1>
+        <p class="project-sub">Sigorta panosu / 3. kat · Plan 4, saha 3 · 21 Ω / 2.5 MΩ</p>
+      </div>
+      <div class="project-status">
+        <span class="status-pill status-warn" id="k1ProjectBadge">K1 eksik</span>
+        <span class="status-pill" id="teyitProjectBadge">2 teyit</span>
+        <span class="status-pill status-muted" id="locationProjectBadge">Konum test_bypass</span>
+      </div>
+    </section>
+
+    <section class="command-section" aria-labelledby="komut-basligi">
+      <div class="section-heading">
+        <h2 id="komut-basligi">Saha komutları</h2>
+        <span>Tek cihazda tamamla</span>
+      </div>
+      <div class="shortcut-grid" id="shortcutGrid">
+        <button type="button" class="shortcut-card" data-shortcut="new">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+          <strong>Yeni ekspertiz</strong><span>Oturum aç</span>
+        </button>
+        <button type="button" class="shortcut-card" data-shortcut="continue">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12s2-6 8-6 8 6 8 6-2 6-8 6-8-6-8-6Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <strong>İncelemeye devam</strong><span>Bulgulara geç</span>
+        </button>
+        <button type="button" class="shortcut-card" data-shortcut="teyit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg>
+          <strong>Bekleyen teyitler</strong><span>2 kayıt</span>
+        </button>
+        <button type="button" class="shortcut-card" data-shortcut="past">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V8l8-4 8 4v11M4 19h16M9 19v-5h6v5"/></svg>
+          <strong>Geçmiş projeler</strong><span>Örnek liste</span>
+        </button>
+        <button type="button" class="shortcut-card" data-shortcut="pano">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          <strong>Pano</strong><span>Sigorta / dağıtım</span>
+        </button>
+        <button type="button" class="shortcut-card" data-shortcut="priz">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l2 5v13H6V8l2-5Z"/><path d="M9 12h6M9 16h6"/></svg>
+          <strong>Priz</strong><span>Bağlantı / anahtar</span>
+        </button>
+        <button type="button" class="shortcut-card" data-shortcut="termal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg>
+          <strong>Termal</strong><span>Isınma / renk</span>
+        </button>
+        <button type="button" class="shortcut-card" data-shortcut="plan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V8l8-4 8 4v10M4 18h16M9 18v-5h6v5"/></svg>
+          <strong>Plan kıyası</strong><span>Fark / teyit</span>
+        </button>
+        <button type="button" class="shortcut-card" data-shortcut="measure">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9l8-5 8 5v10M4 19h16M9 19v-5h6v5"/></svg>
+          <strong>Ölçüm</strong><span>K1 paketi</span>
+        </button>
+        <button type="button" class="shortcut-card" data-shortcut="ai">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7L12 3Z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15Z"/></svg>
+          <strong>AI analizi</strong><span>Görsel çıkarım</span>
+        </button>
+        <button type="button" class="shortcut-card" data-shortcut="report">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/><path d="M9 8h6M9 12h6"/></svg>
+          <strong>Raporlar</strong><span>L2 / L3</span>
+        </button>
+        <button type="button" class="shortcut-card" data-shortcut="verify-plan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V10l8-5 8 5v9M4 19h16M9 19v-5h6v5"/></svg>
+          <strong>Plan teyidi</strong><span>Otomatik uygunluk yok</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="workspace-column">
+        <section class="panel" aria-labelledby="oturum-basligi">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">01 / Oturum</p>
+              <h2 id="oturum-basligi">Yürütme ve üye rolü</h2>
+            </div>
+            <span id="sessionIdBadge" class="pill pill-neutral mono">Oturum yok</span>
+          </div>
+
+          <form id="sessionForm" class="stack">
+            <div class="field">
+              <label for="addrInput">Yapı / Daire Adresi</label>
+              <input id="addrInput" type="text" required value="İstanbul Kadıköy Caferağa Örnek Daire" placeholder="Adres girin">
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="roleSelect">Üye Rolü (user_role)</label>
+                <select id="roleSelect">
+                  <option value="eksper">Eksper (Varsayılan L3)</option>
+                  <option value="alici">Alıcı (Varsayılan L2)</option>
+                  <option value="emlakci">Emlakçı (Varsayılan L2)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="facilitySelect">Tesis Sınıfı</label>
+                <select id="facilitySelect">
+                  <option value="konut">Konut</option>
+                  <option value="ticari">Ticari / İş Yeri</option>
+                  <option value="endustriyel">Endüstriyel</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="earthingSelect">Şebeke Tipi</label>
+                <select id="earthingSelect">
+                  <option value="TT">TT (Türkiye Konut)</option>
+                  <option value="TN-S">TN-S</option>
+                  <option value="TN-C-S">TN-C-S</option>
+                  <option value="IT">IT</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="phaseSelect">Besleme Fazı</label>
+                <select id="phaseSelect">
+                  <option value="1F_230V">Monofaze (1F 230V)</option>
+                  <option value="3F_400V">Trifaze (3F 400V)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="button button-primary">Canlı oturum başlat</button>
+          </form>
+
+          <div id="locationStampBox" class="notice notice-neutral">
+            Oturum açıldığında konum kapısı damgası (<code>test_bypass</code> / <code>strict</code>) burada görünür.
+          </div>
+
+          <hr class="divider">
+
+          <div id="k1-view" class="panel-head">
+            <div>
+              <p class="eyebrow">02 / K1</p>
+              <h2>Cihaz ölçümleri</h2>
+            </div>
+            <span class="pill pill-info">Bağımsız K1</span>
+          </div>
+          <form id="k1Form" class="stack">
+            <div class="form-grid">
+              <div class="field">
+                <label for="earthOhmInput">Topraklama (Ω)</label>
+                <input id="earthOhmInput" type="number" step="0.1" placeholder="Örn: 21">
+              </div>
+              <div class="field">
+                <label for="megerInput">Yalıtım / Meger (MΩ)</label>
+                <input id="megerInput" type="number" step="0.1" placeholder="Örn: 2.5">
+              </div>
+            </div>
+            <div class="field">
+              <label for="rcdTestSelect">30 mA RCD Açma Testi</label>
+              <select id="rcdTestSelect">
+                <option value="">Ölçülmedi (Eksik)</option>
+                <option value="pass">Geçti (Pass)</option>
+                <option value="fail">Kaldı / Açmadı (Fail)</option>
+              </select>
+            </div>
+            <button type="submit" id="saveK1Btn" class="button button-dark" disabled>K1 ölçümlerini değerlendir</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="workspace-column">
+        <section class="panel" id="saha-view" aria-labelledby="foto-basligi">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">03 / Kanıt</p>
+              <h2 id="foto-basligi">Canlı fotoğraf analizi (K2 Vision)</h2>
+            </div>
+            <span id="visionModelBadge" class="pill pill-neutral mono">Hazır</span>
+          </div>
+
+          <div class="dropzone" id="photoDropzone">
+            <input id="photoFileInput" type="file" accept="image/*" class="sr-only">
+            <div class="dropzone-row">
+              <div>
+                <strong>Sigorta panosu / priz / buat fotoğrafı yükle</strong>
+                <span>Fotoğraf SHA-256 ile damgalanır ve Vision zinciriyle K2 şemasına çıkarılır.</span>
+              </div>
+              <div class="dropzone-actions">
+                <select id="photoTypeSelect" aria-label="Fotoğraf türü">
+                  <option value="pano">Sigorta Panosu</option>
+                  <option value="priz">Priz / Anahtar</option>
+                  <option value="sayac_kofre">Sayaç / Kofre</option>
+                  <option value="banyo_islak_hacim">Banyo / Islak Hacim</option>
+                  <option value="asma_tavan_buat">Asma Tavan / Buat</option>
+                  <option value="endustriyel_pano_kompanzasyon">Endüstriyel Pano</option>
+                </select>
+                <label for="photoFileInput" class="button button-primary button-sm" role="button" tabindex="0">Fotoğraf seç</label>
+              </div>
+            </div>
+          </div>
+
+          <div id="photoPreviewWrap" class="preview-box hidden">
+            <img id="photoPreviewImg" alt="Yüklenen saha fotoğrafı önizlemesi">
+            <div class="preview-meta">
+              <span id="photoFileName" class="mono"></span>
+              <button type="button" id="analyzeBtn" class="button button-primary button-sm" disabled>Canlı AI ile analiz et</button>
+            </div>
+          </div>
+
+          <div id="visionStatusBox" class="notice notice-neutral" role="status" aria-live="polite">
+            Önce soldan canlı oturum başlatın, ardından gerçek pano/priz fotoğrafı seçip analizi çalıştırın.
+          </div>
+
+          <div id="findingsSection" class="stack">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">04 / Bulgular</p>
+                <h3>Tespit edilen bulgular (Deterministik Motor)</h3>
+              </div>
+              <span id="findingsCountBadge" class="pill pill-neutral">0 bulgu</span>
+            </div>
+            <div id="findingsList" class="stack">
+              <p class="muted">Henüz değerlendirme yapılmadı.</p>
+            </div>
+
+            <details id="k2RawDetails" class="raw-details">
+              <summary>Ham K2 görsel çıkarım JSON ve kör noktalar</summary>
+              <pre id="k2RawPre" class="code-box">{}</pre>
+            </details>
+          </div>
+        </section>
+      </div>
+
+      <div class="workspace-column">
+        <section class="panel" id="karar-view" aria-labelledby="karar-basligi">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">05 / Karar</p>
+              <h2 id="karar-basligi">Karar ve rapor (Mod B)</h2>
+            </div>
+            <span id="decisionCodeBadge" class="pill pill-neutral">Bekliyor</span>
+          </div>
+
+          <div id="decisionSummaryCard" class="decision-card" aria-live="polite">
+            <p class="muted">Oturum ve kanıt yüklendiğinde deterministik karar (KARAR-1..6), skor ve K1 durumu burada kilitlenir.</p>
+          </div>
+
+          <div class="stack">
+            <div class="form-grid">
+              <div class="field">
+                <label for="targetLangSelect">Hedef Rapor Dili</label>
+                <select id="targetLangSelect">
+                  <option value="alici">Alıcı Dili</option>
+                  <option value="eksper">Eksper Dili</option>
+                  <option value="emlakci">Emlakçı Dili</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reportLevelSelect">Rapor Seviyesi</label>
+                <select id="reportLevelSelect">
+                  <option value="L2">L2 Özet</option>
+                  <option value="L3">L3 Detay (Bilirkişi)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="button-row">
+              <button type="button" id="generateAiReportBtn" class="button button-primary" disabled>Kök Karakter (Mod B) Rapor Üret</button>
+              <button type="button" id="downloadReportBtn" class="button button-dark" disabled>HTML İndir</button>
+            </div>
+          </div>
+
+          <div id="reportMetaLine" class="muted mono meta-line"></div>
+          <div id="rapor-view">
+          <article id="reportOutputBox" class="report-output">
+            Rapor çıktısı burada görünecektir.
+          </article>
+        </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="demo-note" role="note">
+    Örnek veri · Prototip · Sertifika, resmî uygunluk belgesi veya canlı iş yetkisi değildir.
+  </div>
+
+  <script>
+    const viewNavLinks = Array.from(document.querySelectorAll('.view-nav-link'));
+
+    function syncViewNav() {
+      const hash = window.location.hash || '#projeler-view';
+      viewNavLinks.forEach((link) => {
+        const active = link.getAttribute('href') === hash;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+
+    window.addEventListener('hashchange', syncViewNav);
+    syncViewNav();
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
