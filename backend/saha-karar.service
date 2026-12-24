@@ -6,9 +6,9 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=ubuntu
-WorkingDirectory=/opt/saha-karar/backend-oracle
-EnvironmentFile=/opt/saha-karar/backend-oracle/.env
-ExecStart=/opt/saha-karar/backend-oracle/.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8080 --workers 1
+WorkingDirectory=/opt/saha-karar/backend
+EnvironmentFile=/opt/saha-karar/backend/.env
+ExecStart=/opt/saha-karar/backend/.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8080 --workers 1
 Restart=always
 RestartSec=3
 

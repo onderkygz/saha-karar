@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
 # Mevcut deterministik plugin motorunu doğrudan bağla (tek kaynak doğruluk)
-PLUGIN_SERVER_DIR = BASE_DIR.parent / "plugin" / "server"
+PLUGIN_SERVER_DIR = BASE_DIR.parent / "engine"
 if str(PLUGIN_SERVER_DIR) not in sys.path:
     sys.path.insert(0, str(PLUGIN_SERVER_DIR))
 
@@ -518,6 +518,6 @@ async def get_session_report(
     }
 
 
-WEB_APP_DIR = BASE_DIR.parent / "web-app"
+WEB_APP_DIR = BASE_DIR.parent / "web"
 if WEB_APP_DIR.is_dir():
     app.mount("/studio", StaticFiles(directory=str(WEB_APP_DIR), html=True), name="studio")

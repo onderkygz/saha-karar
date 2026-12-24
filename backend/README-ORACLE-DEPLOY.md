@@ -12,8 +12,8 @@
 
 ## 2. Oracle Sunucuya Tek Komutla Kurulum
 Proje kökünden (`Elektrik-Ekspertiz-AI-Projesi/`):
-1. `plugin/server` ve `backend-oracle` klasörlerini sunucuda `/opt/saha-karar/` altına kopyalayın.
-2. `/opt/saha-karar/backend-oracle/.env` içine `NVIDIA_PRIMARY_API_KEY`, `NVIDIA_SECONDARY_API_KEY` ve `GEMINI_API_KEY` değerlerini yazın (`chmod 600 .env`).
+1. `engine` ve `backend` klasörlerini sunucuda `/opt/saha-karar/` altına kopyalayın.
+2. `/opt/saha-karar/backend/.env` içine `NVIDIA_PRIMARY_API_KEY`, `NVIDIA_SECONDARY_API_KEY` ve `GEMINI_API_KEY` değerlerini yazın (`chmod 600 .env`).
 3. `./deploy-oracle.sh` çalıştırın.
 4. `saha-karar.service` dosyasını `/etc/systemd/system/` altına koyup `sudo systemctl enable --now saha-karar` ile 7/24 servis olarak başlatın.
 5. Oracle Cloud Console -> VCN -> Security List -> Ingress Rules altında TCP `8080` portunu açın (ve Ubuntu'da `ufw`/`iptables` izin verin).
