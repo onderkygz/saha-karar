@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · Kayıt</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>Elektrik Ekspertiz AI</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="auth-container">
+    <div class="auth-card">
+      <h1>Hesap Oluştur</h1>
+      <p class="subtitle">7 günlük ücretsiz Alıcı deneme hesabı ile başlayın.</p>
+
+      <div id="authError" class="alert hidden" role="alert"></div>
+      <div id="authSuccess" class="alert hidden" role="status"></div>
+      <div id="authLoading" class="loading hidden">
+        <span>İşleniyor...</span>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="registerEmail">E-posta</label>
+          <input type="email" id="registerEmail" name="email" required autocomplete="email" placeholder="ornek@email.com">
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword">Şifre</label>
+          <input type="password" id="registerPassword" name="password" required autocomplete="new-password" placeholder="••••••••" minlength="8">
+          <small>En az 8 karakter</small>
+        </div>
+
+        <div class="form-group">
+          <label for="registerConfirmPassword">Şifre (Tekrar)</label>
+          <input type="password" id="registerConfirmPassword" name="confirm_password" required autocomplete="new-password" placeholder="••••••••">
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" id="agreeTerms" required>
+            <a href="/terms.html" target="_blank">Kullanım Koşulları</a>'nı ve <a href="/privacy.html" target="_blank">Gizlilik Politikası</a>'nı kabul ediyorum.
+          </label>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label>
+            <input type="checkbox" id="agreeKVKK" required>
+            <a href="/kvkk.html" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum, açık rıza veriyorum.
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Ücretsiz Hesap Oluştur</button>
+      </form>
+
+      <div class="auth-links">
+        <span>Zaten hesabınız var mı?</span>
+        <a href="/login.html">Giriş Yapın</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Saha Karar. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script type="module">
+    import { initRegisterForm } from './js/auth.js';
+    initRegisterForm();
+  </script>
+</body>
+</html>

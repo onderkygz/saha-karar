@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · Panel</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>Panel</span>
+      </div>
+    </div>
+
+    <div class="topbar-status">
+      <span id="trialCounter" class="status-pill hidden"></span>
+      <button id="logoutBtn" class="btn btn-outline btn-sm">Çıkış</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="dashboard-container">
+    <section class="dashboard-header">
+      <h1>Ekspertiz Paneli</h1>
+      <p>Oturumlarınızı yönetin, yeni ekspertiz başlatın.</p>
+    </section>
+
+    <section class="session-history" id="sessionHistory">
+      <!-- Oturum geçmişi buraya yüklenecek -->
+    </section>
+
+    <section class="quick-actions">
+      <h2>Hızlı İşlemler</h2>
+      <div class="action-grid">
+        <a href="/new-inspection.html" class="action-card">
+          <span class="action-icon">📷</span>
+          <span>Yeni Ekspertiz</span>
+        </a>
+        <a href="/documents.html" class="action-card">
+          <span class="action-icon">📄</span>
+          <span>Belgelerim</span>
+        </a>
+        <a href="/profile.html" class="action-card">
+          <span class="action-icon">👤</span>
+          <span>Profil</span>
+        </a>
+        <a href="/settings.html" class="action-card">
+          <span class="action-icon">⚙️</span>
+          <span>Ayarlar</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Saha Karar. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script type="module">
+    import { initDashboard } from './js/dashboard.js';
+    import { initLogout } from './js/auth.js';
+    import { initTrialCounter } from './js/billing.js';
+
+    initDashboard();
+    initLogout();
+    initTrialCounter();
+  </script>
+</body>
+</html>
