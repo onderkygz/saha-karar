@@ -4,3 +4,32 @@ httpx>=0.27.0
 python-multipart>=0.0.9
 pydantic>=2.8.0
 python-dotenv>=1.0.1
+
+# Veri katmanı (F1)
+SQLAlchemy>=2.0.0,<3.0
+alembic>=1.13.0
+psycopg2-binary>=2.9.0
+
+# Kimlik doğrulama (F1)
+argon2-cffi>=23.1.0
+pyotp>=2.9.0
+python-jose[cryptography]>=3.3.0
+
+# Ödeme sandbox (F1)
+iyzico>=1.0.16
+
+# E-posta (F1)
+emails>=1.0.0
+
+# Zamanlanmış işler (F1)
+apscheduler>=3.10.0
+
+# PDF ve QR (F1)
+reportlab>=4.0.0
+qrcode[pil]>=7.4.0
+
+# Geocoding (F1)
+geopy>=2.4.0
+
+# Güvenlik / rate limit (F1)
+slowapi>=0.1.9
