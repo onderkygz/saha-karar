@@ -1,207 +1,201 @@
-"""Mesleki belge API uçları (F1 adım 5)."""
+"""Mesleki belge yönetimi API rotaları (F1).
+
+Prefix: /api/v1/documents
+
+Uçlar:
+  POST   /upload                        : mesleki belge yükleme
+  GET    /admin/queue                   : onay bekleyen belgeler (yalnız admin)
+  GET    /admin/documents/{id}          : kısa ömürlü imzalı URL (yalnız admin)
+  POST   /admin/documents/{id}/decision : onayla / red + gerekçe (yalnız admin)
+  GET    /me/documents                  : kendi belgeleri
+  DELETE /me/documents/{id}             : kendi belgesini sil
+  GET    /download/{id}                 : imzalı URL çözümleyici (destek rotası)
+"""
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
-from auth.dependencies import (
-    get_current_active_user,
-    require_role,
-    require_professional_document_approved,
-)
+from auth.dependencies import get_current_active_user, require_role
 from db.database import get_db
-from db.models import User, ProfessionalDocument, Subscription
+from db.models import ProfessionalDocument
+from documents.service import (
+    approve_document,
+    delete_document,
+    get_document_url,
+    get_pending_documents,
+    get_user_documents,
+    upload_document,
+)
+from documents.storage import BACKEND_DIR, delete_file, get_signed_url
 
-router = APIRouter(prefix="/api/v1/documents", tags=["documents"])
+router = APIRouter(tags=["documents"])
 
-KABUL_EDILEN_FORMATLAR = {"image/jpeg", "image/png", "application/pdf"}
-MAKS_BOYUT = 10 * 1024 * 1024  # 10 MB
+
+def _doc_summary(doc: ProfessionalDocument) -> Dict[str, Any]:
+    return {
+        "id": doc.id,
+        "user_id": doc.user_id,
+        "document_type": doc.document_type,
+        "file_path": doc.file_path,
+        "sha256": doc.sha256,
+        "status": doc.status,
+        "rejection_reason": doc.rejection_reason,
+        "admin_decision_at": (
+            doc.admin_decision_at.isoformat() if doc.admin_decision_at else None
+        ),
+        "created_at": doc.created_at.isoformat() if doc.created_at else None,
+    }
 
 
 @router.post("/upload", status_code=status.HTTP_201_CREATED)
-async def upload_document(
-    document_type: str = Form(..., description="belge_tipi: eksper_uyelik | emlakci_sertifika | diger"),
+async def upload(
     file: UploadFile = File(...),
-    current_user: User = Depends(get_current_active_user),
+    document_type: str = Form(...),
+    current_user = Depends(get_current_active_user),
     db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
-    """Mesleki belge yükler. Durum 'beklemede' olarak kaydedilir."""
-
-    # Format kontrolü
-    if file.content_type not in KABUL_EDILEN_FORMATLAR:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Desteklenmeyen dosya formatı. Kabul edilen: JPEG, JPG, PNG, PDF.",
-        )
-
-    # Boyut kontrolü
-    content = await file.read()
-    if len(content) > MAKS_BOYUT:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Dosya boyutu 10 MB'ı geçemez.",
-        )
-
-    from documents.storage import save_file
-
-    file_path = save_file(content, file.filename or "belge.bin", current_user.id)
-
-    import hashlib
-
-    sha256 = hashlib.sha256(content).hexdigest()
-
-    doc = ProfessionalDocument(
-        user_id=current_user.id,
+    """Mesleki belge yükler (JPEG/PNG/PDF, max 10 MB, MIME + doğrulama kontrolü)."""
+    doc = upload_document(
+        user=current_user,
+        file=file,
         document_type=document_type,
-        file_path=file_path,
-        sha256=sha256,
-        status="beklemede",
-        created_at=datetime.now(timezone.utc),
+        db=db,
     )
-    db.add(doc)
-    db.commit()
-    db.refresh(doc)
-
     return {
-        "document_id": doc.id,
-        "status": doc.status,
-        "message": "Belge yüklendi. Admin onayı bekleniyor.",
+        "message": "Belge yüklendi ve onay kuyruğuna eklendi (beklemede).",
+        "document": _doc_summary(doc),
     }
 
 
-@router.get("/admin/queue", dependencies=[Depends(require_role(["admin"]))])
-def get_pending_documents(
-    db: Session = Depends(get_db),
-) -> List[Dict[str, Any]]:
-    """Onay bekleyen mesleki belgelerin listesi (yalnız admin)."""
-
-    docs = (
-        db.query(ProfessionalDocument)
-        .filter(ProfessionalDocument.status == "beklemede")
-        .order_by(ProfessionalDocument.created_at.asc())
-        .all()
-    )
-
-    return [
-        {
-            "document_id": d.id,
-            "user_id": d.user_id,
-            "document_type": d.document_type,
-            "created_at": d.created_at.isoformat() if d.created_at else None,
-        }
-        for d in docs
-    ]
-
-
-@router.get("/admin/documents/{document_id}", dependencies=[Depends(require_role(["admin"]))])
-def get_admin_document(
-    document_id: int,
+@router.get("/admin/queue")
+def admin_queue(
+    current_user = Depends(require_role(["admin"])),
     db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
-    """Belgeye kısa ömürlü imzalı URL ile erişim (yalnız admin)."""
-
-    doc = db.query(ProfessionalDocument).filter(ProfessionalDocument.id == document_id).first()
-    if not doc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Belge bulunamadı.")
-
-    from documents.storage import get_signed_url
-
+    """Onay bekleyen ('beklemede') belgelerin listesi (yalnız admin)."""
+    docs = get_pending_documents(db)
     return {
-        "document_id": doc.id,
-        "download_url": get_signed_url(doc.file_path, expiry_seconds=86400),
-        "status": doc.status,
+        "count": len(docs),
+        "documents": [_doc_summary(d) for d in docs],
     }
 
 
-@router.post("/admin/documents/{document_id}/decision", dependencies=[Depends(require_role(["admin"]))])
-def document_decision(
-    document_id: int,
-    decision: str = Form(..., description="onaylandi | reddedildi"),
-    gerekce: Optional[str] = Form(None, description="Red olduğunda gerekçe"),
-    current_user: User = Depends(get_current_active_user),
+@router.get("/admin/documents/{doc_id}")
+def admin_document_url(
+    doc_id: int,
+    current_user = Depends(require_role(["admin"])),
     db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
-    """Belge onay veya red kararı (yalnız admin)."""
+    """Belge için kısa ömürlü imzalı görüntüleme URL'si (yalnız admin, 24 saat)."""
+    url = get_document_url(doc_id, db)
+    doc = db.get(ProfessionalDocument, doc_id)
+    return {
+        "id": doc.id,
+        "document_type": doc.document_type,
+        "status": doc.status,
+        "signed_url": url,
+        "expires_in_seconds": 86400,
+    }
 
-    doc = db.query(ProfessionalDocument).filter(ProfessionalDocument.id == document_id).first()
-    if not doc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Belge bulunamadı.")
 
-    if decision not in ("onaylandi", "reddedildi"):
+@router.post("/admin/documents/{doc_id}/decision")
+def admin_decision(
+    doc_id: int,
+    decision: str = Form(...),
+    rejection_reason: str = Form(None),
+    current_user = Depends(require_role(["admin"])),
+    db: Session = Depends(get_db),
+) -> Dict[str, Any]:
+    """Belgeyi onaylar veya reddeder (yalnız admin)."""
+    if decision not in ("onayla", "red"):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Geçersiz karar. 'onaylandi' veya 'reddedildi' olmalı.",
+            detail="decision 'onayla' veya 'red' olmalıdır.",
         )
-
-    doc.status = decision
-    doc.rejection_reason = gerekce if decision == "reddedildi" else None
-    doc.admin_decision_at = datetime.now(timezone.utc)
-    db.commit()
-
-    # Onay sonrası üyelik durumunu güncelle
-    if decision == "onaylandi":
-        sub = db.query(Subscription).filter(Subscription.user_id == doc.user_id).first()
-        if sub:
-            sub.status = "pending_document"  # belge onaylandı, üyelik beklemede
-
+    doc = approve_document(doc_id, current_user.id, decision, db)
+    if decision == "red" and rejection_reason:
+        doc.rejection_reason = rejection_reason
+        db.commit()
+        db.refresh(doc)
     return {
-        "document_id": doc.id,
-        "status": doc.status,
-        "message": f"Belge {decision} olarak işlendi.",
+        "message": f"Belge {'onaylandı' if decision == 'onayla' else 'reddedildi'}.",
+        "document": _doc_summary(doc),
     }
 
 
-@router.get("/me/documents", dependencies=[Depends(get_current_active_user)])
-def get_my_documents(
-    current_user: User = Depends(get_current_active_user),
-    db: Session = Depends(get_db),
-) -> List[Dict[str, Any]]:
-    """Kullanıcının kendi mesleki belgelerini listele."""
-
-    docs = (
-        db.query(ProfessionalDocument)
-        .filter(ProfessionalDocument.user_id == current_user.id)
-        .order_by(ProfessionalDocument.created_at.desc())
-        .all()
-    )
-
-    return [
-        {
-            "document_id": d.id,
-            "document_type": d.document_type,
-            "status": d.status,
-            "rejection_reason": d.rejection_reason,
-            "created_at": d.created_at.isoformat() if d.created_at else None,
-            "admin_decision_at": d.admin_decision_at.isoformat() if d.admin_decision_at else None,
-        }
-        for d in docs
-    ]
-
-
-@router.delete("/me/documents/{document_id}", dependencies=[Depends(get_current_active_user)])
-def delete_my_document(
-    document_id: int,
-    current_user: User = Depends(get_current_active_user),
+@router.get("/me/documents")
+def my_documents(
+    current_user = Depends(get_current_active_user),
     db: Session = Depends(get_db),
 ) -> Dict[str, Any]:
-    """Kullanıcının kendi mesleki belgesini sil."""
+    """Giriş yapmış kullanıcısına ait belgeleri listeler."""
+    docs = get_user_documents(current_user, db)
+    return {
+        "count": len(docs),
+        "documents": [_doc_summary(d) for d in docs],
+    }
 
-    doc = (
-        db.query(ProfessionalDocument)
-        .filter(ProfessionalDocument.id == document_id, ProfessionalDocument.user_id == current_user.id)
-        .first()
-    )
-    if not doc:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Belge bulunamadı.")
 
-    from documents.storage import delete_file
+@router.delete("/me/documents/{doc_id}", status_code=status.HTTP_200_OK)
+def delete_my_document(
+    doc_id: int,
+    current_user = Depends(get_current_active_user),
+    db: Session = Depends(get_db),
+) -> Dict[str, Any]:
+    """Kullanıcısına ait bir belgesini siler."""
+    doc = db.get(ProfessionalDocument, doc_id)
+    if doc is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Belge bulunamadı."
+        )
+    if doc.user_id != current_user.id and current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Bu belgeyi silme yetkiniz yok.",
+        )
+    delete_document(doc_id, db)
+    return {"message": "Belge silindi.", "id": doc_id}
 
-    delete_file(doc.file_path)
-    db.delete(doc)
-    db.commit()
 
-    return {"message": "Belge silindi."}
+@router.get("/download/{doc_id}")
+def download_document(
+    doc_id: int,
+    exp: int = Query(..., description="İmza süresi (unix ts)"),
+    sig: str = Query(..., description="HMAC-SHA256 imzası"),
+    db: Session = Depends(get_db),
+) -> FileResponse:
+    """İmzalı URL üzerinden belge dosyasını sunar (kısa ömürlü)."""
+    from documents.storage import SECRET_KEY
+
+    message = f"{doc_id}:{exp}".encode("utf-8")
+    expected = hmac.new(
+        SECRET_KEY.encode("utf-8"), message, hashlib.sha256
+    ).hexdigest()
+    if not hmac.compare_digest(expected, sig):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Geçersiz imza."
+        )
+    if datetime.now(timezone.utc).timestamp() > exp:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN, detail="Bağlantı süresi dolmuş."
+        )
+
+    doc = db.get(ProfessionalDocument, doc_id)
+    if doc is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Belge bulunamadı."
+        )
+    path = BACKEND_DIR / doc.file_path
+    if not path.exists():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Dosya dosya sisteminde yok."
+        )
+    return FileResponse(path, filename=path.name)

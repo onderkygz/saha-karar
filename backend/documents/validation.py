@@ -1,145 +1,208 @@
-"""Meslek belgesi otonom doğrulama (ücretsiz kütüphaneler, F1 adım 5).
+"""Belge doğrulama katmanı (F1) — ücretsiz kütüphanelerle.
 
-OpenCV + Tesseract OCR + spaCy NER + YOLOv8n (nano) tabanlı.
-Oracle Micro VM (CPU, 1 GB RAM) için optimize edilmiştir.
+Kullanılan kütüphaneler (tümü isteğe bağlı, eksikse degraded çalışır):
+  - OpenCV (cv2): görsel/PDF okunabilirliği ve temel analiz
+  - Tesseract (pytesseract): OCR metin çıkarma
+  - spaCy: profesyonel belge anahtar kelime / varlık tespiti (NER)
+  - YOLOv8n (ultralytics): belge/form tespiti
 """
 
 from __future__ import annotations
 
-import re
-from datetime import datetime
-from typing import Any, Dict, Optional
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from typing import Any, Dict, List
 
-import cv2
-import pytesseract
+_MIN_OCR_WORDS = int(os.getenv("DOC_VALIDATION_MIN_OCR_WORDS", "3"))
 
-try:
-    import spacy
-    _nlp = spacy.load("en_core_web_sm")
-except Exception:
-    _nlp = None
+# İsteğe bağlı bağımlılıklar — import hatası durumunda degraded mod
+try:  # OpenCV
+    import cv2  # type: ignore
 
-try:
-    from ultralytics import YOLO
-    _yolo = YOLO("yolov8n.pt")
-except Exception:
-    _yolo = None
+    _CV2_AVAILABLE = True
+except Exception:  # pragma: no cover - ortama bağlı
+    cv2 = None  # type: ignore
+    _CV2_AVAILABLE = False
+
+try:  # Tesseract OCR
+    import pytesseract  # type: ignore
+
+    _TESSERACT_AVAILABLE = True
+except Exception:  # pragma: no cover - ortama bağlı
+    pytesseract = None  # type: ignore
+    _TESSERACT_AVAILABLE = False
+
+try:  # spaCy NER
+    import spacy  # type: ignore
+
+    _SPACY_AVAILABLE = True
+except Exception:  # pragma: no cover - ortama bağlı
+    spacy = None  # type: ignore
+    _SPACY_AVAILABLE = False
+
+try:  # YOLOv8n nesne tespiti
+    from ultralytics import YOLO  # type: ignore
+
+    _YOLO_AVAILABLE = True
+except Exception:  # pragma: no cover - ortama bağlı
+    YOLO = None  # type: ignore
+    _YOLO_AVAILABLE = False
+
+_ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".pdf"}
+_ALLOWED_MIME_TYPES = {"image/jpeg", "image/png", "application/pdf"}
+
+_PROFESSIONAL_KEYWORDS = (
+    "elektrik",
+    "tesisat",
+    "rapor",
+    "muayene",
+    "kontrol",
+    "standart",
+    "topraklama",
+    "otomatik",
+    "panel",
+    "priz",
+    "sayac",
+    "guvenlik",
+)
 
 
-class MeslekBelgeValidator:
-    """Meslek belgesinin geçerliliğini otonom olarak değerlendirir."""
+@dataclass
+class ValidationResult:
+    valid: bool
+    checks: Dict[str, Any] = field(default_factory=dict)
+    errors: List[str] = field(default_factory=list)
 
-    ONAYLI_KURUMLAR = {"EMO", "TOBB", "TSE", "İLLER EMLAKÇI ODALARI BİRLİĞİ"}
 
-    def validate(self, image_path: str) -> Dict[str, Any]:
-        """Belge dosyasını değerlendirir ve karar döndürür."""
+def _write_temp_file(file_bytes: bytes, suffix: str) -> str:
+    with NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+        tmp.write(file_bytes)
+        return tmp.name
 
-        # 1. Ön işleme (OpenCV)
-        img = cv2.imread(image_path)
-        if img is None:
-            return self._hata_sonucu("Dosya okunamadı.")
 
-        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-
-        # 2. OCR (Tesseract, Türkçe)
-        ocr_text = pytesseract.image_to_string(gray, lang="tur")
-
-        # 3. Varlık çıkarma (spaCy + regex)
-        tc_no = self._extract_tc(ocr_text)
-        belge_no = self._extract_belge_no(ocr_text)
-        kurum = self._extract_kurum(ocr_text)
-        bitis_tarihi = self._extract_tarih(ocr_text)
-
-        # 4. Güvenlik özelliği (YOLOv8n - logo, damga, imga)
-        security_score = self._check_security_features(image_path)
-
-        # 5. Kural motoru
-        kurallar = {
-            "tc_gecerli": self._tc_kontrol(tc_no) if tc_no else False,
-            "kurum_onayli": kurum.upper() in self.ONAYLI_KURUMLAR if kurum else False,
-            "gecerli_tarih": bitis_tarihi > datetime.now() if bitis_tarihi else False,
-            "guvenlik_var": security_score >= 0.6,
-            "metin_yeterli": len(ocr_text.strip()) > 100,
-        }
-
-        # 6. Skorlama (0-100)
-        skor = sum(
-            20 if kurallar["tc_gecerli"] else 0,
-            20 if kurallar["kurum_onayli"] else 0,
-            20 if kurallar["gecerli_tarih"] else 0,
-            20 if kurallar["guvenlik_var"] else 0,
-            20 if kurallar["metin_yeterli"] else 0,
-        )
-
-        # 7. Karar
-        if skor >= 85 and all(kurallar.values()):
-            karar = "otomatik_onay"
-        elif skor >= 60:
-            karar = "admin_inceleme"
-        else:
-            karar = "red"
-
-        return {
-            "skor": skor,
-            "kurallar": kurallar,
-            "karar": karar,
-            "ocr_text": ocr_text[:500],
-            "tc_no": tc_no,
-            "belge_no": belge_no,
-            "kurum": kurum,
-        }
-
-    def _extract_tc(self, text: str) -> Optional[str]:
-        match = re.search(r"\b\d{11}\b", text)
-        return match.group(0) if match else None
-
-    def _tc_kontrol(self, tc: str) -> bool:
-        if len(tc) != 11 or not tc.isdigit() or tc[0] == "0":
-            return False
-        rakamlar = [int(x) for x in tc]
-        if (sum(rakamlar[0:9:2]) * 7 - sum(rakamlar[1:8:2])) % 10 != rakamlar[9]:
-            return False
-        if sum(rakamlar[0:10]) % 10 != rakamlar[10]:
-            return False
-        return True
-
-    def _extract_belge_no(self, text: str) -> Optional[str]:
-        match = re.search(r"(?:belge|no|numara)[\s:]*([A-Z0-9]{6,})", text, re.IGNORECASE)
-        return match.group(1) if match else None
-
-    def _extract_kurum(self, text: str) -> Optional[str]:
-        for kurum in self.ONAYLI_KURUMLAR:
-            if kurum.lower() in text.lower():
-                return kurum
-        return None
-
-    def _extract_tarih(self, text: str) -> Optional[datetime]:
-        match = re.search(r"(\d{2})[./-](\d{2})[./-](\d{4})", text)
-        if match:
-            try:
-                return datetime.strptime(match.group(0), "%d.%m.%Y")
-            except ValueError:
-                try:
-                    return datetime.strptime(match.group(0), "%d/%m/%Y")
-                except ValueError:
-                    return None
-        return None
-
-    def _check_security_features(self, image_path: str) -> float:
-        if _yolo is None:
-            return 0.5  # YOLO yoksa orta skor
-        results = _yolo(image_path)
-        # Basitleştirilmiş: en yüksek confidence skoru döndür
+def _opencv_readable(file_bytes: bytes, ext: str) -> bool:
+    if not _CV2_AVAILABLE or ext not in {".jpg", ".jpeg", ".png"}:
+        return False
+    tmp = _write_temp_file(file_bytes, ext)
+    try:
+        img = cv2.imread(tmp)
+        return img is not None
+    finally:
         try:
-            best = max((float(b.conf) for r in results for b in r.boxes), default=0.0)
-            return min(best, 1.0)
-        except Exception:
-            return 0.0
+            os.unlink(tmp)
+        except OSError:
+            pass
 
-    def _hata_sonucu(self, mesaj: str) -> Dict[str, Any]:
-        return {
-            "skor": 0,
-            "kurallar": {},
-            "karar": "red",
-            "hata": mesaj,
-        }
+
+def _tesseract_text(file_bytes: bytes, ext: str) -> str:
+    if not _TESSERACT_AVAILABLE or ext not in {".jpg", ".jpeg", ".png", ".pdf"}:
+        return ""
+    tmp = _write_temp_file(file_bytes, ext)
+    try:
+        return pytesseract.image_to_string(tmp, lang="tur+eng") or ""
+    except Exception:
+        return ""
+    finally:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+
+
+def _spacy_entities(text: str) -> List[str]:
+    if not _SPACY_AVAILABLE or not text.strip():
+        return []
+    try:
+        nlp = spacy.load("tr_core_news_sm")
+    except Exception:
+        try:
+            nlp = spacy.load("en_core_web_sm")
+        except Exception:
+            return []
+    doc = nlp(text[:2000])
+    return [ent.text for ent in doc.ents]
+
+
+def _yolo_detect_document(file_bytes: bytes, ext: str) -> bool:
+    if not _YOLO_AVAILABLE or ext not in {".jpg", ".jpeg", ".png"}:
+        return False
+    tmp = _write_temp_file(file_bytes, ext)
+    try:
+        model = YOLO("yolov8n.pt")
+        results = model(tmp, verbose=False)
+        for r in results:
+            for box in r.boxes:
+                names = r.names
+                cls = int(box.cls[0]) if hasattr(box.cls, "__getitem__") else int(box.cls)
+                if names.get(cls, "").lower() in {"book", "paper", "document"}:
+                    return True
+        return False
+    except Exception:
+        return False
+    finally:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+
+
+def validate_document(
+    file_bytes: bytes,
+    filename: str,
+    mime_type: str,
+) -> ValidationResult:
+    """Belge dosyasını doğrulur.
+
+    Kontroller:
+      1. Uzantı ve MIME türü (JPEG/PNG/PDF)
+      2. OpenCV ile okunabilirlik (görseller)
+      3. Tesseract OCR metin yeterliliği
+      4. spaCy profesyonel varlık tespiti
+      5. YOLOv8n belge/form tespiti
+    """
+    errors: List[str] = []
+    checks: Dict[str, Any] = {}
+
+    ext = Path(filename).suffix.lower()
+    checks["extension"] = ext
+    checks["mime_type"] = mime_type
+
+    # 1. Format / MIME kontrolü
+    if ext not in _ALLOWED_EXTENSIONS:
+        errors.append("Desteklenmeyen dosya uzantısı (JPEG/PNG/PDF gerekir).")
+    checks["extension_ok"] = ext in _ALLOWED_EXTENSIONS
+
+    if mime_type not in _ALLOWED_MIME_TYPES:
+        errors.append("Desteklenmeyen MIME türü.")
+    checks["mime_ok"] = mime_type in _ALLOWED_MIME_TYPES
+
+    # 2. OpenCV okunabilirlik
+    checks["opencv_available"] = _CV2_AVAILABLE
+    if _CV2_AVAILABLE:
+        checks["opencv_readable"] = _opencv_readable(file_bytes, ext)
+        if ext in {".jpg", ".jpeg", ".png"} and not checks["opencv_readable"]:
+            errors.append("Görsel içeriği çözümlenemedi.")
+
+    # 3. Tesseract OCR
+    ocr_text = _tesseract_text(file_bytes, ext)
+    checks["tesseract_available"] = _TESSERACT_AVAILABLE
+    checks["ocr_word_count"] = len(ocr_text.split())
+    if _TESSERACT_AVAILABLE and checks["ocr_word_count"] < _MIN_OCR_WORDS:
+        errors.append("OCR ile yeterli metin çıkarılamadı (belge bozuk olabilir).")
+
+    # 4. spaCy profesyonel varlık tespiti
+    checks["spacy_available"] = _SPACY_AVAILABLE
+    entities = _spacy_entities(ocr_text)
+    checks["spacy_entities"] = entities
+    checks["professional_keyword_hits"] = [
+        kw for kw in _PROFESSIONAL_KEYWORDS if kw in ocr_text.lower()
+    ]
+
+    # 5. YOLOv8n belge tespiti
+    checks["yolo_available"] = _YOLO_AVAILABLE
+    checks["yolo_document_detected"] = _yolo_detect_document(file_bytes, ext)
+
+    valid = len(errors) == 0
+    return ValidationResult(valid=valid, checks=checks, errors=errors)
