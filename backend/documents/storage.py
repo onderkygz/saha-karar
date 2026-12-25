@@ -1,21 +1,29 @@
-"""Dosya saklama katmanı (F1).
+"""Dosya saklama katmanı (F1 / EK-08).
 
-Yerel saklama: backend/storage/documents/ (dosya içerikleri şifrelenmez,
-erişim dosya sistemi izinleriyle kısıtlanır).
-Dosya adı şablonu: {user_id}_{doc_id}_{sha256[:16]}.{ext}
-OCI Object Storage fallback arayüzü EK-08 için hazır tutulur; şu an yerel
-saklama etkindir.
+Çift modlu saklama:
+  - Yerel mod (OCI_ENABLED=false, varsayılan):
+      backend/storage/documents/{user_id}_{doc_id}_{sha256[:16]}.{ext}
+      (dosya içerikleri şifrelenmez, erişim chmod 600 ile kısıtlanır).
+  - OCI Object Storage modu (OCI_ENABLED=true):
+      oci://{bucket}/documents/{user_id}_{doc_id}_{sha256[:16]}.{ext}
+      Kimlik doğrulama: OCI_CONFIG_FILE ayarlıysa config dosyasından,
+      değilse InstancePrincipalsSecurityTokenSigner ile (Oracle VM içi).
+      İmzalı görüntüleme bağlantısı: Pre-Authenticated Request (PAR, ObjectRead).
 """
 
 from __future__ import annotations
 
 import hashlib
 import hmac
+import logging
 import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Any, Tuple
 
 from dotenv import load_dotenv
+
+logger = logging.getLogger(__name__)
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent  # .../backend
 load_dotenv(BACKEND_DIR / ".env")
@@ -28,13 +36,107 @@ STORAGE_DIR.mkdir(parents=True, exist_ok=True)
 MAX_FILE_SIZE = int(os.getenv("MAX_DOCUMENT_SIZE_MB", "10")) * 1024 * 1024
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".pdf"}
 ALLOWED_MIME_TYPES = {"image/jpeg", "image/png", "application/pdf"}
+_EXT_MIME_MAP = {
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".pdf": "application/pdf",
+}
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-change-in-production")
 
-# OCI Object Storage yapılandırması (EK-08 fallback, şu an pasif)
+# Geriye dönük uyumluluk için modül sabitleri
 OCI_ENABLED = os.getenv("OCI_ENABLED", "false").lower() == "true"
 OCI_BUCKET = os.getenv("OCI_BUCKET_NAME", "")
 OCI_REGION = os.getenv("OCI_REGION", "")
 OCI_NAMESPACE = os.getenv("OCI_NAMESPACE", "")
+OCI_PREFIX = "oci://"
+
+
+def _is_oci_enabled() -> bool:
+    return os.getenv("OCI_ENABLED", "false").lower() == "true"
+
+
+def _oci_settings() -> dict[str, str]:
+    namespace = os.getenv("OCI_NAMESPACE", "").strip()
+    bucket = os.getenv("OCI_BUCKET_NAME", "").strip()
+    region = os.getenv("OCI_REGION", "").strip()
+    missing = [
+        name
+        for name, val in (
+            ("OCI_NAMESPACE", namespace),
+            ("OCI_BUCKET_NAME", bucket),
+            ("OCI_REGION", region),
+        )
+        if not val
+    ]
+    if missing:
+        raise RuntimeError(
+            f"OCI Object Storage etkin ancak eksik ayar var: {', '.join(missing)}"
+        )
+    return {
+        "namespace": namespace,
+        "bucket": bucket,
+        "region": region,
+        "config_file": os.getenv("OCI_CONFIG_FILE", "").strip(),
+        "config_profile": os.getenv("OCI_CONFIG_PROFILE", "DEFAULT").strip() or "DEFAULT",
+    }
+
+
+def _get_oci_client(settings: dict[str, str] | None = None) -> Any:
+    """OCI ObjectStorageClient oluşturur (lazy import).
+
+    OCI_CONFIG_FILE ayarlıysa config dosyasından, değilse Oracle VM içi
+    InstancePrincipalsSecurityTokenSigner ile kimlik doğrular.
+    """
+    cfg = settings or _oci_settings()
+    try:
+        import oci
+    except ImportError as exc:
+        raise RuntimeError(
+            "OCI Object Storage için 'oci' Python paketi kurulu olmalıdır."
+        ) from exc
+
+    if cfg["config_file"]:
+        config = oci.config.from_file(
+            file_location=cfg["config_file"],
+            profile_name=cfg["config_profile"],
+        )
+        if cfg["region"] and not config.get("region"):
+            config["region"] = cfg["region"]
+        return oci.object_storage.ObjectStorageClient(config)
+
+    signer = oci.auth.signers.InstancePrincipalsSecurityTokenSigner()
+    return oci.object_storage.ObjectStorageClient(
+        config={"region": cfg["region"]},
+        signer=signer,
+    )
+
+
+def _create_par_details(
+    name: str,
+    object_name: str,
+    time_expires: datetime,
+) -> Any:
+    import oci
+    from oci.object_storage.models import CreatePreauthenticatedRequestDetails
+
+    return CreatePreauthenticatedRequestDetails(
+        name=name,
+        object_name=object_name,
+        access_type=CreatePreauthenticatedRequestDetails.ACCESS_TYPE_OBJECT_READ,
+        time_expires=time_expires,
+    )
+
+
+def _parse_oci_uri(file_path: str) -> Tuple[str, str]:
+    """oci://{bucket}/{object_name} biçimini (bucket, object_name) olarak ayırır."""
+    remainder = file_path[len(OCI_PREFIX) :]
+    if "/" not in remainder:
+        raise ValueError(f"Geçersiz OCI URI biçimi: {file_path}")
+    bucket, object_name = remainder.split("/", 1)
+    if not bucket or not object_name:
+        raise ValueError(f"Geçersiz OCI URI biçimi: {file_path}")
+    return bucket, object_name
 
 
 def _sha256(data: bytes) -> str:
@@ -43,6 +145,10 @@ def _sha256(data: bytes) -> str:
 
 def _ext(filename: str) -> str:
     return Path(filename).suffix.lower()
+
+
+def _content_type_for(filename: str) -> str:
+    return _EXT_MIME_MAP.get(_ext(filename), "application/octet-stream")
 
 
 def _safe_filename(user_id: int, doc_id: int, sha256_hex: str, filename: str) -> str:
@@ -58,9 +164,11 @@ def save_file(
     user_id: int,
     doc_id: int,
 ) -> str:
-    """Dosyayı yerel saklama dizinine kaydeder ve göreli dosya yolunu döner.
+    """Dosyayı yerel dizine veya OCI Object Storage'a kaydeder.
 
-    Dönen değer: storage/documents/{user_id}_{doc_id}_{sha256[:16]}{ext}
+    Dönen değer:
+      - Yerel mod: storage/documents/{user_id}_{doc_id}_{sha256[:16]}{ext}
+      - OCI modu : oci://{bucket}/documents/{user_id}_{doc_id}_{sha256[:16]}{ext}
     """
     if not file_bytes:
         raise ValueError("Boş dosya içeriği kaydedilemez.")
@@ -70,6 +178,20 @@ def save_file(
         )
     sha256_hex = _sha256(file_bytes)
     name = _safe_filename(user_id, doc_id, sha256_hex, filename)
+
+    if _is_oci_enabled():
+        settings = _oci_settings()
+        client = _get_oci_client(settings)
+        object_name = f"documents/{name}"
+        client.put_object(
+            namespace_name=settings["namespace"],
+            bucket_name=settings["bucket"],
+            object_name=object_name,
+            put_object_body=file_bytes,
+            content_type=_content_type_for(filename),
+        )
+        return f"{OCI_PREFIX}{settings['bucket']}/{object_name}"
+
     dest = STORAGE_DIR / name
     if dest.exists():
         raise FileExistsError(f"Dosya zaten mevcut: {dest}")
@@ -83,10 +205,27 @@ def save_file(
 
 
 def delete_file(file_path: str) -> bool:
-    """Dosya sisteminden dosyayı siler.
+    """Dosyayı OCI Object Storage'dan veya yerel dosya sisteminden siler.
 
     Başarıyla silindi veya zaten yoksa True, silme başarısız olduysa False.
     """
+    if file_path.startswith(OCI_PREFIX):
+        try:
+            bucket, object_name = _parse_oci_uri(file_path)
+            settings = _oci_settings()
+            client = _get_oci_client(settings)
+            client.delete_object(
+                namespace_name=settings["namespace"],
+                bucket_name=bucket,
+                object_name=object_name,
+            )
+            return True
+        except Exception as exc:
+            if getattr(exc, "status", None) == 404:
+                return True
+            logger.warning("OCI nesne silme hatası (%s): %s", file_path, exc)
+            return False
+
     path = BACKEND_DIR / file_path
     try:
         if path.exists():
@@ -99,11 +238,34 @@ def delete_file(file_path: str) -> bool:
 
 
 def get_signed_url(file_path: str, expiry_seconds: int = 86400) -> str:
-    """Kısa ömürlü imzalı indirme URL'si döner (yerel saklama simülasyonu).
+    """Kısa ömürlü imzalı indirme URL'si döner.
 
-    URL: /api/v1/documents/download/{doc_id}?exp={ts}&sig={hmac_sha256}
-    İmza SECRET_KEY ile üretilir; süre dolduğunda geçersiz olur.
+    - OCI URI (oci://...): Pre-Authenticated Request (PAR, ObjectRead) tam URL'si.
+    - Yerel yol: /api/v1/documents/download/{doc_id}?exp={ts}&sig={hmac_sha256}
     """
+    if file_path.startswith(OCI_PREFIX):
+        bucket, object_name = _parse_oci_uri(file_path)
+        settings = _oci_settings()
+        client = _get_oci_client(settings)
+        now = datetime.now(timezone.utc)
+        expires_at = now + timedelta(seconds=expiry_seconds)
+        par_name = f"saha-karar-doc-{int(now.timestamp())}-{Path(object_name).stem[:24]}"
+        details = _create_par_details(
+            name=par_name,
+            object_name=object_name,
+            time_expires=expires_at,
+        )
+        resp = client.create_preauthenticated_request(
+            namespace_name=settings["namespace"],
+            bucket_name=bucket,
+            create_preauthenticated_request_details=details,
+        )
+        full_path = getattr(resp.data, "full_path", None)
+        if full_path:
+            return full_path
+        access_uri = getattr(resp.data, "access_uri", "")
+        return f"https://objectstorage.{settings['region']}.oraclecloud.com{access_uri}"
+
     path = Path(file_path)
     parts = path.name.split("_")
     if len(parts) < 3:
@@ -124,5 +286,9 @@ def get_signed_url(file_path: str, expiry_seconds: int = 86400) -> str:
 
 
 def resolve_absolute_path(file_path: str) -> Path:
-    """Göreli dosya yolunu mutlak dosya sistemi yoluna çevirir."""
+    """Göreli yerel dosya yolunu mutlak dosya sistemi yoluna çevirir."""
+    if file_path.startswith(OCI_PREFIX):
+        raise ValueError(
+            f"OCI nesnesi yerel dosya yoluna çevrilemez: {file_path}"
+        )
     return BACKEND_DIR / file_path

@@ -34,3 +34,6 @@ geopy>=2.4.0
 
 # Güvenlik / rate limit (F1)
 slowapi>=0.1.9
+
+# OCI Object Storage (F1 / EK-08)
+oci>=2.130.0
