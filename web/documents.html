@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · Belgelerim</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>Belgelerim</span>
+      </div>
+    </div>
+    <nav class="topbar-nav">
+      <a href="/dashboard.html" class="nav-link">Panel</a>
+      <button id="logoutBtn" class="btn btn-outline btn-sm">Çıkış</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="documents-container">
+    <section class="documents-header">
+      <h1>Mesleki Belgelerim</h1>
+      <p>Emlakçı veya Eksper rolü için mesleki belge yükleyin ve admin onayı bekleyin.</p>
+    </section>
+
+    <div id="docError" class="alert hidden" role="alert"></div>
+    <div id="docSuccess" class="alert hidden" role="status"></div>
+
+    <section class="document-upload">
+      <h2>Yeni Belge Yükle</h2>
+      <form id="documentUploadForm" novalidate>
+        <div class="form-group">
+          <label for="documentType">Belge Türü</label>
+          <select id="documentType" name="document_type" required>
+            <option value="">Seçiniz...</option>
+            <option value="eksper_uyelik">Eksper Üyelik Belgesi (EMO)</option>
+            <option value="emlakci_sertifika">Emlakçı Sertifika Belgesi</option>
+            <option value="mesleki_sorumluluk">Mesleki Sorumluluk Sigortası</option>
+            <option value="diger">Diğer</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="documentFile">Dosya (JPEG, PNG veya PDF, maks. 10 MB)</label>
+          <input type="file" id="documentFile" name="file" accept="image/jpeg,image/png,application/pdf" required>
+          <small>Mobil cihazda kamera ile çekim için: dosya seçme ipucuna uzun basın veya "Kamera" seçeneğini kullanın.</small>
+        </div>
+
+        <div id="documentPreview" class="document-preview"></div>
+
+        <button type="submit" id="documentSubmitBtn" class="btn btn-primary">Yükle</button>
+      </form>
+    </section>
+
+    <section class="my-documents">
+      <h2>Yüklenen Belgeler</h2>
+      <div id="myDocuments" class="documents-list">
+        <p class="loading">Yükleniyor...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Saha Karar. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script type="module">
+    import { initDocumentUpload, loadMyDocuments } from './js/documents.js';
+    import { initLogout, requireAuth } from './js/auth.js';
+
+    if (requireAuth()) {
+      initDocumentUpload();
+      loadMyDocuments();
+      initLogout();
+    }
+  </script>
+</body>
+</html>

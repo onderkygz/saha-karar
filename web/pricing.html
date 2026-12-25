@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · Paketler</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>Paketler</span>
+      </div>
+    </div>
+    <nav class="topbar-nav">
+      <a href="/login.html" class="nav-link">Giriş</a>
+      <a href="/register.html" class="btn btn-primary btn-sm">Ücretsiz Başla</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="pricing-container">
+    <section class="pricing-header">
+      <h1>Paketler ve Fiyatlandırma</h1>
+      <p>İhtiyacınıza uygun paketi seçin. Alıcı deneme hesabı ile ücretsiz başlayın.</p>
+    </section>
+
+    <div id="pricingCards" class="pricing-grid">
+      <!-- Paketler JS ile yüklenecek -->
+    </div>
+
+    <section class="pricing-faq">
+      <h2>Sıkça Sorulan Sorular</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Deneme hesabı nasıl çalışır?</summary>
+          <p>7 gün boyunca Alıcı profili ile ücretsiz kullanabilirsiniz. Kredi kartı gerektirmez.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Mesleki belge neden zorunlu?</summary>
+          <p>Emlakçı ve Eksper rolleri için mesleki belge ibrazı zorunludur. Admin onayından sonra rol yetkileri açılır.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Ödeme nasıl yapılır?</summary>
+          <p>Ödeme sandbox test modunda çalışmaktadır. Canlı ödeme için iyzico entegrasyonu tamamlanacaktır.</p>
+        </details>
+        <details class="faq-item">
+          <summary>İptal edebilir miyim?</summary>
+          <p>Evet, aboneliğinizi istediğiniz zaman iptal edebilirsiniz. Süre sonunda erişiminiz kesilir.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Saha Karar. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script type="module">
+    import { initPricingPage } from './js/billing.js';
+    initPricingPage();
+  </script>
+</body>
+</html>
