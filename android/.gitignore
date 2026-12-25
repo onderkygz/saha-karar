@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# F3: imzalama sırları
+keystore.properties
+*.jks
+*.keystore
