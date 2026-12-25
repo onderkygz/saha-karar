@@ -43,6 +43,8 @@ from nvidia_vision import (  # noqa: E402
 from auth.middleware import RateLimitMiddleware, init_rate_limiting  # noqa: E402
 from auth.router import router as auth_router  # noqa: E402
 from db.database import get_db  # noqa: E402
+from documents.router import router as documents_router  # noqa: E402
+from documents.scheduler_jobs import start_scheduler  # noqa: E402
 
 GEOFENCE_MODE = os.getenv("GEOFENCE_MODE", "test_bypass").strip().lower()
 SQLITE_PATH = Path(os.getenv("SQLITE_PATH", str(BASE_DIR / "data" / "saha_karar.db")))
@@ -183,6 +185,13 @@ app.add_middleware(
 app.add_middleware(RateLimitMiddleware)
 init_rate_limiting(app)
 app.include_router(auth_router, prefix="/api/v1/auth")
+app.include_router(documents_router, prefix="/api/v1/documents")
+
+
+@app.on_event("startup")
+def _startup_scheduler() -> None:
+    """Uygulama başlangıcında APScheduler'ı başlatır (bekletme + üyelik kontrolü)."""
+    start_scheduler(app)
 
 
 @app.get("/health")
