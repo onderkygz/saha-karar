@@ -185,5 +185,47 @@ Nihai Web hedefi: **Akıllı Saha (02)** (karar.md'de açıkça yazılı). Neden
 - Emülatörde canlı tıklama akışı yürütüldü: canlı Oracle oturumu (`SES-8EB0702A1F`) açıldı, **Kamera Çek ve Analiz Et** ve **Galeri** butonları aktifleşti, sol **Plan-Saha Stylus Çizim Masası** üzerinde serbest çizim + `Geri Al` / `Temizle` doğrulandı (`live_e2e_1_session.png`, `live_e2e_2_vision.png`).
 - **Yakalanan İyileştirme Noktası (Sıradaki İş):** Emülatörde ilk açılışta `LocationManager.getLastKnownLocation()` boş döndüğü için `strict` sunucuda `LOCATION_VERIFICATION_FAILED` damgası geldi; `MainScreen.kt` içine API 30+ `LocationManager.getCurrentLocation()` eklenmesi gerekiyor.
 
+---
+
+## 11. OCI Port 80/443 Açılışı ve Let's Encrypt HTTPS Aktivasyonu (2026-12-25)
+
+- **OCI Security List (`saha-karar-vcn` / `Default Security List for saha-karar-vcn`, `eu-frankfurt-1`):** Mevcut kurallar (TCP `22`, ICMP, TCP `8080`) korunarak iki yeni stateful Ingress kuralı eklendi: TCP `80` (`0.0.0.0/0`, HTTP - Nginx / Let's Encrypt ACME challenge) ve TCP `443` (`0.0.0.0/0`, HTTPS - Nginx TLS / Let's Encrypt). Primary VNIC üzerinde ek NSG yok.
+- **Sunucu İçi `iptables` ve Yedek:** TCP `80` ve `443` kuralları `REJECT` satırından önce doğrulandı ve `netfilter-persistent save` ile `/etc/iptables/rules.v4` içine kalıcı kaydedildi. İşlem öncesi yedek: `/tmp/https_backup_20261225_132812`.
+- **Let's Encrypt Sertifikası (`certbot 2.9.0`):** `api.92-6-72-58.sslip.io`, `92-6-72-58.sslip.io` ve `app.92-6-72-58.sslip.io` için sertifika alındı (`/etc/letsencrypt/live/api.92-6-72-58.sslip.io/`, bitiş: `2027-03-25`), `/etc/nginx/sites-enabled/saha-karar` içine HTTPS ve HTTP->HTTPS yönlendirmesi uygulandı, `nginx -t` ve `certbot renew --dry-run` geçti.
+- **Canlı HTTPS Doğrulama:**
+  - `http://api.92-6-72-58.sslip.io/health` -> `301 Moved Permanently` -> `https://api.92-6-72-58.sslip.io/health`
+  - `https://api.92-6-72-58.sslip.io/health` -> `200 OK` (`version: 4.1.0`, `geofence_mode: strict`, HSTS ve güvenlik başlıkları aktif)
+  - `https://92-6-72-58.sslip.io/health` -> `200 OK` (`ssl_verify: 0`)
+  - `https://app.92-6-72-58.sslip.io/` -> `200 OK`
+- **Kalan Not:** Eski `http://92.6.72.58:8080` servisi ve OCI Security List `8080` kuralı geçiş sürecinde açık bırakıldı; istemciler HTTPS adresine taşındıktan sonra kapatılması ayrıca değerlendirilir. Certbot e-postasız (`--register-unsafely-without-email`) kaydedildi; kalıcı alan adı alındığında e-posta eklenmesi önerilir.
+
+---
+
+## 12. OCI Object Storage Bucket (`saha-karar-docs`) Kurulumu (2026-12-25)
+
+- **Oluşturulan Bucket (`eu-frankfurt-1`, `dijital-abi (root)`):**
+  - `OCI_BUCKET_NAME=saha-karar-docs`
+  - `OCI_NAMESPACE=freogaxmtw6k`
+  - `OCI_REGION=eu-frankfurt-1`
+  - **Görünürlük:** `Private` (public erişim kapalı)
+  - **Katman / Şifreleme:** `Standard` / `Oracle managed keys` (Auto-tiering, Object Events ve Object Versioning kapalı)
+  - **OCID:** `ocid1.bucket.oc1.eu-frankfurt-1.aaaaaaaaskagie7yxl3v4xgc5exiak2vpsqypb4gz6outuh5wpvowriyp24q`
+  - **Oluşturulma:** `Dec 25, 2026, 14:54 UTC` (ETag: `2b440821-4993-4bf3-96a5-f0f015517654`)
+- **Always Free Uyarısı (EK-08):** Konsolda **10 GiB Object Storage + 10 GiB Archive Storage** ücretsiz kota gösteriliyor; toplam **20 GiB** aşılırsa deneme süresi sonunda veriler silinebilir.
+- **Uygulanan Backend Entegrasyonu (Yerel, Doğrulandı):**
+  - `backend/documents/storage.py`: Çift modlu (`OCI_ENABLED=false` yerel, `OCI_ENABLED=true` OCI Object Storage) yapı eklendi. OCI modunda `oci://{bucket}/documents/{user_id}_{doc_id}_{sha256[:16]}.{ext}` URI kullanılır; `put_object`, `delete_object` (404 idempotent) ve `create_preauthenticated_request` (PAR `ObjectRead`) desteklenir. `OCI_CONFIG_FILE` yoksa Oracle VM içi `InstancePrincipalsSecurityTokenSigner` kullanılır.
+  - `backend/requirements.txt`: `oci>=2.130.0` eklendi.
+  - `backend/.env.example`: `OCI_ENABLED=false`, `OCI_BUCKET_NAME=saha-karar-docs`, `OCI_NAMESPACE=freogaxmtw6k`, `OCI_REGION=eu-frankfurt-1` eklendi.
+  - `backend/test_document_storage.py`: 8/8 birim testi geçti; mevcut `backend/test_evidence_validation.py` 8/8 geçti.
+- **OCI IAM Yetkilendirmesi (Tamamlandı, 2026-12-25):**
+  - **Dynamic Group (`Default` domain):** `saha-karar-instances` (`ocid1.dynamicgroup.oc1..aaaaaaaavbuxgmn75vsmv5jvi4giopjihpkyb6bxtwlgt5tonry74g7yiemq`), kural: `instance.id = 'ocid1.instance.oc1.eu-frankfurt-1.antheljttwtollacpzwjud4douxt6pez2km2bgmfec2letbu76kwl6mdjhzq'`.
+  - **IAM Policy (`dijital-abi (root)`):** `saha-karar-storage-policy` (`ocid1.policy.oc1..aaaaaaaat7qkkczhntp5hjfbxuddannb7vlznxl6eskwb4amopwsvmp6te4a`, `Active`). Geçerli OCI sözdizimiyle (PAR yetkisi `manage buckets` ile sağlanır):
+    - `Allow dynamic-group saha-karar-instances to manage objects in tenancy where target.bucket.name='saha-karar-docs'`
+    - `Allow dynamic-group saha-karar-instances to manage buckets in tenancy where target.bucket.name='saha-karar-docs'`
+  - **Canlı Instance Principal Smoke Testi (`saha-karar-core`, `oci 2.195.1`):** `HEAD_BUCKET: 200`, `PUT_OBJECT: 200`, `CREATE_PAR: 200` (`full_path` ve `access_uri` mevcut), `DELETE_PAR: 204`, `DELETE_OBJECT: 204` (test nesnesi ve PAR temizlendi).
+- **Kalan Adım:** Sunucu `/opt/saha-karar-new/backend/` tarafında güncel `storage.py` kullanımı ve `.env` içinde `OCI_ENABLED=true` aktivasyonunun uçtan uca API testiyle doğrulanması (diğer ajan veya onay sonrası).
+
+
+
 
 
