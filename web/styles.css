@@ -1319,3 +1319,323 @@ html {
     display: none;
   }
 }
+
+/* ===== F2: Yeni Sayfa Stilleri (2FA, Admin, Profile, Settings) ===== */
+
+/* Auth Card Wide (2FA setup) */
+.auth-card-wide {
+  max-width: 520px;
+}
+
+/* 2FA Steps */
+.twofa-step {
+  margin-bottom: 2rem;
+}
+
+.twofa-step h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.qr-container {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--surface-soft);
+  border-radius: var(--radius-sm);
+  margin: 1rem 0;
+}
+
+.qr-container img {
+  max-width: 200px;
+}
+
+.backup-codes-details {
+  margin-top: 1rem;
+}
+
+.backup-codes-details summary {
+  cursor: pointer;
+  color: var(--info-ink);
+  font-weight: 500;
+}
+
+.backup-codes {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.warning-text {
+  color: var(--warn-ink);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* Admin Panel */
+.admin-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.admin-header {
+  margin-bottom: 2rem;
+}
+
+.admin-header h1 {
+  margin: 0 0 0.5rem;
+}
+
+.admin-section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.admin-section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.admin-queue,
+.admin-users,
+.admin-audit {
+  min-height: 100px;
+}
+
+.admin-document-card {
+  background: var(--surface-soft);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-document-card .document-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.admin-document-card .document-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.admin-document-card .btn-view,
+.admin-document-card .btn-approve,
+.admin-document-card .btn-reject {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+}
+
+.admin-document-card .btn-view {
+  background: var(--info-bg);
+  color: var(--info-ink);
+}
+
+.admin-document-card .btn-approve {
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+
+.admin-document-card .btn-reject {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}
+
+/* Profile Page */
+.profile-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.profile-header {
+  margin-bottom: 2rem;
+}
+
+.profile-info,
+.profile-subscription,
+.profile-security {
+  margin-bottom: 2rem;
+}
+
+.profile-info h2,
+.profile-subscription h2,
+.profile-security h2 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.info-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.info-value {
+  font-weight: 500;
+}
+
+.info-value.mono {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.status-trial {
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.security-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Settings Page */
+.settings-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.settings-header {
+  margin-bottom: 2rem;
+}
+
+.settings-section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.settings-section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--surface-soft);
+  border-radius: var(--radius-sm);
+}
+
+.setting-item.setting-danger {
+  background: var(--danger-bg);
+}
+
+.setting-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.setting-label {
+  font-weight: 500;
+}
+
+.setting-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Toggle Switch */
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 26px;
+}
+
+.toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--line-strong);
+  transition: 0.3s;
+  border-radius: 26px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.toggle input:checked + .toggle-slider {
+  background-color: var(--ok-ink);
+}
+
+.toggle input:checked + .toggle-slider:before {
+  transform: translateX(22px);
+}
+
+/* Danger Button */
+.btn-danger {
+  background: var(--danger-ink);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #7a1d16;
+}
