@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · Rapor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>Rapor</span>
+      </div>
+    </div>
+    <nav class="topbar-nav">
+      <a href="/dashboard.html" class="nav-link">Panel</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="report-container">
+    <div id="reportContent" class="report-content">
+      <p class="loading">Rapor yükleniyor...</p>
+    </div>
+
+    <div class="report-actions">
+      <button id="downloadPdf" class="btn btn-primary">PDF İndir</button>
+      <button id="shareReport" class="btn btn-outline">Paylaş</button>
+      <a href="/dashboard.html" class="btn btn-outline">Panele Dön</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Saha Karar. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script type="module">
+    import { requireAuth } from './js/auth.js';
+    import { api, tokenManager } from './js/api.js';
+
+    if (requireAuth()) {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get('session');
+      const container = document.getElementById('reportContent');
+
+      if (!sessionId) {
+        container.innerHTML = '<p class="error-state">Oturum ID bulunamadı.</p>';
+      } else {
+        loadReport(sessionId);
+      }
+
+      async function loadReport(sessionId) {
+        try {
+          const report = await api.getReport(sessionId, 'L2', 'alici', false);
+
+          if (report.report_markdown) {
+            container.innerHTML = `
+              <div class="report-header">
+                <h1>${report.decision_code || 'KARAR'}: ${report.status_label || ''}</h1>
+                <p class="report-score">Skor: ${report.score ?? '-'} / 100</p>
+              </div>
+              <div class="report-body">
+                <pre>${report.report_markdown}</pre>
+              </div>
+              ${report.qr_code ? `<div class="report-qr"><img src="${report.qr_code}" alt="QR Kod"></div>` : ''}
+            `;
+
+            document.getElementById('downloadPdf')?.addEventListener('click', () => {
+              window.open(`/api/v1/report/download/${report.report_number}`, '_blank');
+            });
+
+            document.getElementById('shareReport')?.addEventListener('click', () => {
+              if (navigator.share) {
+                navigator.share({
+                  title: 'Saha Karar Raporu',
+                  text: report.status_label || 'Ekspertiz Raporu',
+                  url: window.location.href
+                });
+              } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Bağlantı kopyalandı.');
+              }
+            });
+          } else {
+            container.innerHTML = '<p class="error-state">Rapor bulunamadı.</p>';
+          }
+        } catch (error) {
+          container.innerHTML = `<p class="error-state">Rapor yüklenemedi: ${error.message}</p>`;
+        }
+      }
+    }
+  </script>
+</body>
+</html>

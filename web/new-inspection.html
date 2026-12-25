@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · Yeni Ekspertiz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>Yeni Ekspertiz</span>
+      </div>
+    </div>
+    <nav class="topbar-nav">
+      <a href="/dashboard.html" class="nav-link">Panel</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="wizard-container">
+    <div id="inspectionWizard" class="wizard">
+      <!-- Adım 1: Adres ve Temel Bilgiler -->
+      <div class="wizard-step" data-step="1">
+        <h2>1. Adres ve Tesis Bilgileri</h2>
+        <form id="wizardStep1" novalidate>
+          <div class="form-group">
+            <label for="address">Adres</label>
+            <input type="text" id="address" name="address" required placeholder="Mahalle, sokak, no, ilçe, il">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="facilityClass">Tesis Türü</label>
+              <select id="facilityClass" name="facility_class">
+                <option value="konut">Konut</option>
+                <option value="ticari">Ticari</option>
+                <option value="endustriyel">Endüstriyel</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="earthingSystem">Topraklama Sistemi</label>
+              <select id="earthingSystem" name="earthing_system">
+                <option value="TT">TT</option>
+                <option value="TN-S">TN-S</option>
+                <option value="TN-C-S">TN-C-S</option>
+                <option value="IT">IT</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="installationStatus">Tesis Statüsü</label>
+              <select id="installationStatus" name="installation_status">
+                <option value="yeni_tesis">Yeni Tesis</option>
+                <option value="mevcut_tesis">Mevcut Tesis</option>
+                <option value="gecici_santiye">Geçici Şantiye</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="supplyPhase">Faz</label>
+              <select id="supplyPhase" name="supply_phase">
+                <option value="1F_230V">1 Faz (230V)</option>
+                <option value="3F_400V">3 Faz (400V)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Devam Et</button>
+        </form>
+      </div>
+
+      <!-- Adım 2: Fotoğraf Çekme -->
+      <div class="wizard-step" data-step="2">
+        <h2>2. Fotoğraf Çek</h2>
+        <form id="wizardStep2" novalidate>
+          <div class="form-group">
+            <label for="photoType">Fotoğraf Türü</label>
+            <select id="photoType" name="photo_type">
+              <option value="pano">Sigorta / Dağıtım Panosu</option>
+              <option value="priz">Priz / Anahtar</option>
+              <option value="sayac_kofre">Sayaç Panosu</option>
+              <option value="banyo_islak_hacim">Banyo / Islak Hacim</option>
+              <option value="asma_tavan_buat">Asma Tavan / Buat</option>
+              <option value="endustriyel_pano_kompanzasyon">Endüstriyel Pano</option>
+              <option value="genel">Genel Elektrik Tesisatı</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="photoFile">Fotoğraf</label>
+            <input type="file" id="photoFile" name="file" accept="image/*" capture="environment" required>
+          </div>
+
+          <div id="photoPreview" class="photo-preview"></div>
+
+          <div class="wizard-actions">
+            <button type="button" id="backToStep1" class="btn btn-outline">Geri</button>
+            <button type="submit" class="btn btn-primary">Analiz Et</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Adım 3: K1 Ölçümleri -->
+      <div class="wizard-step" data-step="3">
+        <h2>3. K1 Ölçümleri</h2>
+        <form id="wizardStep3" novalidate>
+          <div class="form-group">
+            <label for="earthResistance">Topraklama Direnci (Ohm)</label>
+            <input type="number" id="earthResistance" name="earth_resistance_ohm" step="0.1" min="0" placeholder="Örn: 12.5">
+          </div>
+
+          <div class="form-group">
+            <label for="megerInsulation">Meger İzolasyon Direnci (MΩ)</label>
+            <input type="number" id="megerInsulation" name="meger_insulation_mohm" step="0.1" min="0" placeholder="Örn: 1.2">
+          </div>
+
+          <div class="form-group">
+            <label for="rcdTest">RCD Test Sonucu</label>
+            <select id="rcdTest" name="rcd_test_result">
+              <option value="">Seçiniz...</option>
+              <option value="pass">Geçti (Pass)</option>
+              <option value="fail">Kaldı (Fail)</option>
+              <option value="button_only">Sadece Buton Testi</option>
+            </select>
+          </div>
+
+          <div class="wizard-actions">
+            <button type="button" id="backToStep2" class="btn btn-outline">Geri</button>
+            <button type="submit" class="btn btn-primary">Kararı Hesapla</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Adım 4: Sonuç ve Rapor -->
+      <div class="wizard-step" data-step="4">
+        <h2>4. Sonuç ve Rapor</h2>
+        <div id="reportResult" class="report-result">
+          <p class="loading">Rapor oluşturuluyor...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Saha Karar. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script type="module">
+    import { requireAuth } from './js/auth.js';
+    import { api, tokenManager } from './js/api.js';
+
+    if (requireAuth()) {
+      // Wizard navigasyonu
+      const wizard = document.getElementById('inspectionWizard');
+      let sessionId = null;
+
+      function showStep(step) {
+        wizard.querySelectorAll('.wizard-step').forEach(el => {
+          el.classList.toggle('active', parseInt(el.dataset.step) === step);
+        });
+      }
+
+      // Adım 1: Oturum oluştur
+      document.getElementById('wizardStep1')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+          address: document.getElementById('address').value,
+          facility_class: document.getElementById('facilityClass').value,
+          earthing_system: document.getElementById('earthingSystem').value,
+          installation_status: document.getElementById('installationStatus').value,
+          supply_phase: document.getElementById('supplyPhase').value,
+          user_role: 'alici',
+          client_platform: 'web'
+        };
+
+        try {
+          const result = await api.createSession(data);
+          sessionId = result.session_id;
+          showStep(2);
+        } catch (error) {
+          alert('Oturum oluşturulamadı: ' + error.message);
+        }
+      });
+
+      // Adım 2: Fotoğraf yükle
+      document.getElementById('wizardStep2')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const file = document.getElementById('photoFile').files[0];
+        const photoType = document.getElementById('photoType').value;
+
+        if (!file) {
+          alert('Lütfen fotoğraf seçin.');
+          return;
+        }
+
+        try {
+          showStep(3); // Önce K1 formuna geç
+        } catch (error) {
+          alert('Fotoğraf yükleme hatası: ' + error.message);
+        }
+      });
+
+      // Adım 3: K1 kaydet ve karar hesapla
+      document.getElementById('wizardStep3')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!sessionId) return;
+
+        const measurements = {};
+        const earth = document.getElementById('earthResistance').value;
+        const meger = document.getElementById('megerInsulation').value;
+        const rcd = document.getElementById('rcdTest').value;
+
+        if (earth) measurements.earth_resistance_ohm = Number(earth);
+        if (meger) measurements.meger_insulation_mohm = Number(meger);
+        if (rcd) measurements.rcd_test_result = rcd;
+
+        try {
+          const result = await api.saveK1(sessionId, measurements);
+
+          // Rapor göster
+          showStep(4);
+          const reportContainer = document.getElementById('reportResult');
+
+          if (result.evaluation) {
+            const eval_ = result.evaluation;
+            reportContainer.innerHTML = `
+              <div class="decision-card decision-${eval_.decision_code}">
+                <h3>${eval_.decision_code}: ${eval_.status_label}</h3>
+                <p class="score">Skor: ${eval_.score ?? '-'} / 100</p>
+                <p>${eval_.score_formula || ''}</p>
+              </div>
+              <button id="viewFullReport" class="btn btn-primary">Tam Raporu Görüntüle</button>
+            `;
+
+            document.getElementById('viewFullReport')?.addEventListener('click', () => {
+              window.location.href = `/report.html?session=${sessionId}`;
+            });
+          }
+        } catch (error) {
+          alert('Karar hesaplama hatası: ' + error.message);
+        }
+      });
+
+      // Geri butonları
+      document.getElementById('backToStep1')?.addEventListener('click', () => showStep(1));
+      document.getElementById('backToStep2')?.addEventListener('click', () => showStep(2));
+
+      showStep(1);
+    }
+  </script>
+</body>
+</html>
