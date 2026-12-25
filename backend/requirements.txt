@@ -20,6 +20,7 @@ python-jose[cryptography]>=3.3.0
 
 # E-posta (F1)
 emails>=1.0.0
+email-validator>=2.0.0
 
 # Zamanlanmış işler (F1)
 apscheduler>=3.10.0
