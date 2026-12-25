@@ -50,7 +50,6 @@ class User(Base):
     subscriptions: Mapped[list["Subscription"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     payments: Mapped[list["Payment"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     professional_documents: Mapped[list["ProfessionalDocument"]] = relationship(back_populates="user", cascade="all, delete-orphan")
-    sessions: Mapped[list["Session"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     audit_logs: Mapped[list["AuditLog"]] = relationship(back_populates="user", cascade="all, delete-orphan")
     consents: Mapped[list["Consent"]] = relationship(back_populates="user", cascade="all, delete-orphan")
 
