@@ -1,0 +1,4 @@
+# Engine (karar motoru) bağımlılıkları
+# Motor yalnızca Python standart kütüphanesini kullanır
+# Testler için pytest gereklidir
+pytest>=8.0.0

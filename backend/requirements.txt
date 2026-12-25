@@ -15,8 +15,8 @@ argon2-cffi>=23.1.0
 pyotp>=2.9.0
 python-jose[cryptography]>=3.3.0
 
-# Ödeme sandbox (F1)
-iyzico>=1.0.16
+# Ödeme sandbox (F1) - iyzico ödeme servisi seçilmediği için kaldırıldı
+# iyzico>=1.0.16
 
 # E-posta (F1)
 emails>=1.0.0
