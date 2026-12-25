@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · Admin Panel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+    <nav class="topbar-nav">
+      <a href="/dashboard.html" class="nav-link">Panel</a>
+      <button id="logoutBtn" class="btn btn-outline btn-sm">Çıkış</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="admin-container">
+    <section class="admin-header">
+      <h1>Admin Panel</h1>
+      <p>Belge onayları, kullanıcı yönetimi ve sistem ayarları.</p>
+    </section>
+
+    <!-- Belge Onay Kuyruğu -->
+    <section class="admin-section">
+      <h2>Belge Onay Kuyruğu</h2>
+      <div id="adminDocumentQueue" class="admin-queue">
+        <p class="loading">Kuyruk yükleniyor...</p>
+      </div>
+    </section>
+
+    <!-- Kullanıcı Yönetimi -->
+    <section class="admin-section">
+      <h2>Kullanıcılar</h2>
+      <div id="adminUserList" class="admin-users">
+        <p class="loading">Kullanıcılar yükleniyor...</p>
+      </div>
+    </section>
+
+    <!-- Denetim Logu -->
+    <section class="admin-section">
+      <h2>Son İşlemler (Audit Log)</h2>
+      <div id="adminAuditLog" class="admin-audit">
+        <p class="loading">Loglar yükleniyor...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Saha Karar. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script type="module">
+    import { requireAuth } from './js/auth.js';
+    import { loadAdminDocumentQueue } from './js/documents.js';
+    import { initLogout } from './js/auth.js';
+
+    if (requireAuth()) {
+      // TODO: Admin rol kontrolü (API'den)
+      // Şimdilik tüm authenticated kullanıcılar görebilir
+
+      loadAdminDocumentQueue();
+      initLogout();
+      loadAdminUsers();
+      loadAuditLog();
+    }
+
+    async function loadAdminUsers() {
+      const container = document.getElementById('adminUserList');
+      // TODO: GET /api/v1/admin/users endpoint'i eklenecek
+      container.innerHTML = '<p class="empty-state">Kullanıcı yönetimi API endpoint\'i bekleniyor.</p>';
+    }
+
+    async function loadAuditLog() {
+      const container = document.getElementById('adminAuditLog');
+      // TODO: GET /api/v1/admin/audit-log endpoint'i eklenecek
+      container.innerHTML = '<p class="empty-state">Audit log API endpoint\'i bekleniyor.</p>';
+    }
+  </script>
+</body>
+</html>

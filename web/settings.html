@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · Ayarlar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>Ayarlar</span>
+      </div>
+    </div>
+    <nav class="topbar-nav">
+      <a href="/dashboard.html" class="nav-link">Panel</a>
+      <button id="logoutBtn" class="btn btn-outline btn-sm">Çıkış</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="settings-container">
+    <section class="settings-header">
+      <h1>Ayarlar</h1>
+      <p>Hesap, güvenlik ve veri yönetimi.</p>
+    </section>
+
+    <div id="settingsError" class="alert hidden" role="alert"></div>
+    <div id="settingsSuccess" class="alert hidden" role="status"></div>
+
+    <!-- Bildirim Ayarları -->
+    <section class="settings-section">
+      <h2>Bildirimler</h2>
+      <div class="settings-list">
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">E-posta bildirimleri</span>
+            <span class="setting-desc">Deneme bitişi, belge onayı ve ödeme bildirimleri</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="emailNotifications" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Deneme hatırlatmaları</span>
+            <span class="setting-desc">Deneme süresi bitmeden 2 gün ve 1 gün önce</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="trialReminders" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Güvenlik -->
+    <section class="settings-section">
+      <h2>Güvenlik</h2>
+      <div class="settings-list">
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">İki Faktörlü Doğrulama (2FA)</span>
+            <span class="setting-desc">Hesabınızı korumak için TOTP doğrulama</span>
+          </div>
+          <a href="/2fa.html" class="btn btn-outline btn-sm">Yönet</a>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Şifre Değiştir</span>
+            <span class="setting-desc">Şifrenizi sıfırlama bağlantısı ile değiştirin</span>
+          </div>
+          <a href="/password-reset.html" class="btn btn-outline btn-sm">Değiştir</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KVKK / Veri -->
+    <section class="settings-section">
+      <h2>KVKK ve Veri Yönetimi</h2>
+      <div class="settings-list">
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Verilerimi Dışa Aktar</span>
+            <span class="setting-desc">Tüm verilerinizi JSON formatında indirin</span>
+          </div>
+          <button id="exportDataBtn" class="btn btn-outline btn-sm">Dışa Aktar</button>
+        </div>
+        <div class="setting-item setting-danger">
+          <div class="setting-info">
+            <span class="setting-label">Hesabımı Sil</span>
+            <span class="setting-desc">Verileriniz 30 gün sonra kalıcı olarak silinir</span>
+          </div>
+          <button id="deleteAccountBtn" class="btn btn-danger btn-sm">Hesabı Sil</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abonelik -->
+    <section class="settings-section">
+      <h2>Abonelik</h2>
+      <div class="settings-list">
+        <div class="setting-item">
+          <div class="setting-info">
+            <span class="setting-label">Mevcut Paket</span>
+            <span class="setting-desc">Alıcı Deneme (7 gün)</span>
+          </div>
+          <a href="/pricing.html" class="btn btn-primary btn-sm">Yükselt</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Saha Karar. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script type="module">
+    import { requireAuth, initLogout } from './js/auth.js';
+    import { api, tokenManager } from './js/api.js';
+
+    if (requireAuth()) {
+      initLogout();
+      initSettings();
+    }
+
+    function initSettings() {
+      // Veri dışa aktarma
+      document.getElementById('exportDataBtn')?.addEventListener('click', async () => {
+        try {
+          const data = await api.exportData();
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `saha-karar-verileri-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showSuccess('Verileriniz indirildi.');
+        } catch (error) {
+          showError('Veri dışa aktarma hatası: ' + error.message);
+        }
+      });
+
+      // Hesap silme
+      document.getElementById('deleteAccountBtn')?.addEventListener('click', async () => {
+        const confirmed = confirm(
+          'Hesabınızı silmek istediğinize emin misiniz?\n\n' +
+          'Verileriniz 30 gün sonra kalıcı olarak silinecektir.\n' +
+          'Bu işlem geri alınamaz.'
+        );
+
+        if (!confirmed) return;
+
+        const doubleConfirm = prompt(
+          'Onaylamak için "SIL" yazın:'
+        );
+
+        if (doubleConfirm !== 'SIL') {
+          showError('Onay metni eşleşmedi. İşlem iptal edildi.');
+          return;
+        }
+
+        try {
+          const result = await api.deleteAccount();
+          showSuccess(result.message || 'Hesabınız silindi.');
+          setTimeout(() => {
+            tokenManager.clear();
+            window.location.href = '/login.html';
+          }, 2000);
+        } catch (error) {
+          showError('Hesap silme hatası: ' + error.message);
+        }
+      });
+    }
+
+    function showError(message) {
+      const el = document.getElementById('settingsError');
+      if (el) {
+        el.textContent = message;
+        el.classList.remove('hidden');
+        el.classList.add('error');
+      }
+    }
+
+    function showSuccess(message) {
+      const el = document.getElementById('settingsSuccess');
+      if (el) {
+        el.textContent = message;
+        el.classList.remove('hidden');
+        el.classList.add('success');
+      }
+    }
+  </script>
+</body>
+</html>

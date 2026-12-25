@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · 2FA Giriş</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>2FA Doğrulama</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="auth-container">
+    <div class="auth-card">
+      <h1>Kimlik Doğrulama</h1>
+      <p class="subtitle">Doğrulayıcı uygulamanızdaki 6 haneli kodu girin.</p>
+
+      <div id="authError" class="alert hidden" role="alert"></div>
+      <div id="authSuccess" class="alert hidden" role="status"></div>
+      <div id="authLoading" class="loading hidden">
+        <span>Doğrulanıyor...</span>
+      </div>
+
+      <form id="login2FAForm" novalidate>
+        <div class="form-group">
+          <label for="totpLoginCode">Doğrulama Kodu</label>
+          <input type="text" id="totpLoginCode" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code" placeholder="000000" autofocus>
+          <small>6 haneli sayısal kod</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Doğrula</button>
+      </form>
+
+      <div class="auth-links">
+        <details>
+          <summary>Yedek kod mu kullanıyorsunuz?</summary>
+          <p>Yedek kodlarınızı ayarlardan yönetebilirsiniz.</p>
+        </details>
+        <a href="/login.html">Farklı hesapla giriş yap</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Saha Karar. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script type="module">
+    import { init2FALogin } from './js/auth.js';
+    init2FALogin();
+  </script>
+</body>
+</html>

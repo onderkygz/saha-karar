@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · Profil</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>Profil</span>
+      </div>
+    </div>
+    <nav class="topbar-nav">
+      <a href="/dashboard.html" class="nav-link">Panel</a>
+      <button id="logoutBtn" class="btn btn-outline btn-sm">Çıkış</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="profile-container">
+    <section class="profile-header">
+      <h1>Profilim</h1>
+      <p>Hesap bilgilerinizi görüntüleyin ve güncelleyin.</p>
+    </section>
+
+    <div id="profileError" class="alert hidden" role="alert"></div>
+    <div id="profileSuccess" class="alert hidden" role="status"></div>
+
+    <section class="profile-info">
+      <h2>Hesap Bilgileri</h2>
+      <div id="profileInfo" class="info-card">
+        <p class="loading">Yükleniyor...</p>
+      </div>
+    </section>
+
+    <section class="profile-subscription">
+      <h2>Abonelik</h2>
+      <div id="subscriptionInfo" class="info-card">
+        <p class="loading">Yükleniyor...</p>
+      </div>
+    </section>
+
+    <section class="profile-security">
+      <h2>Güvenlik</h2>
+      <div class="security-actions">
+        <a href="/2fa.html" class="btn btn-outline">2FA Yönetimi</a>
+        <a href="/password-reset.html" class="btn btn-outline">Şifre Değiştir</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Saha Karar. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <script type="module">
+    import { requireAuth, initLogout } from './js/auth.js';
+    import { tokenManager } from './js/api.js';
+
+    if (requireAuth()) {
+      initLogout();
+      loadProfile();
+    }
+
+    async function loadProfile() {
+      const infoContainer = document.getElementById('profileInfo');
+      const subContainer = document.getElementById('subscriptionInfo');
+
+      try {
+        // TODO: GET /api/v1/auth/me endpoint'i eklenecek
+        // Şimdilik token'dan bilgi çıkar
+        infoContainer.innerHTML = `
+          <div class="info-row">
+            <span class="info-label">Durum:</span>
+            <span class="info-value">Oturum aktif</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Token:</span>
+            <span class="info-value mono">${tokenManager.getAccessToken()?.substring(0, 20) || '-'}...</span>
+          </div>
+        `;
+
+        subContainer.innerHTML = `
+          <div class="info-row">
+            <span class="info-label">Paket:</span>
+            <span class="info-value">Alıcı Deneme</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Durum:</span>
+            <span class="info-value status-trial">Deneme</span>
+          </div>
+          <a href="/pricing.html" class="btn btn-primary btn-sm">Paketi Yükselt</a>
+        `;
+      } catch (error) {
+        infoContainer.innerHTML = `<p class="error-state">Profil yüklenemedi: ${error.message}</p>`;
+      }
+    }
+  </script>
+</body>
+</html>
