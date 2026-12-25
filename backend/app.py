@@ -45,6 +45,10 @@ from auth.router import router as auth_router  # noqa: E402
 from db.database import get_db  # noqa: E402
 from documents.router import router as documents_router  # noqa: E402
 from documents.scheduler_jobs import start_scheduler  # noqa: E402
+from geocoding.router import router as geocoding_router  # noqa: E402
+from review.router import router as review_router  # noqa: E402
+from reporting.router import router as reporting_router  # noqa: E402
+from kvkk.router import router as kvkk_router  # noqa: E402
 
 GEOFENCE_MODE = os.getenv("GEOFENCE_MODE", "test_bypass").strip().lower()
 SQLITE_PATH = Path(os.getenv("SQLITE_PATH", str(BASE_DIR / "data" / "saha_karar.db")))
@@ -174,18 +178,29 @@ app = FastAPI(
     ),
 )
 
+# CORS: yalnız web uygulaması kökeni (F1 adım 7)
+_ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:8080").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=False,
-    allow_methods=["*"],
+    allow_origins=_ALLOWED_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
+
+# Güvenlik başlıkları (F1 adım 7)
+from security.headers import SecurityHeadersMiddleware  # noqa: E402
+app.add_middleware(SecurityHeadersMiddleware)
 
 app.add_middleware(RateLimitMiddleware)
 init_rate_limiting(app)
 app.include_router(auth_router, prefix="/api/v1/auth")
 app.include_router(documents_router, prefix="/api/v1/documents")
+app.include_router(geocoding_router)
+app.include_router(review_router)
+app.include_router(reporting_router)
+app.include_router(kvkk_router)
 
 
 @app.on_event("startup")
