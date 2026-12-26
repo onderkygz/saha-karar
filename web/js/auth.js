@@ -25,11 +25,15 @@ export function initRegisterForm() {
 
     try {
       showAuthLoading(true);
-      const result = await api.register(email, password);
-      showAuthSuccess('Kayıt başarılı! E-posta doğrulama bağlantısı gönderildi.');
-      setTimeout(() => {
-        window.location.href = '/login.html';
-      }, 2000);
+      const { ok, data } = await api.register(email, password);
+      if (ok) {
+        showAuthSuccess('Kayıt başarılı! E-posta doğrulama bağlantısı gönderildi.');
+        setTimeout(() => {
+          window.location.href = '/login.html';
+        }, 2000);
+      } else {
+        showAuthError(formatApiError(data?.detail, 'Kayıt başarısız.'));
+      }
     } catch (error) {
       showAuthError('Kayıt hatası: ' + error.message);
     } finally {
@@ -62,7 +66,7 @@ export function initLoginForm() {
           window.location.href = '/dashboard.html';
         }
       } else {
-        showAuthError(data.detail || 'Giriş başarısız.');
+        showAuthError(formatApiError(data?.detail, 'Giriş başarısız.'));
       }
     } catch (error) {
       showAuthError('Giriş hatası: ' + error.message);
@@ -172,7 +176,20 @@ export function initLogout() {
 }
 
 // Yardımcı fonksiyonlar
+function formatApiError(detail, fallback) {
+  if (typeof detail === 'string' && detail.trim()) return detail;
+  if (Array.isArray(detail) && detail.length > 0) {
+    return detail.map((d) => (d && (d.msg || d.message)) ? (d.msg || d.message) : JSON.stringify(d)).join(' · ');
+  }
+  if (detail && typeof detail === 'object') {
+    return detail.message || detail.msg || fallback;
+  }
+  return fallback;
+}
+
 function showAuthError(message) {
+  const okEl = document.getElementById('authSuccess');
+  if (okEl) okEl.classList.add('hidden');
   const el = document.getElementById('authError');
   if (el) {
     el.textContent = message;
@@ -182,6 +199,8 @@ function showAuthError(message) {
 }
 
 function showAuthSuccess(message) {
+  const errEl = document.getElementById('authError');
+  if (errEl) errEl.classList.add('hidden');
   const el = document.getElementById('authSuccess');
   if (el) {
     el.textContent = message;

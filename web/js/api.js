@@ -110,7 +110,8 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ email, password })
     });
-    return res.json();
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok, status: res.status, data };
   },
 
   async login(email, password) {
