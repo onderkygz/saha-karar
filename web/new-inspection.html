@@ -29,6 +29,9 @@
   </header>
 
   <main id="main-content" class="wizard-container">
+    <div id="inspectionError" class="alert error hidden" role="alert"></div>
+    <div id="inspectionSuccess" class="alert success hidden" role="status"></div>
+    <div id="inspectionLoading" class="loading hidden">İşleniyor...</div>
     <div id="inspectionWizard" class="wizard">
       <!-- Adım 1: Adres ve Temel Bilgiler -->
       <div class="wizard-step" data-step="1">
@@ -127,8 +130,8 @@
           </div>
 
           <div class="form-group">
-            <label for="photoFile">Fotoğraf</label>
-            <input type="file" id="photoFile" name="file" accept="image/*" capture="environment" required>
+            <label for="photoFile">Fotoğraf veya Belge (JPEG, PNG, PDF, maks. 10 MB)</label>
+            <input type="file" id="photoFile" name="file" accept="image/jpeg,image/png,application/pdf" capture="environment" required>
           </div>
 
           <div id="photoPreview" class="photo-preview"></div>
@@ -218,7 +221,49 @@
     if (requireAuth()) {
       // Wizard navigasyonu
       const wizard = document.getElementById('inspectionWizard');
+      const errEl = document.getElementById('inspectionError');
+      const okEl = document.getElementById('inspectionSuccess');
+      const ldEl = document.getElementById('inspectionLoading');
+      const MANDATORY_DISCLAIMER = 'Bu çıktı belgesel/teknik uzman görüşüdür; resmi mahkeme bilirkişi raporu, sertifika veya canlı çalışma yetkisi değildir.';
       let sessionId = null;
+
+      function esc(v) {
+        return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function clearAlerts() {
+        errEl?.classList.add('hidden');
+        okEl?.classList.add('hidden');
+      }
+
+      function showError(msg) {
+        okEl?.classList.add('hidden');
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+        }
+      }
+
+      function showSuccess(msg) {
+        errEl?.classList.add('hidden');
+        if (okEl) {
+          okEl.textContent = msg;
+          okEl.classList.remove('hidden');
+        }
+      }
+
+      function setLoading(on) {
+        ldEl?.classList.toggle('hidden', !on);
+      }
+
+      if (new URLSearchParams(window.location.search).get('mode') === 'emergency') {
+        const panel = document.getElementById('karar5Panel');
+        if (panel) {
+          panel.setAttribute('tabindex', '-1');
+          panel.style.outline = '2px solid #9B241C';
+          panel.focus();
+        }
+      }
 
       function showStep(step) {
         wizard.querySelectorAll('.wizard-step').forEach(el => {
@@ -277,6 +322,8 @@
         };
 
         try {
+          clearAlerts();
+          setLoading(true);
           const result = await api.createSession(data);
           sessionId = result.session_id;
 
@@ -308,11 +355,14 @@
 
           // F-A3: strict modda LOCATION_MISMATCH ise Adım 2 bloke
           if (!locationAllowed) {
+            showError('Konum doğrulaması tamamlanamadığı için Adım 2 kilitli.');
             return;
           }
           showStep(2);
         } catch (error) {
-          alert('Oturum oluşturulamadı: ' + error.message);
+          showError('Oturum oluşturulamadı: ' + error.message);
+        } finally {
+          setLoading(false);
         }
       });
 
@@ -412,7 +462,7 @@
 
         container.querySelectorAll('.hitl-card').forEach((card) => {
           card.querySelectorAll('button[data-act]').forEach((btn) => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', async () => {
               const act = btn.dataset.act;
               const key = card.dataset.key;
               const editBox = card.querySelector('[data-edit]');
@@ -421,28 +471,43 @@
                 editBox.classList.toggle('hidden');
                 return;
               }
-              let newVal = null;
-              if (act === 'duzelt' ) {}
+              clearAlerts();
               const sel = card.querySelector('[data-newvalue]');
-              if (act === 'onayla') newVal = card.querySelector('.status-pill').textContent.trim();
-              if (act === 'reddet') newVal = 'reddedildi';
-              if (sel && !editBox.classList.contains('hidden') && act === 'onayla') newVal = sel.value;
-              // eski -> yeni izi
-              const oldVal = card.querySelector('[data-old]')?.textContent || card.querySelector('.status-pill').textContent.trim();
-              trace.classList.remove('hidden');
-              trace.textContent = `İz: ${oldVal} -> ${newVal} (${act})`;
-              card.dataset.decided = act;
-              // F-A3: HITL kararını backend audit_log'a işle (fire-and-forget)
-              fetch(`${API_BASE}/api/v1/review/hitl`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tokenManager.getAccessToken() || ''}` },
-                body: JSON.stringify({ session_id: sessionId, finding_key: key, decision: act, old_value: oldVal, new_value: newVal })
-              }).catch(() => {});
-              // tüm kartlar kararlı mı?
-              const all = Array.from(container.querySelectorAll('.hitl-card'));
-              if (all.every((c) => c.dataset.decided)) {
-                hitlDecided = true;
-                enableStep3();
+              const oldVal = (card.querySelector('[data-old]')?.textContent || card.querySelector('.status-pill').textContent).trim();
+              let decision = act;
+              let newVal = oldVal;
+              if (act === 'reddet') {
+                newVal = 'reddedildi';
+              } else if (act === 'onayla' && sel && !editBox.classList.contains('hidden')) {
+                newVal = sel.value;
+                decision = newVal !== oldVal ? 'duzelt' : 'onayla';
+              }
+              btn.disabled = true;
+              setLoading(true);
+              try {
+                const res = await fetch(`${API_BASE}/api/v1/review/hitl`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tokenManager.getAccessToken() || ''}` },
+                  body: JSON.stringify({ session_id: sessionId, finding_key: key, decision, old_value: oldVal, new_value: newVal })
+                });
+                const body = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                  throw new Error(body?.detail || `HITL kaydı başarısız (${res.status})`);
+                }
+                trace.classList.remove('hidden');
+                trace.textContent = `İz: ${oldVal} -> ${newVal} (${decision})`;
+                card.dataset.decided = decision;
+                showSuccess(`HITL kararı kaydedildi (${key}: ${decision}).`);
+                const all = Array.from(container.querySelectorAll('.hitl-card'));
+                if (all.every((c) => c.dataset.decided)) {
+                  hitlDecided = true;
+                  enableStep3();
+                }
+              } catch (error) {
+                showError('HITL kararı kaydedilemedi: ' + error.message);
+              } finally {
+                btn.disabled = false;
+                setLoading(false);
               }
             });
           });
@@ -485,6 +550,8 @@
         }
 
         try {
+          clearAlerts();
+          setLoading(true);
           const body = { measurements };
           if (outOfScope) body.out_of_scope_domain = outOfScope;
           const res = await fetch(`${API_BASE}/api/v1/sessions/${sessionId}/evidence`, {
@@ -497,7 +564,7 @@
           // F2 Adım B: K1 422 doğrulama (INVALID_MEASUREMENT) — formda kal
           if (res.status === 422 || result?.detail?.code === 'INVALID_MEASUREMENT') {
             const errs = (result?.detail?.errors || []).join(', ');
-            alert('Geçersiz ölçüm: ' + (errs || result?.detail || 'K1 değerleri doğrulanamadı.'));
+            showError('Geçersiz ölçüm: ' + (errs || result?.detail || 'K1 değerleri doğrulanamadı.'));
             return;
           }
 
@@ -509,31 +576,38 @@
 
             // F2 Adım B: KARAR-5 kapatılamaz acil uyarı
             const karars5 = eval_.decision_code === 'KARAR-5'
-              ? `<div class="karar5-alert" role="alert">ACİL: ${eval_.active_hazards?.join(' · ') || 'Aktif tehlike'}. ${eval_.immediate_action || 'Enerjiyi kesin.'}</div>`
+              ? `<div class="karar5-alert" role="alert">ACİL: ${esc(eval_.active_hazards?.join(' · ') || 'Aktif tehlike')}. ${esc(eval_.immediate_action || 'Enerjiyi kesin.')}</div>`
               : '';
 
             // K1 eksik kilidi
             const k1Missing = eval_.k1_complete === false
-              ? `<p class="k1-missing">K1 eksik: ${(eval_.missing_k1_fields || []).join(', ')}. "GÜVENLİ" üretilmez.</p>`
+              ? `<p class="k1-missing">K1 eksik: ${esc((eval_.missing_k1_fields || []).join(', '))}. "GÜVENLİ" üretilmez.</p>`
               : '';
+
+            const locationStamp = `<p class="location-stamp">Konum Damgası: ${esc(eval_.location_stamp || 'UNKNOWN')}</p>`;
+            const disclaimer = `<p class="disclaimer">${esc(eval_.disclaimer || MANDATORY_DISCLAIMER)}</p>`;
 
             reportContainer.innerHTML = `
               ${karars5}
-              <div class="decision-card decision-${eval_.decision_code}">
-                <h3>${eval_.decision_code}: ${eval_.status_label}</h3>
-                <p class="score">Skor: ${eval_.score ?? '-'} / 100</p>
-                <p>${eval_.score_formula || ''}</p>
+              <div class="decision-card decision-${esc(eval_.decision_code)}">
+                <h3>${esc(eval_.decision_code)}: ${esc(eval_.status_label)}</h3>
+                <p class="score">Skor: ${esc(eval_.score ?? '-')} / 100</p>
+                <p>${esc(eval_.score_formula || '')}</p>
+                ${locationStamp}
                 ${k1Missing}
+                ${disclaimer}
               </div>
               <button id="viewFullReport" class="btn btn-primary">Tam Raporu Görüntüle</button>
             `;
 
             document.getElementById('viewFullReport')?.addEventListener('click', () => {
-              window.location.href = `/report.html?session=${sessionId}`;
+              window.location.href = `/report.html?session=${encodeURIComponent(sessionId)}`;
             });
           }
         } catch (error) {
-          alert('Karar hesaplama hatası: ' + error.message);
+          showError('Karar hesaplama hatası: ' + error.message);
+        } finally {
+          setLoading(false);
         }
       });
 

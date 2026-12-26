@@ -33,6 +33,7 @@ async function initRoleNav() {
     const review = document.getElementById('actionReview');
     const admin = document.getElementById('actionAdmin');
     const upgrade = document.getElementById('actionUpgrade');
+    const emergency = document.getElementById('actionEmergency');
     const newInsp = document.getElementById('actionNewInspection');
     const notice = document.getElementById('expiredNotice');
 
@@ -45,7 +46,7 @@ async function initRoleNav() {
     if (admin) {
       admin.classList.toggle('hidden', role !== 'admin');
     }
-    // Abonelik expired: Yeni Ekspertiz kilitli, Paket Yükselt + uyarı görünür
+    // Abonelik expired: Yeni Ekspertiz kilitli, Paket Yükselt + KARAR-5 acil güvenlik görünür
     if (subStatus === 'expired') {
       if (newInsp) {
         newInsp.classList.add('locked');
@@ -53,6 +54,7 @@ async function initRoleNav() {
         newInsp.addEventListener('click', (e) => { e.preventDefault(); }, { capture: true });
       }
       if (upgrade) upgrade.classList.remove('hidden');
+      if (emergency) emergency.classList.remove('hidden');
       if (notice) notice.classList.remove('hidden');
     }
   } catch (e) {

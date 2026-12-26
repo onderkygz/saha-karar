@@ -376,7 +376,10 @@ Nihai Web hedefi: **Akıllı Saha (02)** (karar.md'de açıkça yazılı). Neden
 |---|-------|----------|
 | 1 | `initRoleNav` `api.me()` sarmalayıcısını (`{ok,status,data}`) düz nesne sanıyordu | `const { ok, data: me } = await api.me(); if (!ok || !me) return;` |
 | 2 | "Aktif tehlice işaretlendi" yazım hatası | "Aktif tehlike işaretlendi" |
+| 3 | `renderHitlCards` düzeltme gönderiminde `decision: "duzelt"` yerine `"onayla"` gidiyor ve hata sessiz yutuluyordu | `decision = newVal !== oldVal ? 'duzelt' : 'onayla'`, `await` + `!res.ok` hata gösterimi |
+| 4 | Adım 4'te `location_stamp` ve zorunlu yetki sınırı kaydı eksik, formda 3 `alert()` vardı | `#inspectionError/#inspectionSuccess/#inspectionLoading` + `esc()` + `location_stamp` + `disclaimer` |
+| 5 | `input#photoFile` `accept="image/*"` ile PDF seçilemiyordu | `accept="image/jpeg,image/png,application/pdf"` |
+| 6 | Abonelik `expired` olunca `KARAR-5` acil kontrolüne panelden erişim kapanıyordu | `#actionEmergency` (`/new-inspection.html?mode=emergency`) paywall dışında görünür + odak |
 
 ### 18.3. Onay Bekleyen
-- Push: onaylandı (bu commit).
-- Canlı Oracle deploy: CI yeşil olduktan sonra ayrı onay istenecek.
+- Push ve canlı Oracle deploy (`92.6.72.58`, `saha-karar-new.service`): 4 düzeltme doğrulandıktan sonra onay bekliyor.
