@@ -79,6 +79,7 @@
             </div>
           </div>
 
+          <div id="locationGateNote" class="gate-note" role="status"></div>
           <button type="submit" class="btn btn-primary">Devam Et</button>
         </form>
       </div>
@@ -161,7 +162,7 @@
 
   <script type="module">
     import { requireAuth } from './js/auth.js';
-    import { api, tokenManager } from './js/api.js';
+    import { api, tokenManager, API_BASE } from './js/api.js';
 
     if (requireAuth()) {
       // Wizard navigasyonu
@@ -190,6 +191,29 @@
         try {
           const result = await api.createSession(data);
           sessionId = result.session_id;
+
+          // F2 Adım B: Geocoding + GPS konum kapısı
+          const gateNote = document.getElementById('locationGateNote');
+          try {
+            const geo = await api.geocode(data.address);
+            const pos = await new Promise((resolve, reject) =>
+              navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 8000 })
+            );
+            const loc = await api.verifyLocation(sessionId, pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+            const allowed = loc?.location_gate?.allowed ?? loc?.allowed ?? true;
+            if (gateNote) {
+              gateNote.textContent = allowed
+                ? `Konum doğrulandı (${geo.display_name || data.address}).`
+                : 'Konum kapısı reddetti (LOCATION_MISMATCH). Strict modda görsel tarama yapılamaz.';
+              gateNote.className = allowed ? 'gate-ok' : 'gate-danger';
+            }
+          } catch (geoErr) {
+            if (gateNote) {
+              gateNote.textContent = 'Konum/geocoding alınamadı: ' + geoErr.message;
+              gateNote.className = 'gate-warn';
+            }
+          }
+
           showStep(2);
         } catch (error) {
           alert('Oturum oluşturulamadı: ' + error.message);
@@ -229,19 +253,43 @@
         if (rcd) measurements.rcd_test_result = rcd;
 
         try {
-          const result = await api.saveK1(sessionId, measurements);
+          const res = await fetch(`${API_BASE}/api/v1/sessions/${sessionId}/evidence`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tokenManager.getAccessToken() || ''}` },
+            body: JSON.stringify({ measurements })
+          });
+          const result = await res.json();
 
-          // Rapor göster
+          // F2 Adım B: K1 422 doğrulama (INVALID_MEASUREMENT) — formda kal
+          if (res.status === 422 || result?.detail?.code === 'INVALID_MEASUREMENT') {
+            const errs = (result?.detail?.errors || []).join(', ');
+            alert('Geçersiz ölçüm: ' + (errs || result?.detail || 'K1 değerleri doğrulanamadı.'));
+            return;
+          }
+
           showStep(4);
           const reportContainer = document.getElementById('reportResult');
 
           if (result.evaluation) {
             const eval_ = result.evaluation;
+
+            // F2 Adım B: KARAR-5 kapatılamaz acil uyarı
+            const karars5 = eval_.decision_code === 'KARAR-5'
+              ? `<div class="karar5-alert" role="alert">ACİL: ${eval_.active_hazards?.join(' · ') || 'Aktif tehlike'}. ${eval_.immediate_action || 'Enerjiyi kesin.'}</div>`
+              : '';
+
+            // K1 eksik kilidi
+            const k1Missing = eval_.k1_complete === false
+              ? `<p class="k1-missing">K1 eksik: ${(eval_.missing_k1_fields || []).join(', ')}. "GÜVENLİ" üretilmez.</p>`
+              : '';
+
             reportContainer.innerHTML = `
+              ${karars5}
               <div class="decision-card decision-${eval_.decision_code}">
                 <h3>${eval_.decision_code}: ${eval_.status_label}</h3>
                 <p class="score">Skor: ${eval_.score ?? '-'} / 100</p>
                 <p>${eval_.score_formula || ''}</p>
+                ${k1Missing}
               </div>
               <button id="viewFullReport" class="btn btn-primary">Tam Raporu Görüntüle</button>
             `;

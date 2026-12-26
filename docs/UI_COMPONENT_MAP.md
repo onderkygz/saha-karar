@@ -414,3 +414,40 @@ Her sayfa şu state'leri yönetir:
 ---
 
 **Doküman Sonu**
+
+---
+
+## EK (2026-12-26): F2 Adım B + F3-C A2/A4/A5 Güncellemesi
+
+### E1. new-inspection.html — Sihirbaz güvenlik komponentleri
+| Komponent | ID/Class | API | State | Açıklama |
+|-----------|----------|-----|-------|----------|
+| Konum kapısı notu | `#locationGateNote` `.gate-ok/.gate-danger/.gate-warn` | `api.geocode` + `navigator.geolocation` + `api.verifyLocation` | ok/danger/warn | Adres→koordinat + GPS + strict kapısı |
+| KARAR-5 acil uyarı | `.karar5-alert` | evaluation.decision_code==KARAR-5 | kapatılamaz | Kırmızı, role=alert, enerji kesme |
+| K1 eksik kilidi | `.k1-missing` | evaluation.k1_complete==false | — | "GÜVENLİ" üretilmez notu |
+| K1 422 doğrulama | fetch 422 | `INVALID_MEASUREMENT` | formda kalır | Geçersiz ölçümde alert + geri dön |
+
+### E2. Navigasyon rotaları (F3-C A2)
+| Rota | NavKey | Ekran | Erişim |
+|------|--------|-------|--------|
+| Auth | `Auth` | `AuthScreen` (login/register/2FA) | MainScreen kısayol "auth" |
+| Documents | `Documents` | `DocumentsRoute` | MainScreen kısayol "documents" |
+| Main | `Main` | `MainScreen` | varsayılan |
+
+"Hesabı Yükselt" → `ACTION_VIEW` → `https://app.92-6-72-58.sslip.io/pricing.html` (EK-05, uygulama içi ödeme YOK).
+
+### E3. Gerçek API bağlantıları (Adım B)
+| Dosya | Metod | Uç |
+|-------|-------|-----|
+| `js/billing.js` | `initTrialCounter` | `api.me()` |
+| `js/auth.js` | `initPasswordReset` | `api.passwordResetRequest` |
+| `js/api.js` | `geocode`, `verifyLocation`, `passwordResetRequest/Confirm` | `/geocode/lookup`, `/sessions/{id}/location`, `/auth/password-reset/*` |
+
+### E4. Modüler Android paketleri (F3-C A4)
+| Paket | İçerik |
+|-------|--------|
+| `ui/measurement/` | `MeasurementOptions.kt` (option listeleri + photoTypeLabel) |
+| `ui/report/` | `SelectedFindingsCard.kt` |
+| `ui/auth/` | `AuthViewModel`, `AuthScreen`, `AuthScreens` |
+| `ui/documents/` | `DocumentsViewModel`, `DocumentsRoute`, `DocumentsScreen` |
+| `ui/capture/` | `LocationHelper` (API 30+ getCurrentLocation) |

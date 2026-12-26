@@ -30,3 +30,6 @@ keystore.properties
 
 # IDE
 .idea/
+
+# Stok görseller (takip edilmez, diskte kalır)
+STOK GORSEL/

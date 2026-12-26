@@ -42,6 +42,7 @@ from auth.security import (
 from db.database import get_db
 from db.models import (
     Plan,
+    ProfessionalDocument,
     RegistrationToken,
     RecoveryCode,
     Subscription,
@@ -199,6 +200,43 @@ async def logout(
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Geçersiz refresh token")
     # Gerçek iptal listesi (blacklist) altyapısı ilerleyen sürümde eklenecek.
     return {"message": "Çıkış başarılı. Refresh token iptal edildi."}
+
+
+@router.get("/me", status_code=status.HTTP_200_OK)
+async def get_me(
+    current_user: User = Depends(get_current_active_user),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Giriş yapmış kullanıcının profil, abonelik, 2FA ve belge durumunu döner."""
+    two_fa = db.query(User2FA).filter(User2FA.user_id == current_user.id).first()
+    sub = (
+        db.query(Subscription)
+        .filter(Subscription.user_id == current_user.id)
+        .order_by(Subscription.id.desc())
+        .first()
+    )
+    plan_code = None
+    if sub is not None:
+        plan = db.get(Plan, sub.plan_id)
+        plan_code = plan.name if plan is not None else None
+    latest_doc = (
+        db.query(ProfessionalDocument)
+        .filter(ProfessionalDocument.user_id == current_user.id)
+        .order_by(ProfessionalDocument.id.desc())
+        .first()
+    )
+    return {
+        "id": current_user.id,
+        "email": current_user.email,
+        "role": current_user.role,
+        "is_active": current_user.is_active,
+        "is_verified": current_user.is_verified,
+        "is_2fa_enabled": bool(two_fa and two_fa.is_enabled),
+        "subscription_status": sub.status if sub is not None else "trial",
+        "plan_code": plan_code,
+        "trial_ends_at": current_user.trial_ends_at.isoformat() if current_user.trial_ends_at else None,
+        "document_status": latest_doc.status if latest_doc is not None else "none",
+    }
 
 
 @router.post("/2fa/setup", status_code=status.HTTP_201_CREATED)

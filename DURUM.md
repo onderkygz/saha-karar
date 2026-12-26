@@ -225,7 +225,103 @@ Nihai Web hedefi: **Akıllı Saha (02)** (karar.md'de açıkça yazılı). Neden
   - **Canlı Instance Principal Smoke Testi (`saha-karar-core`, `oci 2.195.1`):** `HEAD_BUCKET: 200`, `PUT_OBJECT: 200`, `CREATE_PAR: 200` (`full_path` ve `access_uri` mevcut), `DELETE_PAR: 204`, `DELETE_OBJECT: 204` (test nesnesi ve PAR temizlendi).
 - **Kalan Adım:** Sunucu `/opt/saha-karar-new/backend/` tarafında güncel `storage.py` kullanımı ve `.env` içinde `OCI_ENABLED=true` aktivasyonunun uçtan uca API testiyle doğrulanması (diğer ajan veya onay sonrası).
 
+---
+
+## 13. Backend W9, Web Nihai Bağlantılar + `review.html` ve Android F3-B/C (2026-12-26)
+
+### 13.1. Backend (W9 + Admin Uçları)
+- `backend/auth/router.py`: `GET /api/v1/auth/me` eklendi (`id`, `email`, `role`, `is_active`, `is_verified`, `is_2fa_enabled`, `subscription_status`, `plan_code`, `trial_ends_at`, `document_status`).
+- `backend/app.py`: `GET /api/v1/sessions` (SQLite `sessions.id` kolonundan özet liste), `GET /api/v1/admin/users` (yalnız `admin`) ve `GET /api/v1/admin/audit-log` (yalnız `admin`) eklendi.
+- **Test Kanıtı:** `backend/.venv/bin/python -m unittest discover -s backend -p "test_*.py" -v` -> **19/19 OK** (`test_api_completeness.py` ilk koşumda `session_id`/`id` kolon uyuşmazlığını yakaladı, düzeltilip yeşil geçti).
+
+### 13.2. Web Nihai Ürün Bağlantıları
+- `web/js/api.js`: Çift `res.json()` okuma hatası düzeltildi (`login()`), `app.` alt alan adı için `API_BASE` `api.` köküne yönlendirildi; `me()`, `listSessions()`, `getAdminUsers()`, `getAdminAuditLog()` metodları eklendi.
+- `web/js/dashboard.js`: Gerçek `api.listSessions()` + `loading`/`empty`/`error`/`data` state'leri bağlandı.
+- `web/profile.html`: `TODO` kaldırıldı, `api.me()` ile gerçek kullanıcı/abonelik/2FA/belge verileri bağlandı.
+- `web/admin.html`: `TODO` kaldırıldı, `api.me()` ile `admin` rol kontrolü + gerçek kullanıcı/audit log uçları bağlandı.
+- `web/review.html` (Yeni): Eksper Hakem Onay Kuyruğu (`GET /api/v1/review/queue` + `POST /api/v1/review/decide`), `dashboard.html` ve `admin.html` navigasyonuna bağlandı.
+- **Test Kanıtı:** 7/7 web JS dosyası `node --check` OK; `node web/test_report_session_reset.js` PASS.
+
+### 13.3. Android F3-B + F3-C
+- **Bağımlılıklar (`libs.versions.toml` / `build.gradle.kts`):** Retrofit `2.11.0`, `converter-kotlinx-serialization:2.11.0`, OkHttp `4.12.0`, `kotlinx-serialization-json:1.8.0`, WorkManager `2.10.0` eklendi. AGP `9.3.3` + Kotlin `2.3.20` ile KSP/annotation-processor kırılmasını önlemek için **AppContainer DI** ve **`SQLiteOpenHelper` tabanlı `OfflineDatabase`** kullanıldı.
+- **F3-B Dosyaları:** `data/remote/ApiModels.kt`, `data/remote/SahaKararApi.kt`, `data/remote/TokenStore.kt` (Android Keystore AES-256-GCM), `data/remote/TokenAuthenticator.kt` (`AuthInterceptor` + otomatik refresh), `data/local/OfflineDatabase.kt`, `data/sync/SyncWorker.kt` (WorkManager ağ kısıtlı senkronizasyon, üstel geri çekilme), `di/AppContainer.kt`. `data/OracleRepository.kt` içindeki `HttpURLConnection` ve var olmayan `/plan/upload` çağrısı kaldırıldı; Retrofit + `BuildConfig.API_BASE_URL` + offline kuyruk bağlandı.
+- **F3-C Dosyaları:** `ui/capture/LocationHelper.kt` (API 30+ `LocationManager.getCurrentLocation()`), `ui/auth/AuthScreens.kt` (Giriş + 2FA TOTP Compose), `ui/documents/DocumentsScreen.kt` (CameraX/dosya seçimi + 10 MB kenar rehberi). `MainScreenViewModelTest.kt` bozuk şablon testinden gerçek 3 unit teste güncellendi.
+- **Test ve Derleme Kanıtı:** `JAVA_HOME="/opt/homebrew/opt/openjdk@17" ./android/gradlew -p android :app:testDevDebugUnitTest :app:assembleDevDebug --no-daemon` -> **BUILD SUCCESSFUL in 1m 9s** (44/44 task).
+
+### 13.4. Kalan Açık Maddeler / Sonraki Adımlar
+- Canlı Oracle sunucusuna deploy (ayrı onay gerekir) ve `git commit` (kullanıcı isteğine bağlı).
+- `MainScreen.kt` içindeki GPS aksiyonunun ve yeni `AuthScreens`/`DocumentsScreen` bileşenlerinin ana `Navigation.kt` rotalarına bağlanması.
+- Donanım gerektiren maddeler (kullanıcıya bırakıldı): `saha-karar.jks` imzalı `assembleProdRelease` / `bundleProdRelease`, fiziksel cihaz/emülatör uçak modu senkron testi ve telefon/tablet ekran görüntüleri.
 
 
 
 
+
+
+
+## 14. F3-C Adım A Entegrasyon + Web Doğrulama (2026-12-26, ikinci oturum)
+
+### 14.1. Zorunlu Kontrol (ezdirme yok)
+- `git status`: commit'lenmemiş F3-B/C + web ilerlemesi mevcut (Bölüm 13 ile uyumlu, korundu).
+- Backend: `unittest discover` -> **19/19 OK**.
+- Web: 7/7 `node --check` OK; `test_report_session_reset.js` **PASS**.
+- Android: ilk koşumda `parseDevDebugLocalResources` / `dexBuilder` **bozuk intermediate** (`ic_launcher_background 2.xml`) hataları; `app/build` tamamen silinince çözüldü -> `assembleDevDebug` + `testDevDebugUnitTest` **BUILD SUCCESSFUL**.
+
+### 14.2. Adım A Yapılanlar (madde -> durum -> kanıt)
+| Madde | Durum | Kanıt |
+|-------|-------|-------|
+| A3: GPS aksiyonu `LocationHelper.fetchCurrentLocation()` (API 30+ `getCurrentLocation()`) | ✅ | `MainScreen.kt` `fetchGpsNow()` asenkron; ölü `readLastKnownLocation` kaldırıldı |
+| A1: `AppContainer.getInstance(context)` ile `MainScreenViewModel`'e gerçek `OracleRepository` enjeksiyonu | ✅ | `MainScreenViewModel.factory(context)` + `MainScreen` fabrikayla `viewModel()` |
+| A6: Derleme + unit test doğrulaması | ✅ | `assembleDevDebug` + `testDevDebugUnitTest` BUILD SUCCESSFUL |
+| A2: AuthScreens/DocumentsScreen'i Navigation rotalarına bağlama + "Hesabı Yükselt" web yönlendirme | ⏳ Bekliyor | — |
+| A4: `MainScreen.kt` (1961 satır) alt dosyalara bölme | ⏳ Bekliyor | — |
+| A5: OfflineDatabase / AuthViewModel / DocumentsViewModel birim testleri | ⏳ Bekliyor | — |
+
+### 14.3. Not
+- Bozuk Android intermediate sorunu için kalıcı çözüm: derleme öncesi `rm -rf android/app/build` (gitignore'da, güvenli).
+- Donanım maddeleri (imza, cihaz, uçak modu, ekran görüntüleri) kullanıcıda kalır (Bölüm 13.4 / GOREV_TALIMATI Bölüm 1).
+
+## 15. F3-C A2 Tamamlandı (2026-12-26, üçüncü oturum)
+
+### 15.1. A2 — Navigasyon ve Ekran Bağlantıları (madde -> durum -> kanıt)
+| Madde | Durum | Kanıt |
+|-------|-------|-------|
+| `NavigationKeys.kt`: `Auth`, `Documents` NavKey | ✅ | `@Serializable data object Auth/Documents : NavKey` |
+| `Navigation.kt`: Auth/Documents/Main rotaları + `isDarkMode/onToggleDarkMode` parametreleri | ✅ | `entry<Auth>`, `entry<Documents>`, `entry<Main>` |
+| `MainActivity.kt`: `MainNavigation` kullanımı | ✅ | `MainNavigation(isDarkMode, onToggleDarkMode)` |
+| `AuthViewModel` (login/register/2FA) + `factory(context)` | ✅ | `ui/auth/AuthViewModel.kt` |
+| `AuthScreen` (AuthLoginCard + TwoFactorVerifyCard bağlama) | ✅ | `ui/auth/AuthScreen.kt` |
+| `DocumentsViewModel` (liste + 10 MB upload) + `factory(context)` | ✅ | `ui/documents/DocumentsViewModel.kt` (`DOCUMENT_MAX_BYTES`) |
+| `DocumentsRoute` (DocumentsCard + dosya seçici) | ✅ | `ui/documents/DocumentsRoute.kt` |
+| "Hesabı Yükselt" -> `ACTION_VIEW` web pricing (EK-05) | ✅ | `AuthScreen.openUpgradePage()` -> `https://app.92-6-72-58.sslip.io/pricing.html` |
+| Derleme + unit test doğrulaması | ✅ | `:app:assembleDevDebug` + `:app:testDevDebugUnitTest` BUILD SUCCESSFUL |
+
+### 15.2. Not
+- Bozuk Android intermediate (`ic_launcher_background N.xml`) sorunu `:app:clean` ile çözüldü (kullanıcı kuralı: `rm -rf` yerine `:app:clean`).
+- A4 (MainScreen modülerleştirme) yüksek kırılma riski; güvenli yol / tam refactor kararı kullanıcıda.
+- A5 (OfflineDatabase/AuthViewModel/DocumentsViewModel birim testleri) ve Adım B (Web Nihai) sıradaki işler.
+
+## 16. F3-C A4 (Güvenli Modülerleştirme) + A5 (Birim Testleri) (2026-12-26, dördüncü oturum)
+
+### 16.1. A4 — Güvenli Modülerleştirme (madde -> durum -> kanıt)
+| Madde | Durum | Kanıt |
+|-------|-------|-------|
+| `ui/measurement/MeasurementOptions.kt`: option listeleri + `photoTypeLabel` (saf Kotlin) | ✅ | Taşındı; `MainScreen.kt` internal import |
+| `ui/report/SelectedFindingsCard.kt`: seçili bulgu kartı | ✅ | Taşındı; `MainScreen.kt` internal import |
+| State'li telefon/tablet orkestrasyonu + Stylus Canvas `MainScreen.kt`'de korundu | ✅ | `MainScreen`, `TabletPlanCanvasPane` yerinde |
+| `MainScreen` -> `Auth` / `Documents` rotalarına kısa yollar | ✅ | `handleShortcut`: `"auth"`->`onItemClick(Auth)`, `"documents"`->`onItemClick(Documents)`; ActionPadGrid'e 2 buton |
+| Her ayırma sonrası derleme yeşil | ✅ | `:app:assembleDevDebug` BUILD SUCCESSFUL (her adım) |
+
+### 16.2. A5 — Birim Testleri (madde -> durum -> kanıt)
+| Madde | Durum | Kanıt |
+|-------|-------|-------|
+| `testdata/FakeOracleRepository.kt` (ağsız sahte repo) | ✅ | open metod override |
+| `AuthViewModelTest` (login/2fa/register/verify) | ✅ | 0 failure |
+| `DocumentsViewModelTest` (10 MB sınır + upload + refresh) | ✅ | 0 failure (`DOCUMENT_MAX_BYTES`) |
+| `MainScreenViewModelTest` (mevcut) | ✅ | 0 failure |
+| `:app:testDevDebugUnitTest` + `:app:assembleDevDebug` | ✅ | BUILD SUCCESSFUL, 11/11 test 0 hata |
+
+### 16.3. Not
+- `AuthViewModel.login` başarı mesajı `successMessage`'e taşındı (test tutarlılığı).
+- Bozuk Android intermediate (`ic_launcher_background N.xml`, `BuildConfig N.java`) Desktop/iCloud sync kaynaklı; her derleme öncesi `:app:clean` ile çözüldü (kullanıcı kuralı: `rm -rf` yok).
+- A4'te yüksek bağamlı kartlar (`SessionCard`, `K1Card`, `ReportCard`, `PhotoCard`) bilinçli olarak `MainScreen`'de bırakıldı (güvenli yol).

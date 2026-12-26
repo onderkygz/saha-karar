@@ -15,7 +15,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.dijitalabi.sahakarar.ui.main.MainScreen
 import com.dijitalabi.sahakarar.ui.theme.SahaKararTheme
 
 class MainActivity : ComponentActivity() {
@@ -43,7 +42,8 @@ class MainActivity : ComponentActivity() {
           modifier = Modifier.fillMaxSize(),
           color = MaterialTheme.colorScheme.background,
         ) {
-          MainScreen(
+          // F3-C A2: MainNavigation üzerinden Auth/Documents/Main rotaları
+          MainNavigation(
             isDarkMode = darkCockpit,
             onToggleDarkMode = { darkCockpit = !darkCockpit },
           )

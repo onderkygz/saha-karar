@@ -1,14 +1,33 @@
 package com.dijitalabi.sahakarar.data
 
+import android.content.Context
+import com.dijitalabi.sahakarar.BuildConfig
+import com.dijitalabi.sahakarar.data.local.OfflineDatabase
+import com.dijitalabi.sahakarar.data.remote.CreateSessionRequestDto
+import com.dijitalabi.sahakarar.data.remote.DocumentDto
+import com.dijitalabi.sahakarar.data.remote.EvaluationDto
+import com.dijitalabi.sahakarar.data.remote.EvidenceRequestDto
+import com.dijitalabi.sahakarar.data.remote.K1MeasurementsDto
+import com.dijitalabi.sahakarar.data.remote.LocationCheckRequestDto
+import com.dijitalabi.sahakarar.data.remote.LoginRequestDto
+import com.dijitalabi.sahakarar.data.remote.RegisterRequestDto
+import com.dijitalabi.sahakarar.data.remote.SahaKararApi
+import com.dijitalabi.sahakarar.data.remote.SessionListItemDto
+import com.dijitalabi.sahakarar.data.remote.TokenStore
+import com.dijitalabi.sahakarar.data.remote.TwoFaVerifyRequestDto
+import com.dijitalabi.sahakarar.data.remote.UserMeResponseDto
+import com.dijitalabi.sahakarar.data.sync.SyncWorker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
-import java.io.BufferedOutputStream
-import java.io.BufferedReader
-import java.io.InputStreamReader
-import java.net.HttpURLConnection
-import java.net.URL
-import java.util.UUID
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
+import okhttp3.OkHttpClient
+import okhttp3.RequestBody.Companion.toRequestBody
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import java.io.File
+import java.util.concurrent.TimeUnit
 
 data class FindingItem(
     val category: String,
@@ -54,236 +73,239 @@ data class LocationGateResult(
     val locationStamp: String,
 )
 
-class OracleRepository(
-    private val baseUrl: String = "http://92.6.72.58:8080",
+/**
+ * Retrofit + OkHttp + Offline SQLite + WorkManager tabanlı depo katmanı.
+ * Eski HttpURLConnection kodu ve var olmayan /plan/upload çağrısı kaldırıldı.
+ */
+open class OracleRepository(
+    private val api: SahaKararApi = defaultApi(BuildConfig.API_BASE_URL),
+    private val tokenStore: TokenStore? = null,
+    private val offlineDb: OfflineDatabase? = null,
+    private val appContext: Context? = null,
 ) {
-    suspend fun checkHealth(): String = withContext(Dispatchers.IO) {
-        val json = getJson("$baseUrl/health")
-        val profile = json.optString("deployment_profile", "oracle-core")
-        val mode = json.optString("geofence_mode", "test_bypass")
-        val chain = json.optJSONArray("vision_chain")
-        val count = chain?.length() ?: 0
-        "Canlı ($profile · $count Vision · $mode)"
+    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
+
+    open suspend fun checkHealth(): String = withContext(Dispatchers.IO) {
+        val resp = api.health()
+        "Canlı (${resp.deploymentProfile} · ${resp.visionChain.size} Vision · ${resp.geofenceMode})"
     }
 
-    suspend fun createSession(
+    open suspend fun login(email: String, password: String): Boolean = withContext(Dispatchers.IO) {
+        val tokens = api.login(LoginRequestDto(email = email, password = password))
+        if (tokens.accessToken.isNotBlank()) {
+            tokenStore?.saveTokens(tokens.accessToken, tokens.refreshToken)
+        }
+        tokens.requires2Fa
+    }
+
+    open suspend fun register(email: String, password: String, role: String = "alici"): Unit = withContext(Dispatchers.IO) {
+        api.register(RegisterRequestDto(email = email, password = password, role = role))
+    }
+
+    open suspend fun verify2Fa(code: String): Unit = withContext(Dispatchers.IO) {
+        api.verify2Fa(TwoFaVerifyRequestDto(code = code))
+    }
+
+    open suspend fun me(): UserMeResponseDto = withContext(Dispatchers.IO) {
+        api.me()
+    }
+
+    open suspend fun listSessions(): List<SessionListItemDto> = withContext(Dispatchers.IO) {
+        api.listSessions().sessions
+    }
+
+    open suspend fun createSession(
         address: String,
         userRole: String,
         clientPlatform: String,
         earthingSystem: String = "TT",
         supplyPhase: String = "1F_230V",
     ): SessionStartResult = withContext(Dispatchers.IO) {
-        val body = JSONObject().apply {
-            put("address", address)
-            put("user_role", userRole)
-            put("facility_class", "konut")
-            put("earthing_system", earthingSystem)
-            put("supply_phase", supplyPhase)
-            put("client_platform", clientPlatform)
-        }
-        val json = postJson("$baseUrl/api/v1/sessions", body)
-        val gate = json.optJSONObject("location_gate")
+        val resp = api.createSession(
+            CreateSessionRequestDto(
+                address = address,
+                userRole = userRole,
+                facilityClass = "konut",
+                earthingSystem = earthingSystem,
+                supplyPhase = supplyPhase,
+                clientPlatform = clientPlatform,
+            ),
+        )
+        val stamp = resp.locationGate?.locationStamp ?: "TEST_MODE_LOCATION_UNVERIFIED"
+        offlineDb?.upsertSessionCache(resp.sessionId, address, null, null)
         SessionStartResult(
-            sessionId = json.getString("session_id"),
-            userRole = json.optString("user_role", userRole),
-            defaultLevel = json.optString("default_report_level", "L2"),
-            locationStamp = gate?.optString("location_stamp", "TEST_MODE_LOCATION_UNVERIFIED")
-                ?: "TEST_MODE_LOCATION_UNVERIFIED",
+            sessionId = resp.sessionId,
+            userRole = resp.userRole,
+            defaultLevel = resp.defaultReportLevel,
+            locationStamp = stamp,
         )
     }
 
-    suspend fun verifyLocation(
+    open suspend fun verifyLocation(
         sessionId: String,
         latitude: Double,
         longitude: Double,
         accuracyMeters: Float?,
     ): LocationGateResult = withContext(Dispatchers.IO) {
-        val body = JSONObject().apply {
-            put("declared_lat", latitude)
-            put("declared_lon", longitude)
-            put("gps_lat", latitude)
-            put("gps_lon", longitude)
-            if (accuracyMeters != null) put("gps_accuracy_m", accuracyMeters.toDouble())
-        }
-        val json = postJson("$baseUrl/api/v1/sessions/$sessionId/location", body)
-        val gate = json.optJSONObject("location_gate")
+        val resp = api.verifyLocation(
+            sessionId = sessionId,
+            request = LocationCheckRequestDto(
+                declaredLat = latitude,
+                declaredLon = longitude,
+                gpsLat = latitude,
+                gpsLon = longitude,
+                gpsAccuracyM = accuracyMeters?.toDouble(),
+            ),
+        )
+        val gate = resp.locationGate
         LocationGateResult(
-            allowed = gate?.optBoolean("allowed", false) ?: false,
-            status = gate?.optString("status", "UNKNOWN") ?: "UNKNOWN",
-            locationStamp = gate?.optString("location_stamp", "TEST_MODE_LOCATION_UNVERIFIED")
-                ?: "TEST_MODE_LOCATION_UNVERIFIED",
+            allowed = gate?.allowed ?: false,
+            status = gate?.status ?: "UNKNOWN",
+            locationStamp = gate?.locationStamp ?: "TEST_MODE_LOCATION_UNVERIFIED",
         )
     }
 
-    suspend fun uploadPhoto(
+    open suspend fun uploadPhoto(
         sessionId: String,
         jpegBytes: ByteArray,
         filename: String = "saha_pano.jpg",
         photoType: String = "pano",
     ): VisionAnalyzeResult = withContext(Dispatchers.IO) {
-        val boundary = "----SahaKararBoundary${UUID.randomUUID().toString().replace("-", "")}"
-        val conn = (URL("$baseUrl/api/v1/sessions/$sessionId/vision/upload").openConnection() as HttpURLConnection).apply {
-            requestMethod = "POST"
-            doOutput = true
-            connectTimeout = 20_000
-            readTimeout = 95_000
-            setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
+        try {
+            val typeBody = photoType.toRequestBody("text/plain".toMediaType())
+            val fileBody = jpegBytes.toRequestBody("image/jpeg".toMediaType())
+            val part = MultipartBody.Part.createFormData("file", filename, fileBody)
+            val resp = api.uploadPhoto(sessionId, typeBody, part)
+            val eval = mapEvaluation(resp.evaluation)
+            offlineDb?.upsertSessionCache(sessionId, "", eval.decisionCode, eval.score)
+            VisionAnalyzeResult(
+                model = resp.model,
+                sha256 = resp.photoSha256,
+                evaluation = eval,
+            )
+        } catch (e: Exception) {
+            val ctx = appContext
+            if (offlineDb != null && ctx != null) {
+                val queueDir = File(ctx.filesDir, "offline_queue").apply { mkdirs() }
+                val target = File(queueDir, "${sessionId}_${System.currentTimeMillis()}_$filename")
+                target.writeBytes(jpegBytes)
+                offlineDb.enqueueSync(SyncWorker.TASK_PHOTO_UPLOAD, sessionId, photoType, target.absolutePath)
+                SyncWorker.enqueue(ctx)
+            }
+            throw e
         }
-
-        BufferedOutputStream(conn.outputStream).use { out ->
-            out.write("--$boundary\r\n".toByteArray())
-            out.write("Content-Disposition: form-data; name=\"photo_type\"\r\n\r\n".toByteArray())
-            out.write("$photoType\r\n".toByteArray())
-
-            out.write("--$boundary\r\n".toByteArray())
-            out.write("Content-Disposition: form-data; name=\"file\"; filename=\"$filename\"\r\n".toByteArray())
-            out.write("Content-Type: image/jpeg\r\n\r\n".toByteArray())
-            out.write(jpegBytes)
-            out.write("\r\n--$boundary--\r\n".toByteArray())
-            out.flush()
-        }
-
-        val json = readResponseJson(conn)
-        VisionAnalyzeResult(
-            model = json.optString("model", "vision"),
-            sha256 = json.optString("photo_sha256", ""),
-            evaluation = parseEvaluation(json.getJSONObject("evaluation")),
-        )
     }
 
-    suspend fun submitK1(
+    open suspend fun submitK1(
         sessionId: String,
         earthOhm: Double?,
         megerMOhm: Double?,
         rcdResult: String?,
     ): EvaluationSummary = withContext(Dispatchers.IO) {
-        val meas = JSONObject()
-        if (earthOhm != null) meas.put("earth_resistance_ohm", earthOhm)
-        if (megerMOhm != null) meas.put("meger_insulation_mohm", megerMOhm)
-        if (!rcdResult.isNullOrBlank()) meas.put("rcd_test_result", rcdResult)
-
-        val body = JSONObject().put("measurements", meas)
-        val json = postJson("$baseUrl/api/v1/sessions/$sessionId/evidence", body)
-        parseEvaluation(json.getJSONObject("evaluation"))
+        val request = EvidenceRequestDto(
+            measurements = K1MeasurementsDto(
+                earthResistanceOhm = earthOhm,
+                megerInsulationMohm = megerMOhm,
+                rcdTestResult = rcdResult?.takeIf { it.isNotBlank() },
+            ),
+        )
+        try {
+            val resp = api.submitEvidence(sessionId, request)
+            val eval = mapEvaluation(resp.evaluation)
+            offlineDb?.upsertSessionCache(sessionId, "", eval.decisionCode, eval.score)
+            eval
+        } catch (e: Exception) {
+            val ctx = appContext
+            if (offlineDb != null && ctx != null) {
+                val payload = json.encodeToString(EvidenceRequestDto.serializer(), request)
+                offlineDb.enqueueSync(SyncWorker.TASK_K1_EVIDENCE, sessionId, payload)
+                SyncWorker.enqueue(ctx)
+            }
+            throw e
+        }
     }
 
-    suspend fun uploadPlan(
-        sessionId: String,
-        planBytes: ByteArray,
-        filename: String = "kat_plani.jpg",
-    ): Map<String, Any> = withContext(Dispatchers.IO) {
-        val boundary = "----SahaKararPlan${UUID.randomUUID().toString().replace("-", "")}"
-        val conn = (URL("$baseUrl/api/v1/sessions/$sessionId/plan/upload").openConnection() as HttpURLConnection).apply {
-            requestMethod = "POST"
-            doOutput = true
-            connectTimeout = 20_000
-            readTimeout = 95_000
-            setRequestProperty("Content-Type", "multipart/form-data; boundary=$boundary")
-        }
-
-        BufferedOutputStream(conn.outputStream).use { out ->
-            out.write("--$boundary\r\n".toByteArray())
-            out.write("Content-Disposition: form-data; name=\"file\"; filename=\"$filename\"\r\n".toByteArray())
-            out.write("Content-Type: image/jpeg\r\n\r\n".toByteArray())
-            out.write(planBytes)
-            out.write("\r\n--$boundary--\r\n".toByteArray())
-            out.flush()
-        }
-
-        val json = readResponseJson(conn)
-        val map = mutableMapOf<String, Any>()
-        val keys = json.keys()
-        while (keys.hasNext()) {
-            val k = keys.next()
-            map[k] = json.get(k)
-        }
-        map
-    }
-
-    suspend fun fetchReport(
+    open suspend fun fetchReport(
         sessionId: String,
         lang: String,
         level: String,
         narrate: Boolean = true,
     ): ReportResult = withContext(Dispatchers.IO) {
-        val url = "$baseUrl/api/v1/sessions/$sessionId/report?level=$level&lang=$lang&narrate=$narrate"
-        val json = getJson(url, readTimeoutMs = 70_000)
-        val narrated = json.optString("narrated_markdown", "")
-        val fallback = json.optString("report_markdown", "")
-        ReportResult(
-            targetLang = json.optString("target_lang", lang),
-            level = json.optString("level", level),
-            model = json.optString("narration_model", "deterministik"),
-            markdown = narrated.ifBlank { fallback },
-        )
-    }
-
-    private fun parseEvaluation(evalObj: JSONObject): EvaluationSummary {
-        val findingsArr = evalObj.optJSONArray("findings")
-        val findings = buildList {
-            if (findingsArr != null) {
-                for (i in 0 until findingsArr.length()) {
-                    val f = findingsArr.getJSONObject(i)
-                    add(
-                        FindingItem(
-                            category = f.optString("category", "C"),
-                            code = f.optString("code", ""),
-                            title = f.optString("title", ""),
-                            detail = f.optString("detail", ""),
-                            standard = f.optString("standard", ""),
-                            evidenceTier = f.optString("evidence_tier", "K2"),
-                        )
-                    )
-                }
+        try {
+            val resp = api.getReport(sessionId, level, lang, narrate)
+            val markdown = resp.narratedMarkdown?.takeIf { it.isNotBlank() } ?: resp.reportMarkdown
+            offlineDb?.cacheReport(sessionId, markdown)
+            ReportResult(
+                targetLang = resp.targetLang,
+                level = resp.level,
+                model = resp.narrationModel,
+                markdown = markdown,
+            )
+        } catch (e: Exception) {
+            val cached = offlineDb?.getCachedReport(sessionId)
+            if (cached != null) {
+                return@withContext ReportResult(
+                    targetLang = lang,
+                    level = level,
+                    model = "offline-cache",
+                    markdown = cached,
+                )
             }
+            throw e
         }
-        val missingArr = evalObj.optJSONArray("missing_k1_fields")
-        val missing = buildList {
-            if (missingArr != null) {
-                for (i in 0 until missingArr.length()) {
-                    add(missingArr.getString(i))
-                }
-            }
-        }
-        val scoreVal = if (evalObj.has("score") && !evalObj.isNull("score")) evalObj.optInt("score") else null
-        return EvaluationSummary(
-            decisionCode = evalObj.optString("decision_code", "KARAR-2"),
-            statusLabel = evalObj.optString("status_label", "VERİ YETERSİZ"),
-            score = scoreVal,
-            k1Complete = evalObj.optBoolean("k1_complete", false),
-            missingK1 = missing,
-            findings = findings,
-        )
     }
 
-    private fun getJson(urlStr: String, readTimeoutMs: Int = 25_000): JSONObject {
-        val conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
-            requestMethod = "GET"
-            connectTimeout = 15_000
-            readTimeout = readTimeoutMs
-        }
-        return readResponseJson(conn)
+    open suspend fun uploadDocument(
+        documentType: String,
+        fileBytes: ByteArray,
+        filename: String,
+        mimeType: String,
+    ): DocumentDto? = withContext(Dispatchers.IO) {
+        val typeBody = documentType.toRequestBody("text/plain".toMediaType())
+        val fileBody = fileBytes.toRequestBody(mimeType.toMediaType())
+        val part = MultipartBody.Part.createFormData("file", filename, fileBody)
+        api.uploadDocument(typeBody, part).document
     }
 
-    private fun postJson(urlStr: String, payload: JSONObject): JSONObject {
-        val conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
-            requestMethod = "POST"
-            doOutput = true
-            connectTimeout = 15_000
-            readTimeout = 45_000
-            setRequestProperty("Content-Type", "application/json; charset=utf-8")
-        }
-        conn.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
-        return readResponseJson(conn)
+    open suspend fun myDocuments(): List<DocumentDto> = withContext(Dispatchers.IO) {
+        api.myDocuments().documents
     }
 
-    private fun readResponseJson(conn: HttpURLConnection): JSONObject {
-        val code = conn.responseCode
-        val stream = if (code in 200..299) conn.inputStream else conn.errorStream
-        val text = BufferedReader(InputStreamReader(stream, Charsets.UTF_8)).use { it.readText() }
-        if (code !in 200..299) {
-            throw IllegalStateException("Sunucu hatası ($code): ${text.take(220)}")
+    fun pendingSyncCount(): Int = offlineDb?.getPendingSyncItems()?.size ?: 0
+
+    internal fun mapEvaluation(dto: EvaluationDto): EvaluationSummary = EvaluationSummary(
+        decisionCode = dto.decisionCode,
+        statusLabel = dto.statusLabel,
+        score = dto.score,
+        k1Complete = dto.k1Complete,
+        missingK1 = dto.missingK1Fields,
+        findings = dto.findings.map {
+            FindingItem(
+                category = it.category,
+                code = it.code,
+                title = it.title,
+                detail = it.detail,
+                standard = it.standard,
+                evidenceTier = it.evidenceTier,
+            )
+        },
+    )
+
+    companion object {
+        private val defaultJson = Json { ignoreUnknownKeys = true; isLenient = true; encodeDefaults = true }
+
+        private fun defaultApi(rawBaseUrl: String): SahaKararApi {
+            val base = if (rawBaseUrl.endsWith("/")) rawBaseUrl else "$rawBaseUrl/"
+            val client = OkHttpClient.Builder()
+                .connectTimeout(20, TimeUnit.SECONDS)
+                .readTimeout(95, TimeUnit.SECONDS)
+                .build()
+            return Retrofit.Builder()
+                .baseUrl(base)
+                .client(client)
+                .addConverterFactory(defaultJson.asConverterFactory("application/json; charset=utf-8".toMediaType()))
+                .build()
+                .create(SahaKararApi::class.java)
         }
-        return JSONObject(text)
     }
 }

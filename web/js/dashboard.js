@@ -23,17 +23,53 @@ async function loadSessionHistory() {
   const container = document.getElementById('sessionHistory');
   if (!container) return;
 
-  // Şimdilik örnek veri (API entegrasyonu sonra)
-  container.innerHTML = `
-    <div class="empty-state">
-      <p>Henüz ekspertiz oturumu yok.</p>
-      <button id="startNewInspection" class="btn btn-primary">Yeni Ekspertiz Başlat</button>
-    </div>
-  `;
+  container.innerHTML = '<p class="loading">Oturum geçmişi yükleniyor...</p>';
+  try {
+    const { ok, data } = await api.listSessions();
+    if (!ok) {
+      throw new Error(data?.detail || 'Oturum listesi alınamadı');
+    }
+    const sessions = Array.isArray(data?.sessions) ? data.sessions : [];
+    if (sessions.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <p>Henüz ekspertiz oturumu yok.</p>
+          <button id="startNewInspection" class="btn btn-primary">Yeni Ekspertiz Başlat</button>
+        </div>
+      `;
+      document.getElementById('startNewInspection')?.addEventListener('click', () => {
+        window.location.href = '/new-inspection.html';
+      });
+      return;
+    }
 
-  document.getElementById('startNewInspection')?.addEventListener('click', () => {
-    window.location.href = '/new-inspection.html';
-  });
+    const cards = sessions.map((s) => {
+      const decision = s.decision_code ? `${s.decision_code}${s.score != null ? ` · ${s.score}/100` : ''}` : 'Ölçüm bekleniyor';
+      const addr = (s.address || 'Adres belirtilmedi').replace(/[<>]/g, '');
+      const dateStr = s.created_at ? new Date(s.created_at).toLocaleDateString('tr-TR') : '';
+      return `
+        <div class="document-card">
+          <div>
+            <strong>${addr}</strong>
+            <div class="meta">${s.session_id} · ${dateStr} · ${s.facility_class || 'konut'}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="status-pill">${decision}</span>
+            <a class="btn btn-outline btn-sm" href="/report.html?session_id=${encodeURIComponent(s.session_id)}">Rapor</a>
+          </div>
+        </div>
+      `;
+    }).join('');
+    container.innerHTML = `<div class="documents-list">${cards}</div>`;
+  } catch (error) {
+    container.innerHTML = `
+      <div class="error-state">
+        <p>Oturum geçmişi yüklenemedi: ${error.message}</p>
+        <button id="retrySessionsBtn" class="btn btn-outline btn-sm">Tekrar Dene</button>
+      </div>
+    `;
+    document.getElementById('retrySessionsBtn')?.addEventListener('click', loadSessionHistory);
+  }
 }
 
 /**

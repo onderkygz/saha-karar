@@ -9,6 +9,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.location.Location
 import android.location.LocationManager
+import com.dijitalabi.sahakarar.ui.capture.LocationHelper
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
@@ -96,44 +97,20 @@ import com.dijitalabi.sahakarar.ui.theme.PaletteBrass
 import com.dijitalabi.sahakarar.ui.theme.PaletteObsidian
 import com.dijitalabi.sahakarar.ui.theme.PaletteParchment
 import com.dijitalabi.sahakarar.ui.theme.SahaTheme
+// F3-C A4: ölçüm/fotoğraf seçenekleri ui/measurement'a taşındı
+import com.dijitalabi.sahakarar.ui.measurement.earthingOptions
+import com.dijitalabi.sahakarar.ui.measurement.phaseOptions
+import com.dijitalabi.sahakarar.ui.measurement.photoTypeLabel
+import com.dijitalabi.sahakarar.ui.measurement.photoTypeOptions
+import com.dijitalabi.sahakarar.ui.measurement.rcdOptions
+// F3-C A4: Auth ve Documents rotalarına kısa yol
+import com.dijitalabi.sahakarar.Auth
+import com.dijitalabi.sahakarar.Documents
+// F3-C A4: seçili bulgu kartı ui/report'a taşındı
+import com.dijitalabi.sahakarar.ui.report.SelectedFindingsCard
 import java.io.ByteArrayOutputStream
 
-private val photoTypeOptions = listOf(
-    "pano" to "Pano",
-    "priz" to "Priz",
-    "sayac_kofre" to "Sayaç",
-    "banyo_islak_hacim" to "Islak",
-    "asma_tavan_buat" to "Buat",
-    "endustriyel_pano_kompanzasyon" to "Endüstriyel",
-)
-
-private val earthingOptions = listOf(
-    "TT" to "TT",
-    "TN-S" to "TN-S",
-    "TN-C-S" to "TN-C-S",
-    "IT" to "IT",
-)
-
-private val phaseOptions = listOf(
-    "1F_230V" to "1F 230V",
-    "3F_400V" to "3F 400V",
-)
-
-private val rcdOptions = listOf(
-    "" to "Ölçülmedi",
-    "pass" to "RCD Geçti",
-    "fail" to "RCD Kaldı",
-)
-
-private fun photoTypeLabel(value: String): String = when (value) {
-    "priz" -> "Priz / Anahtar"
-    "sayac_kofre" -> "Sayaç / Kofre"
-    "banyo_islak_hacim" -> "Banyo / Islak Hacim"
-    "asma_tavan_buat" -> "Asma Tavan / Buat"
-    "endustriyel_pano_kompanzasyon" -> "Endüstriyel Pano"
-    else -> "Sigorta Panosu"
-}
-
+// F3-C A4: option listeleri ve photoTypeLabel ui/measurement/MeasurementOptions.kt'ye taşındı
 private val DeckShape = RoundedCornerShape(10.dp)
 private val KeyShape = RoundedCornerShape(8.dp)
 
@@ -486,34 +463,17 @@ private fun imageProxyToJpegBytes(image: ImageProxy): ByteArray? {
     return bytes
 }
 
-@SuppressLint("MissingPermission")
-private fun readLastKnownLocation(context: Context): Location? {
-    val lm = context.getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return null
-    val providers = listOf(
-        LocationManager.GPS_PROVIDER,
-        LocationManager.NETWORK_PROVIDER,
-        LocationManager.PASSIVE_PROVIDER,
-    )
-    var best: Location? = null
-    for (p in providers) {
-        val loc = runCatching { lm.getLastKnownLocation(p) }.getOrNull() ?: continue
-        if (best == null || loc.accuracy < best.accuracy) {
-            best = loc
-        }
-    }
-    return best
-}
-
 @Composable
 fun MainScreen(
     onItemClick: (NavKey) -> Unit = {},
     isDarkMode: Boolean = false,
     onToggleDarkMode: () -> Unit = {},
-    viewModel: MainScreenViewModel = viewModel(),
 ) {
+    val context = LocalContext.current
+    // F3-C madde 1: AppContainer.getInstance(context) ile gerçek OracleRepository enjekte edilir
+    val viewModel: MainScreenViewModel = viewModel(factory = MainScreenViewModel.factory(context))
     val c = SahaTheme.colors
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     val cameraState = rememberCameraState()
     val haptic = LocalHapticFeedback.current
 
@@ -543,11 +503,13 @@ fun MainScreen(
     }
 
     fun fetchGpsNow() {
-        val loc = readLastKnownLocation(context)
-        if (loc != null) {
-            viewModel.updateGps(loc.latitude, loc.longitude, loc.accuracy)
-        } else {
-            viewModel.updateStatus("GPS sinyali bekleniyor (emülatörde konum gönderin veya açık alanda deneyin).")
+        // F3-C madde 3: API 30+ getCurrentLocation() — soğuk açılışta getLastKnownLocation() boş döndüğü için
+        LocationHelper.fetchCurrentLocation(context) { loc ->
+            if (loc != null) {
+                viewModel.updateGps(loc.latitude, loc.longitude, loc.accuracy)
+            } else {
+                viewModel.updateStatus("GPS sinyali bekleniyor (emülatörde konum gönderin veya açık alanda deneyin).")
+            }
         }
     }
 
@@ -635,6 +597,9 @@ fun MainScreen(
             "new" -> viewModel.startSession(isTablet = false)
             "ai" -> galleryLauncher.launch("image/*")
             "report" -> viewModel.generateModBReport()
+            // F3-C A4: Auth ve Documents rotalarına geçiş
+            "auth" -> onItemClick(Auth)
+            "documents", "belge" -> onItemClick(Documents)
             else -> viewModel.updateStatus("Saha komutu alındı.")
         }
     }
@@ -1157,6 +1122,9 @@ private fun ActionPadGrid(
         Triple("measure", "Ölçüm", "K1 giriş"),
         Triple("new", "Oturum", "başlat"),
         Triple("report", "Rapor", "Mod B"),
+        // F3-C A4: Auth ve Documents rotalarına kısa yol
+        Triple("auth", "Giriş", "auth/2FA"),
+        Triple("documents", "Belge", "ibraz"),
     )
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1255,42 +1223,7 @@ private fun ActionPadKey(
     }
 }
 
-@Composable
-private fun SelectedFindingsCard(state: EvaluationSummary?) {
-    val c = SahaTheme.colors
-    Card(
-        shape = DeckShape,
-        colors = CardDefaults.cardColors(containerColor = c.cardPrimary),
-        border = BorderStroke(1.25.dp, c.borderStrong),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(
-                text = "SEÇİLİ BULGU / PLAN-SAHA",
-                fontWeight = FontWeight.Black,
-                fontSize = 11.5.sp,
-                letterSpacing = 0.8.sp,
-                color = c.inkPrimary,
-            )
-            val first = state?.findings?.firstOrNull()
-            if (first != null) {
-                Text(
-                    text = "${first.title} · Kat ${first.category}/${first.evidenceTier}",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = c.inkPrimary,
-                )
-                Text(first.detail, fontSize = 11.5.sp, color = c.inkMuted)
-            } else {
-                Text(
-                    text = "Henüz bulgu yok. Kanıt yüklenince burada görünür.",
-                    fontSize = 11.5.sp,
-                    color = c.inkMuted,
-                )
-            }
-        }
-    }
-}
+// F3-C A4: SelectedFindingsCard ui/report/SelectedFindingsCard.kt'ye taşındı
 
 @Composable
 private fun PhotoCard(

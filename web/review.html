@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saha Karar · Eksper Hakem Kuyruğu</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
+          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>Saha Karar</strong>
+        <span>Hakem Kuyruğu</span>
+      </div>
+    </div>
+    <nav class="topbar-nav">
+      <a href="/dashboard.html" class="nav-link">Panel</a>
+      <a href="/admin.html" class="nav-link">Admin</a>
+      <button id="logoutBtn" class="btn btn-outline btn-sm">Çıkış</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="admin-container">
+    <section class="admin-header">
+      <h1>Eksper Hakem Onay Kuyruğu</h1>
+      <p>Belge onaylı eksperler, AI önerilerini inceleyip gerekçeli onay, düzeltme veya red verir.</p>
+    </section>
+
+    <div id="reviewError" class="alert error hidden" role="alert"></div>
+    <div id="reviewSuccess" class="alert success hidden" role="status"></div>
+    <div id="reviewLoading" class="loading hidden">İşleniyor...</div>
+
+    <section class="admin-section">
+      <h2>İnceleme Bekleyen Oturumlar</h2>
+      <div id="reviewQueue" class="admin-queue">
+        <p class="loading">Kuyruk yükleniyor...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Saha Karar. Bu çıktı belgesel/teknik uzman görüşüdür; resmi bilirkişi raporu veya sertifika değildir.</p>
+  </footer>
+
+  <script type="module">
+    import { requireAuth, initLogout } from './js/auth.js';
+    import { api } from './js/api.js';
+
+    const esc = (v) => String(v ?? '-').replace(/[<>]/g, '');
+    const errEl = document.getElementById('reviewError');
+    const okEl = document.getElementById('reviewSuccess');
+    const ldEl = document.getElementById('reviewLoading');
+
+    function showAlert(el, msg) {
+      errEl.classList.add('hidden');
+      okEl.classList.add('hidden');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    if (requireAuth()) {
+      initLogout();
+      loadQueue();
+    }
+
+    async function loadQueue() {
+      const container = document.getElementById('reviewQueue');
+      container.innerHTML = '<p class="loading">Kuyruk yükleniyor...</p>';
+      try {
+        const data = await api.getReviewQueue();
+        const items = Array.isArray(data?.items) ? data.items : (Array.isArray(data?.sessions) ? data.sessions : (Array.isArray(data?.queue) ? data.queue : []));
+        if (items.length === 0) {
+          container.innerHTML = '<p class="empty-state">Şu an inceleme bekleyen oturum bulunmuyor.</p>';
+          return;
+        }
+        container.innerHTML = items.map((item) => {
+          const sid = esc(item.session_id || item.id);
+          return `
+            <div class="document-card" data-sid="${sid}">
+              <div>
+                <strong>${sid}</strong>
+                <div class="meta">${esc(item.address || item.reason || 'Hakem incelemesi bekliyor')}</div>
+                <textarea class="review-reason" rows="2" placeholder="Gerekçe (zorunlu)..." aria-label="${sid} gerekçesi"></textarea>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" data-action="onayla" data-sid="${sid}">Onayla</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="duzelt" data-sid="${sid}">Düzelt</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="reddet" data-sid="${sid}">Reddet</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('button[data-action]').forEach((btn) => {
+          btn.addEventListener('click', () => submitDecision(btn));
+        });
+      } catch (error) {
+        container.innerHTML = `
+          <div class="error-state">
+            <p>Kuyruk yüklenemedi: ${esc(error.message)}</p>
+            <button type="button" id="retryReviewBtn" class="btn btn-outline btn-sm">Tekrar Dene</button>
+          </div>
+        `;
+        document.getElementById('retryReviewBtn')?.addEventListener('click', loadQueue);
+      }
+    }
+
+    async function submitDecision(btn) {
+      const sid = btn.dataset.sid;
+      const decision = btn.dataset.action;
+      const card = btn.closest('.document-card');
+      const reason = card?.querySelector('.review-reason')?.value.trim() || '';
+      if (!reason) {
+        showAlert(errEl, 'Lütfen karar için gerekçe girin.');
+        return;
+      }
+      btn.disabled = true;
+      ldEl.classList.remove('hidden');
+      try {
+        const res = await api.reviewDecision(sid, decision, reason);
+        if (!res.ok) {
+          throw new Error(res.data?.detail || 'Karar kaydedilemedi.');
+        }
+        showAlert(okEl, `${sid} için '${decision}' kararı kaydedildi.`);
+        await loadQueue();
+      } catch (error) {
+        showAlert(errEl, error.message);
+      } finally {
+        btn.disabled = false;
+        ldEl.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>

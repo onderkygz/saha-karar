@@ -25,6 +25,7 @@
     </div>
     <nav class="topbar-nav">
       <a href="/dashboard.html" class="nav-link">Panel</a>
+      <a href="/review.html" class="nav-link">Hakem Kuyruğu</a>
       <button id="logoutBtn" class="btn btn-outline btn-sm">Çıkış</button>
     </nav>
   </header>
@@ -65,30 +66,72 @@
   </footer>
 
   <script type="module">
-    import { requireAuth } from './js/auth.js';
+    import { requireAuth, initLogout } from './js/auth.js';
     import { loadAdminDocumentQueue } from './js/documents.js';
-    import { initLogout } from './js/auth.js';
+    import { api } from './js/api.js';
+
+    const esc = (v) => String(v ?? '-').replace(/[<>]/g, '');
 
     if (requireAuth()) {
-      // TODO: Admin rol kontrolü (API'den)
-      // Şimdilik tüm authenticated kullanıcılar görebilir
-
-      loadAdminDocumentQueue();
       initLogout();
+      bootAdmin();
+    }
+
+    async function bootAdmin() {
+      const meRes = await api.me();
+      if (!meRes.ok || meRes.data?.role !== 'admin') {
+        document.getElementById('adminDocumentQueue').innerHTML = '<p class="error-state">Bu sayfa yalnız admin rolü içindir.</p>';
+        document.getElementById('adminUserList').innerHTML = '<p class="error-state">Yetkisiz erişim (403).</p>';
+        document.getElementById('adminAuditLog').innerHTML = '<p class="error-state">Yetkisiz erişim (403).</p>';
+        return;
+      }
+      loadAdminDocumentQueue();
       loadAdminUsers();
       loadAuditLog();
     }
 
     async function loadAdminUsers() {
       const container = document.getElementById('adminUserList');
-      // TODO: GET /api/v1/admin/users endpoint'i eklenecek
-      container.innerHTML = '<p class="empty-state">Kullanıcı yönetimi API endpoint\'i bekleniyor.</p>';
+      container.innerHTML = '<p class="loading">Kullanıcılar yükleniyor...</p>';
+      try {
+        const { ok, data } = await api.getAdminUsers();
+        if (!ok) throw new Error(data?.detail || 'Kullanıcı listesi alınamadı.');
+        const users = Array.isArray(data?.users) ? data.users : [];
+        if (users.length === 0) {
+          container.innerHTML = '<p class="empty-state">Kayıtlı kullanıcı yok.</p>';
+          return;
+        }
+        container.innerHTML = users.map((u) => `
+          <div class="document-card">
+            <div><strong>${esc(u.email)}</strong> · ${esc(u.role)}</div>
+            <span class="status-pill">${u.is_active ? 'Aktif' : 'Pasif'}</span>
+          </div>
+        `).join('');
+      } catch (error) {
+        container.innerHTML = `<p class="error-state">Kullanıcılar yüklenemedi: ${esc(error.message)}</p>`;
+      }
     }
 
     async function loadAuditLog() {
       const container = document.getElementById('adminAuditLog');
-      // TODO: GET /api/v1/admin/audit-log endpoint'i eklenecek
-      container.innerHTML = '<p class="empty-state">Audit log API endpoint\'i bekleniyor.</p>';
+      container.innerHTML = '<p class="loading">Loglar yükleniyor...</p>';
+      try {
+        const { ok, data } = await api.getAdminAuditLog();
+        if (!ok) throw new Error(data?.detail || 'Audit log alınamadı.');
+        const entries = Array.isArray(data?.entries) ? data.entries : [];
+        if (entries.length === 0) {
+          container.innerHTML = '<p class="empty-state">Henüz denetim kaydı yok.</p>';
+          return;
+        }
+        container.innerHTML = entries.map((e) => `
+          <div class="document-card">
+            <div><strong>${esc(e.action)}</strong> · ${esc(e.target_table)} #${esc(e.target_id)}</div>
+            <span>${e.created_at ? new Date(e.created_at).toLocaleString('tr-TR') : ''}</span>
+          </div>
+        `).join('');
+      } catch (error) {
+        container.innerHTML = `<p class="error-state">Audit log yüklenemedi: ${esc(error.message)}</p>`;
+      }
     }
   </script>
 </body>

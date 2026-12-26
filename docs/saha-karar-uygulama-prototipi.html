@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saha Karar · Hibrit Uygulama Prototipi (Subframe + Canlı Ölçüm Aletleri)</title>
+<style>
+  :root {
+    /* Saha Karar Marka Tokenları */
+    --paper: #f4f1ea;
+    --surface: #fffdf8;
+    --ink: #161d21;
+    --muted: #5c676d;
+    --acid: #ddfe52;
+    --border: #d5d0c5;
+    --border-strong: #b9b2a4;
+    --ok-ink: #176b3e;
+    --ok-bg: #e6f4ec;
+    --warn-ink: #7a4d00;
+    --warn-bg: #fff4dc;
+    --danger-ink: #9b241c;
+    --danger-bg: #fdeceb;
+    --info-ink: #174f85;
+    --info-bg: #e8f1fa;
+    --neutral-bg: #eceae3;
+    /* Subframe (Dijital Abi / 8898df79cd9c) Token Köprüsü */
+    --sf-radius-sm: 2px;
+    --sf-radius-md: 4px;
+    --sf-radius-lg: 8px;
+    --sf-radius-xl: 12px;
+    --sf-radius-full: 9999px;
+    --sf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --sf-shadow-md: 0 4px 16px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+    --sf-shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.12), 0 4px 8px -2px rgba(0, 0, 0, 0.06);
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #e9e4d9;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Studio Control Bar (Üst Denetim Çubuğu) */
+  .studio-bar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 2px solid var(--acid);
+  }
+  .studio-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .studio-logo {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+  .studio-brand strong {
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    display: block;
+    line-height: 1.2;
+  }
+  .studio-brand span {
+    font-size: 11px;
+    color: #b7c2c7;
+    display: block;
+  }
+  .studio-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border-radius: var(--sf-radius-full);
+    padding: 5px 11px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    font-family: inherit;
+  }
+  .ctrl-pill:hover { background: rgba(255, 255, 255, 0.15); }
+  .ctrl-pill.active {
+    background: var(--acid);
+    color: var(--ink);
+    border-color: var(--acid);
+  }
+  .ctrl-pill.danger-active {
+    background: var(--danger-ink);
+    color: #fff;
+    border-color: #ff9c94;
+    animation: pulseDanger 1.2s ease-in-out infinite;
+  }
+  .ctrl-select {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--sf-radius-full);
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .ctrl-select option { color: var(--ink); background: var(--surface); }
+
+  /* Global Alert Banners (Offline + KARAR-5 Kapatılamaz Acil Veto) */
+  #offlineBanner {
+    display: none;
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border-bottom: 1px solid var(--warn-ink);
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+  #offlineBanner.show { display: block; }
+
+  #karar5Banner {
+    display: none;
+    background: var(--danger-ink);
+    color: #fff;
+    border-bottom: 4px solid #ffcbc7;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.01em;
+    animation: pulseDanger 1.25s ease-in-out infinite;
+  }
+  #karar5Banner.show { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  @keyframes pulseDanger {
+    0%, 100% { box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0.0); opacity: 1; }
+    50% { box-shadow: inset 0 0 24px 0 rgba(255, 210, 206, 0.35); opacity: 0.94; }
+  }
+
+  /* Viewport Shell (1440px <-> 390px) */
+  .stage-wrap {
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    min-height: calc(100vh - 64px);
+  }
+  .device-frame {
+    width: 100%;
+    max-width: 1440px;
+    background: var(--paper);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--sf-radius-xl);
+    box-shadow: var(--sf-shadow-lg);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    min-height: 760px;
+    transition: max-width 0.3s ease, border-radius 0.3s ease;
+  }
+  .device-frame.mobile-mode {
+    max-width: 390px;
+    border-width: 8px;
+    border-color: var(--ink);
+    border-radius: 34px;
+    grid-template-columns: 1fr;
+  }
+  .device-frame.mobile-mode .app-sidebar { display: none; }
+  .device-frame.mobile-mode .mobile-nav { display: flex; }
+
+  /* Sidebar (Subframe: Sidebar with sections) */
+  .app-sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .nav-group-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 10px;
+    margin-bottom: 4px;
+  }
+  .nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--sf-radius-lg);
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: background 0.14s, border-color 0.14s;
+  }
+  .nav-item:hover { background: var(--paper); }
+  .nav-item.active {
+    background: var(--ink);
+    color: var(--acid);
+    border-color: var(--ink);
+  }
+  .nav-badge {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: var(--sf-radius-full);
+    background: var(--neutral-bg);
+    color: var(--muted);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .nav-item.active .nav-badge { background: rgba(221, 254, 82, 0.2); color: var(--acid); }
+
+  /* Mobile bottom/top switcher */
+  .mobile-nav {
+    display: none;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 12px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-nav .nav-item { width: auto; white-space: nowrap; flex-shrink: 0; padding: 6px 10px; font-size: 11px; }
+
+  /* Main App Column */
+  .app-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .app-topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .topbar-title h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .app-content {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+  .device-frame.mobile-mode .app-content { padding: 14px; gap: 14px; }
+  .app-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 10px 20px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* X-Ray Annotation System (Subframe + DOM ID + API Endpoint) */
+  .xray-tag {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: #fff;
+    background: #174f85;
+    border: 1px solid #8cc2f5;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-bottom: 6px;
+    width: fit-content;
+    max-width: 100%;
+    word-break: break-word;
+  }
+  body.xray-on .xray-tag { display: inline-block; }
+  body.xray-on .sf-annotated { outline: 1.5px dashed #174f85; outline-offset: 2px; }
+
+  /* Core Subframe-Standard Components */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--sf-radius-xl);
+    padding: 18px;
+    box-shadow: var(--sf-shadow-sm);
+    min-width: 0;
+  }
+  .card-title { margin: 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+  .card-sub { margin: 0 0 12px; font-size: 12px; color: var(--muted); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: var(--sf-radius-full);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .badge-ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .badge-danger { background: var(--danger-bg); color: var(--danger-ink); }
+  .badge-info { background: var(--info-bg); color: var(--info-ink); }
+  .badge-neutral { background: var(--neutral-bg); color: var(--muted); }
+  .badge-acid { background: var(--ink); color: var(--acid); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: var(--sf-radius-lg);
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:focus-visible { outline: 2px solid var(--info-ink); outline-offset: 2px; }
+  .btn-primary { background: var(--ink); color: var(--acid); }
+  .btn-primary:hover:not(:disabled) { background: #243036; }
+  .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+  .btn-outline:hover:not(:disabled) { background: var(--paper); }
+  .btn-danger { background: var(--danger-ink); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: #7f1c15; }
+  .btn-sm { padding: 6px 11px; font-size: 11px; border-radius: 6px; }
+  .btn-block { width: 100%; }
+  .btn:disabled {
+    background: var(--neutral-bg);
+    color: var(--muted);
+    border-color: var(--border);
+    cursor: not-allowed;
+    opacity: 0.72;
+  }
+
+  .alert {
+    padding: 10px 13px;
+    border-radius: var(--sf-radius-lg);
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .alert.hidden { display: none; }
+  .alert-error { background: var(--danger-bg); color: var(--danger-ink); border-color: var(--danger-ink); }
+  .alert-success { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-ink); }
+  .alert-info { background: var(--info-bg); color: var(--info-ink); border-color: var(--info-ink); }
+  .alert-warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-ink); }
+
+  .spinner {
+    width: 13px;
+    height: 13px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .skeleton {
+    height: 14px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #eceae3 25%, #f6f4ef 50%, #eceae3 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s infinite;
+  }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+  .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+  .form-group label { font-size: 11px; font-weight: 700; color: var(--ink); }
+  .form-control {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: var(--sf-radius-lg);
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .form-control:focus {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px rgba(221, 254, 82, 0.5);
+  }
+  .form-control.invalid {
+    border-color: var(--danger-ink);
+    background: var(--danger-bg);
+    animation: shake 0.3s ease;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .device-frame.mobile-mode .grid-2,
+  .device-frame.mobile-mode .grid-3,
+  .device-frame.mobile-mode .grid-4 { grid-template-columns: 1fr; }
+
+  @media (max-width: 1024px) {
+    .device-frame { grid-template-columns: 1fr; }
+    .app-sidebar { display: none; }
+    .mobile-nav { display: flex; }
+    .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .stage-wrap { padding: 8px; }
+  }
+
+  /* Stepper (Subframe: Stepper) */
+  .stepper {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .device-frame.mobile-mode .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step-pill {
+    padding: 9px 11px;
+    border-radius: var(--sf-radius-lg);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    text-align: left;
+  }
+  .step-pill .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--neutral-bg);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .step-pill.active { background: var(--ink); color: var(--acid); border-color: var(--ink); }
+  .step-pill.active .step-num { background: var(--acid); color: var(--ink); }
+  .step-pill.done { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-ink); }
+  .step-pill.done .step-num { background: var(--ok-ink); color: #fff; }
+
+  /* SPECIAL WIDGET 1: Geofence 100m Radar */
+  .radar-box {
+    background: var(--ink);
+    border-radius: var(--sf-radius-xl);
+    padding: 16px;
+    color: #fff;
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+  .device-frame.mobile-mode .radar-box { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .radar-sweep {
+    transform-origin: 90px 90px;
+    animation: radarSpin 3.6s linear infinite;
+  }
+  @keyframes radarSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* SPECIAL WIDGET 2: Camera Viewfinder + AI Vision Laser Scan */
+  .viewfinder {
+    position: relative;
+    background: #101619;
+    border-radius: var(--sf-radius-xl);
+    overflow: hidden;
+    min-height: 260px;
+    border: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .laser-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--acid);
+    box-shadow: 0 0 18px 4px rgba(221, 254, 82, 0.75);
+    top: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .viewfinder.scanning .laser-line {
+    opacity: 1;
+    animation: laserScan 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes laserScan { from { top: 8%; } to { top: 90%; } }
+  .det-box {
+    position: absolute;
+    border: 2px solid var(--acid);
+    border-radius: 6px;
+    background: rgba(221, 254, 82, 0.1);
+    color: var(--acid);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 5px;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .det-box.warn { border-color: #facc15; background: rgba(250, 204, 21, 0.12); color: #fde047; }
+  .det-box.show { opacity: 1; transform: scale(1); }
+
+  /* SPECIAL WIDGET 3: Electrical K1 Instruments */
+  .instrument-card {
+    background: var(--ink);
+    color: #fff;
+    border-radius: var(--sf-radius-xl);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid #2b383f;
+    height: 100%;
+  }
+  .instrument-card .form-control { margin-top: auto; }
+  .instrument-readout {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--acid);
+    letter-spacing: -0.02em;
+  }
+  .instrument-readout.err { color: #ff8e86; }
+  .gauge-needle {
+    transform-origin: 100px 96px;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .meger-track {
+    height: 16px;
+    border-radius: 999px;
+    background: #273238;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #3c4b54;
+  }
+  .meger-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s ease, background 0.3s ease;
+  }
+  .meger-threshold {
+    position: absolute;
+    left: 20%;
+    top: -2px;
+    bottom: -2px;
+    width: 2px;
+    background: #fff;
+  }
+
+  /* SPECIAL WIDGET 4: KARAR Cards */
+  .karar-card {
+    border-radius: var(--sf-radius-xl);
+    padding: 14px;
+    border: 1.5px solid transparent;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .karar-card.active-k { transform: translateY(-2px); box-shadow: var(--sf-shadow-md); }
+  .k-1 { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-ink); }
+  .k-2 { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-ink); }
+  .k-3 { background: var(--danger-bg); color: var(--danger-ink); border-color: var(--danger-ink); }
+  .k-4 { background: var(--neutral-bg); color: var(--ink); border-color: var(--muted); }
+  .k-5 { background: var(--danger-bg); color: var(--danger-ink); border: 3px solid var(--danger-ink); }
+  .k-6 { background: var(--info-bg); color: var(--info-ink); border-color: var(--info-ink); }
+
+  /* Upload Dropzone */
+  .dropzone {
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--sf-radius-xl);
+    padding: 18px;
+    text-align: center;
+    background: var(--paper);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .dropzone:hover { border-color: var(--ink); background: #fff; }
+  .dropzone.invalid { border-color: var(--danger-ink); background: var(--danger-bg); }
+  .dropzone.valid { border-color: var(--ok-ink); background: var(--ok-bg); }
+
+  /* Table */
+  .sf-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--sf-radius-lg); }
+  .sf-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .sf-table th, .sf-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  .sf-table th { background: var(--paper); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .sf-table tr:last-child td { border-bottom: none; }
+
+  /* Drawer & Dialog */
+  .overlay-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(22, 29, 33, 0.55);
+    z-index: 120;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .overlay-backdrop.show { display: flex; }
+  .modal-card {
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--sf-radius-xl);
+    max-width: 460px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: var(--sf-shadow-lg);
+  }
+  .drawer-panel {
+    background: var(--surface);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--sf-radius-xl);
+    padding: 16px;
+    box-shadow: var(--sf-shadow-md);
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 150;
+    background: var(--ink);
+    color: var(--acid);
+    padding: 10px 16px;
+    border-radius: var(--sf-radius-lg);
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: var(--sf-shadow-lg);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  .screen { display: none; flex-direction: column; gap: 16px; }
+  .screen.active { display: flex; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- ÜST STÜDYO KONTROL ÇUBUĞU -->
+<header class="studio-bar">
+  <div class="studio-brand">
+    <!-- Orijinal Saha Karar Pergel-Gönye-Göz-Yıldırım Logosu -->
+    <svg class="studio-logo" viewBox="0 0 512 512" aria-label="Saha Karar Logo">
+      <rect x="16" y="16" width="480" height="480" rx="72" fill="#DDFE52"/>
+      <polygon points="256,452 76,272 110,238 256,384 402,238 436,272" fill="#161D21"/>
+      <polygon points="244,100 260,108 180,264 106,406 146,254" fill="#161D21" stroke="#DDFE52" stroke-width="7"/>
+      <polygon points="268,100 252,108 332,264 406,406 366,254" fill="#161D21" stroke="#DDFE52" stroke-width="7"/>
+      <circle cx="256" cy="88" r="30" fill="#161D21" stroke="#DDFE52" stroke-width="5"/>
+      <path d="M 190 262 Q 256 212 322 262 Q 256 312 190 262 Z" fill="#DDFE52" stroke="#161D21" stroke-width="7"/>
+      <circle cx="256" cy="262" r="26" fill="#161D21"/>
+      <path d="M68 40 L49 67 H62 L58 88 L79 59 H65 Z" fill="#DDFE52" transform="translate(256,262) scale(0.75) translate(-64,-64)"/>
+    </svg>
+    <div>
+      <strong>Saha Karar · Hibrit Uygulama Prototipi</strong>
+      <span>Subframe Komponent Standartları (8898df79cd9c) + Canlı Ölçüm Aletleri</span>
+    </div>
+  </div>
+  <div class="studio-controls">
+    <select id="roleSelect" class="ctrl-select" aria-label="Rol simülatörü">
+      <option value="trial">Rol: Alıcı Deneme (5g)</option>
+      <option value="expired">Rol: Deneme Süresi Dolmuş</option>
+      <option value="emlakci">Rol: Emlakçı (Onaylı)</option>
+      <option value="eksper">Rol: Eksper (Onaylı)</option>
+      <option value="admin">Rol: Admin</option>
+    </select>
+    <button type="button" class="ctrl-pill active" id="btnDesktop">1440px</button>
+    <button type="button" class="ctrl-pill" id="btnMobile">390px Mobil</button>
+    <button type="button" class="ctrl-pill" id="btnOffline">Çevrimdışı</button>
+    <button type="button" class="ctrl-pill" id="btnKarar5">KARAR-5 Acil</button>
+    <button type="button" class="ctrl-pill" id="btnXray">X-Ray: ID / SF / API</button>
+  </div>
+</header>
+
+<!-- GLOBAL BANNER'LAR -->
+<div id="offlineBanner" role="status">
+  Çevrimdışı mod aktif (#offlineBanner). Fotoğraflar yerel IndexedDB kuyruğunda tutulur; bağlantı geldiğinde otomatik senkronize edilir.
+</div>
+<div id="karar5Banner" role="alert">
+  <span>KARAR-5 ACİL VETO: Aktif çarpma, yanık kokusu, kıvılcım veya ıslak hacimde açık 230V tespit edildi. TÜM ANALİZ DURDURULDU. Derhal ana şalterden enerjiyi kesin ve yetkili elektrikçi çağırın. (Paywall dışıdır, kapatılamaz.)</span>
+  <button type="button" class="btn btn-sm btn-outline" id="resetKarar5Btn" style="background:#fff;color:#9b241c;border-color:#fff;">Simülasyonu Sıfırla</button>
+</div>
+
+<div class="stage-wrap">
+  <div class="device-frame" id="deviceFrame">
+
+    <!-- SOL MENÜ (Subframe: Sidebar with sections) -->
+    <aside class="app-sidebar" aria-label="Uygulama gezinme">
+      <div>
+        <div class="nav-group-label">Kamu & Üyelik</div>
+        <button type="button" class="nav-item" data-screen="landing">Landing Page <span class="nav-badge">01</span></button>
+        <button type="button" class="nav-item" data-screen="pricing">Paketler <span class="nav-badge">02</span></button>
+        <button type="button" class="nav-item" data-screen="checkout">Ödeme & Link <span class="nav-badge">03</span></button>
+        <button type="button" class="nav-item" data-screen="register">Kayıt Ol <span class="nav-badge">04</span></button>
+        <button type="button" class="nav-item" data-screen="login">Giriş Yap <span class="nav-badge">05</span></button>
+        <button type="button" class="nav-item" data-screen="twofa">2FA & Şifre <span class="nav-badge">06</span></button>
+      </div>
+      <div>
+        <div class="nav-group-label">Çekirdek Ekspertiz</div>
+        <button type="button" class="nav-item active" data-screen="dashboard">Panel (Dashboard) <span class="nav-badge">07</span></button>
+        <button type="button" class="nav-item" data-screen="inspection">Yeni Ekspertiz <span class="nav-badge">08-11</span></button>
+        <button type="button" class="nav-item" data-screen="report">Rapor & QR <span class="nav-badge">11-12</span></button>
+      </div>
+      <div>
+        <div class="nav-group-label">Belge, Hakem & KVKK</div>
+        <button type="button" class="nav-item" data-screen="documents">Belgelerim (10 MB) <span class="nav-badge">13</span></button>
+        <button type="button" class="nav-item" data-screen="review">Hakem Kuyruğu <span class="nav-badge">14</span></button>
+        <button type="button" class="nav-item" data-screen="admin">Admin Paneli <span class="nav-badge">15</span></button>
+        <button type="button" class="nav-item" data-screen="settings">Profil & KVKK <span class="nav-badge">16</span></button>
+      </div>
+      <div style="margin-top:auto;padding:10px;border-radius:10px;background:var(--paper);border:1px solid var(--border);font-size:11px;color:var(--muted);">
+        <strong style="color:var(--ink);display:block;margin-bottom:4px;">Hibrit Yapı</strong>
+        Subframe standart UI + özel SVG ölçüm aletleri ve canlı animasyonlar.
+      </div>
+    </aside>
+
+    <!-- ANA ALAN -->
+    <div class="app-main">
+      <!-- Mobil Yatay Menü -->
+      <nav class="mobile-nav" aria-label="Mobil gezinme">
+        <button type="button" class="nav-item active" data-screen="dashboard">Panel</button>
+        <button type="button" class="nav-item" data-screen="inspection">Ekspertiz</button>
+        <button type="button" class="nav-item" data-screen="documents">Belgeler</button>
+        <button type="button" class="nav-item" data-screen="report">Rapor</button>
+        <button type="button" class="nav-item" data-screen="login">Giriş</button>
+        <button type="button" class="nav-item" data-screen="register">Kayıt</button>
+        <button type="button" class="nav-item" data-screen="review">Hakem</button>
+        <button type="button" class="nav-item" data-screen="admin">Admin</button>
+        <button type="button" class="nav-item" data-screen="settings">KVKK</button>
+      </nav>
+
+      <!-- UYGULAMA TOPBAR -->
+      <div class="app-topbar">
+        <div class="topbar-title">
+          <h1 id="screenHeading">Panel (Dashboard)</h1>
+          <span class="badge badge-neutral" id="screenRouteBadge">/dashboard.html</span>
+        </div>
+        <div class="topbar-right">
+          <span class="badge badge-warn" id="trialCounter">Deneme: 5 gün kaldı</span>
+          <span class="badge badge-ok" id="roleBadge">Alıcı Deneme</span>
+          <button type="button" class="btn btn-sm btn-outline" data-goto="pricing">Hesabı Yükselt</button>
+        </div>
+      </div>
+
+      <main class="app-content" id="mainContent">
+
+        <!-- 01 LANDING -->
+        <section class="screen" data-view="landing">
+          <div class="card sf-annotated" style="background:var(--ink);color:#fff;border-color:var(--ink);">
+            <span class="xray-tag">[SF: Default Page Layout] .hero · Statik KARAR-1 illustrasyonu</span>
+            <div class="grid-2" style="align-items:center;">
+              <div>
+                <span class="badge" style="background:var(--acid);color:var(--ink);margin-bottom:10px;">GÖZ (AI K2) + HAKEM (DETERMİNİSTİK K1)</span>
+                <h2 style="font-size:28px;line-height:1.15;margin:0 0 10px;">Elektrik Tesisatı İçin Kanıtlı Karar Motoru</h2>
+                <p style="color:#c9d3d7;margin:0 0 16px;">Konum kilitli fotoğraf doğrulaması, AI destekli K2 tespiti ve cihaz ölçümleriyle 0-100 skor ve KARAR-1..6 raporu üretin.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn" style="background:var(--acid);color:var(--ink);" data-goto="register">7 Gün Ücretsiz Dene</button>
+                  <button type="button" class="btn btn-outline" style="background:transparent;color:#fff;border-color:#fff;" data-goto="pricing">Paketleri İncele</button>
+                </div>
+              </div>
+              <div class="karar-card k-1 active-k">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span class="badge badge-ok">STATİK ÖRNEK · KARAR-1</span>
+                  <strong>92 / 100</strong>
+                </div>
+                <div style="font-size:18px;font-weight:800;margin-bottom:4px;">GÜVENLİ</div>
+                <div style="font-size:12px;">Topraklama: 1.8 Ω · Meger: 42 MΩ · RCD: pass (18 ms)</div>
+              </div>
+            </div>
+          </div>
+          <div class="grid-4">
+            <div class="card"><strong class="card-title" style="display:block;">Geofence 100 m</strong><span style="font-size:12px;color:var(--muted);">30 dk HMAC check-in bileti</span></div>
+            <div class="card"><strong class="card-title" style="display:block;">AI K2 HITL</strong><span style="font-size:12px;color:var(--muted);">İnsan onaylı tespit ve audit izi</span></div>
+            <div class="card"><strong class="card-title" style="display:block;">K1 Güvenlik Kilidi</strong><span style="font-size:12px;color:var(--muted);">Ölçüm eksikse güvenli çıkmaz</span></div>
+            <div class="card"><strong class="card-title" style="display:block;">PDF + QR Doğrulama</strong><span style="font-size:12px;color:var(--muted);">SHA-256 özgünlük kontrolü</span></div>
+          </div>
+        </section>
+
+        <!-- 02 PRICING -->
+        <section class="screen" data-view="pricing">
+          <span class="xray-tag">[SF: Radio Card Group + Accordion] #pricingCards · GET /api/v1/plans</span>
+          <div class="grid-4">
+            <div class="card">
+              <span class="badge badge-neutral">7 GÜN</span>
+              <h3 class="card-title" style="margin-top:8px;">Alıcı Deneme</h3>
+              <div style="font-size:24px;font-weight:800;margin:8px 0;">Ücretsiz</div>
+              <p class="card-sub">L2 rapor, belge gerekmez, ödeme alınmaz.</p>
+              <button type="button" class="btn btn-primary btn-block" data-goto="register">Hemen Başla</button>
+            </div>
+            <div class="card">
+              <span class="badge badge-info">BİREYSEL</span>
+              <h3 class="card-title" style="margin-top:8px;">Alıcı Bireysel</h3>
+              <div style="font-size:24px;font-weight:800;margin:8px 0;">₺--- / ay</div>
+              <p class="card-sub">Artırılmış kota, L2 rapor, belge gerekmez.</p>
+              <button type="button" class="btn btn-outline btn-block" data-goto="checkout">Paketi Seç</button>
+            </div>
+            <div class="card" style="background:var(--ink);color:#fff;border:2px solid var(--acid);">
+              <span class="badge" style="background:var(--acid);color:var(--ink);">ÖNERİLEN</span>
+              <h3 class="card-title" style="margin-top:8px;color:#fff;">Emlakçı</h3>
+              <div style="font-size:24px;font-weight:800;margin:8px 0;color:var(--acid);">₺--- / ay</div>
+              <p style="font-size:12px;color:#c9d3d7;margin:0 0 12px;">Çoklu portföy, paylaşım, belge zorunlu.</p>
+              <button type="button" class="btn btn-block" style="background:var(--acid);color:var(--ink);" data-goto="checkout">Paketi Seç</button>
+            </div>
+            <div class="card">
+              <span class="badge badge-warn">PROFESYONEL</span>
+              <h3 class="card-title" style="margin-top:8px;">Eksper</h3>
+              <div style="font-size:24px;font-weight:800;margin:8px 0;">₺--- / ay</div>
+              <p class="card-sub">L3 rapor, Hakem kuyruğu, EMO belgesi zorunlu.</p>
+              <button type="button" class="btn btn-outline btn-block" data-goto="checkout">Paketi Seç</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Sıkça Sorulan Sorular</h3>
+            <details style="padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;">
+              <summary style="font-weight:600;">Deneme süresi bitince ne olur?</summary>
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted);">Yeni ekspertiz kilitlenir, geçmiş raporlar salt okunur kalır. KARAR-5 acil uyarıları asla kilitlenmez.</p>
+            </details>
+            <details style="padding:8px 0;cursor:pointer;">
+              <summary style="font-weight:600;">Mesleki belge ne zaman istenir?</summary>
+              <p style="margin:6px 0 0;font-size:12px;color:var(--muted);">Emlakçı ve Eksper paketlerinde zorunludur; admin onaylayana kadar mesleki yetkiler açılmaz.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- 03 CHECKOUT -->
+        <section class="screen" data-view="checkout">
+          <div class="alert alert-warn">TEST MODU (EK-03): Ödeme sağlayıcı sandbox modundadır. Gerçek kart verisi sunucumuzdan geçmez.</div>
+          <div class="grid-2">
+            <div class="card">
+              <span class="xray-tag">POST /api/v1/checkout → Webhook → /registration/complete</span>
+              <h3 class="card-title">Sipariş Özeti</h3>
+              <p class="card-sub">Ödeme sunucu taraflı webhook ile doğrulanmadan hesap oluşturulmaz.</p>
+              <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);">
+                <span>Seçilen Paket</span><strong>Eksper (Aylık)</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:8px 0;">
+                <span>Sonraki Adım</span><span class="badge badge-info">Güvenli Kayıt Linki (24s)</span>
+              </div>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Ödeme & Kayıt Tamamlama</h3>
+              <div class="form-group"><label for="chkEmail">E-posta (tek kullanımlık bağlantı alıcısı)</label><input id="chkEmail" type="email" class="form-control" placeholder="uzman@ornek.com"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="btnSimCheckout">Sandbox Ödemeyi Tamamla</button>
+                <button type="button" class="btn btn-outline" disabled>Kart Formu (Sağlayıcı)</button>
+              </div>
+              <div id="checkoutMsg" class="alert alert-success hidden" style="margin-top:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 REGISTER -->
+        <section class="screen" data-view="register">
+          <div class="card sf-annotated" style="max-width:520px;margin:0 auto;width:100%;">
+            <span class="xray-tag">[SF: Text Field + Checkbox + Alert + Button] POST /api/v1/auth/register</span>
+            <h2 class="card-title" style="font-size:20px;">7 Günlük Ücretsiz Alıcı Hesabı</h2>
+            <p class="card-sub">Ödeme bilgisi istenmez. Kayıt sonrası 2FA kurulumuna yönlendirilirsiniz.</p>
+            <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-outline" data-alert-demo="reg:error">Hata Göster</button>
+              <button type="button" class="btn btn-sm btn-outline" data-alert-demo="reg:success">Başarı Göster</button>
+              <button type="button" class="btn btn-sm btn-outline" data-alert-demo="reg:loading">Yükleniyor</button>
+            </div>
+            <div id="regError" class="alert alert-error hidden" role="alert" style="margin-bottom:10px;">#authError: Şifreler eşleşmiyor veya KVKK onayı eksik.</div>
+            <div id="regSuccess" class="alert alert-success hidden" role="status" style="margin-bottom:10px;">#authSuccess: Kayıt alındı. Giriş ekranına yönlendiriliyorsunuz.</div>
+            <div id="regLoading" class="alert alert-info hidden" role="status" style="margin-bottom:10px;"><span><span class="spinner"></span> #authLoading: İşleniyor...</span></div>
+            <div class="form-group"><label for="rEmail">E-posta (#registerEmail)</label><input id="rEmail" class="form-control" type="email" placeholder="ornek@alan.com"></div>
+            <div class="form-group"><label for="rPass">Şifre, en az 8 karakter (#registerPassword)</label><input id="rPass" class="form-control" type="password" placeholder="********"></div>
+            <div class="form-group"><label for="rPass2">Şifre Tekrar (#registerConfirmPassword)</label><input id="rPass2" class="form-control" type="password" placeholder="********"></div>
+            <label style="display:flex;gap:8px;font-size:12px;margin-bottom:6px;"><input type="checkbox" id="agreeTerms"> Kullanım Koşullarını kabul ediyorum (#agreeTerms)</label>
+            <label style="display:flex;gap:8px;font-size:12px;margin-bottom:12px;"><input type="checkbox" id="agreeKVKK"> KVKK Aydınlatma Metnini okudum (#agreeKVKK)</label>
+            <button type="button" class="btn btn-primary btn-block" id="btnRegisterSubmit" disabled>Ücretsiz Hesap Oluştur (Disabled: onay bekleniyor)</button>
+          </div>
+        </section>
+
+        <!-- 05 LOGIN -->
+        <section class="screen" data-view="login">
+          <div class="card sf-annotated" style="max-width:500px;margin:0 auto;width:100%;">
+            <span class="xray-tag">[SF: Alert + Loader + Button] POST /api/v1/auth/login → requires_2fa</span>
+            <h2 class="card-title" style="font-size:20px;">Giriş Yap</h2>
+            <p class="card-sub">Token yönetimi sessionStorage içinde yapılır (sk_access_token / sk_refresh_token).</p>
+            <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-outline" data-alert-demo="login:error">Hata (#authError)</button>
+              <button type="button" class="btn btn-sm btn-outline" data-alert-demo="login:success">Başarı (#authSuccess)</button>
+              <button type="button" class="btn btn-sm btn-outline" data-alert-demo="login:loading">Yükleniyor</button>
+            </div>
+            <div id="loginError" class="alert alert-error hidden" role="alert" style="margin-bottom:10px;">#authError: E-posta veya şifre hatalı (401).</div>
+            <div id="loginSuccess" class="alert alert-success hidden" role="status" style="margin-bottom:10px;">#authSuccess: Giriş başarılı. 2FA doğrulamasına geçiliyor.</div>
+            <div id="loginLoading" class="alert alert-info hidden" role="status" style="margin-bottom:10px;"><span><span class="spinner"></span> #authLoading: Doğrulanıyor...</span></div>
+            <div class="form-group"><label for="lEmail">E-posta (#loginEmail)</label><input id="lEmail" class="form-control" type="email" value="eksper@saha-karar.test"></div>
+            <div class="form-group"><label for="lPass">Şifre (#loginPassword)</label><input id="lPass" class="form-control" type="password" value="••••••••"></div>
+            <button type="button" class="btn btn-primary btn-block" data-goto="twofa">Giriş Yap → 2FA Doğrulama</button>
+            <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;">
+              <a href="#" data-goto="twofa" style="color:var(--info-ink);font-weight:600;">Şifremi Unuttum</a>
+              <a href="#" data-goto="register" style="color:var(--info-ink);font-weight:600;">Hesap Oluştur</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 2FA & PASSWORD RESET -->
+        <section class="screen" data-view="twofa">
+          <div class="grid-2">
+            <div class="card">
+              <span class="xray-tag">POST /api/v1/auth/2fa/setup & /verify</span>
+              <h3 class="card-title">İki Aşamalı Doğrulama (TOTP)</h3>
+              <p class="card-sub">Kimlik doğrulayıcı uygulama ile QR tarayın ve 10 yedek kodu saklayın.</p>
+              <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+                <div style="width:96px;height:96px;border-radius:8px;border:2px solid var(--ink);background:repeating-conic-gradient(var(--ink) 0% 25%, #fff 0% 50%) 50% / 16px 16px;flex-shrink:0;" aria-label="TOTP QR temsili"></div>
+                <div>
+                  <span class="badge badge-info" style="margin-bottom:6px;">Yedek Kodlar: 10 Adet</span>
+                  <div style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">SK9A-44B1 · 8F2C-109E · ...</div>
+                  <button type="button" class="btn btn-sm btn-outline" style="margin-top:6px;" onclick="showToast('Yedek kodlar kopyalandı')">Kodları Kopyala</button>
+                </div>
+              </div>
+              <div class="form-group"><label for="totpIn">6 Haneli Doğrulama Kodu</label><input id="totpIn" class="form-control" maxlength="6" placeholder="123456" style="font-family:var(--font-mono);letter-spacing:0.2em;text-align:center;"></div>
+              <button type="button" class="btn btn-primary btn-block" data-goto="dashboard">Doğrula ve Panele Git</button>
+            </div>
+            <div class="card">
+              <span class="xray-tag">POST /api/v1/auth/password-reset/request & /confirm</span>
+              <h3 class="card-title">Şifre Sıfırlama</h3>
+              <p class="card-sub">Tek kullanımlık sıfırlama bağlantısı e-postanıza gönderilir.</p>
+              <div class="form-group"><label for="prEmail">Kayıtlı E-posta</label><input id="prEmail" class="form-control" type="email" placeholder="ornek@alan.com"></div>
+              <button type="button" class="btn btn-outline btn-block" onclick="showToast('Sıfırlama bağlantısı gönderildi (simülasyon)')">Bağlantı Gönder</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 DASHBOARD -->
+        <section class="screen active" data-view="dashboard">
+          <div class="grid-4 sf-annotated">
+            <button type="button" class="card" style="text-align:left;cursor:pointer;background:var(--ink);color:#fff;border-color:var(--ink);" data-goto="inspection">
+              <span class="badge" style="background:var(--acid);color:var(--ink);margin-bottom:8px;">BİRİNCİL AKSİYON</span>
+              <div style="font-size:16px;font-weight:800;">+ Yeni Ekspertiz</div>
+              <div style="font-size:11px;color:#b7c2c7;margin-top:4px;">Geofence + Vision + K1</div>
+            </button>
+            <button type="button" class="card" style="text-align:left;cursor:pointer;" data-goto="documents">
+              <span class="badge badge-warn" style="margin-bottom:8px;">1 BEKLEMEDE</span>
+              <div style="font-size:16px;font-weight:800;">Belgelerim</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:4px;">10 MB JPEG/PNG/PDF</div>
+            </button>
+            <button type="button" class="card" style="text-align:left;cursor:pointer;" data-goto="review">
+              <span class="badge badge-info" style="margin-bottom:8px;">HAKEM KUYRUĞU</span>
+              <div style="font-size:16px;font-weight:800;">Eksper İnceleme</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:4px;">2 dosya onay bekliyor</div>
+            </button>
+            <button type="button" class="card" style="text-align:left;cursor:pointer;" data-goto="settings">
+              <span class="badge badge-neutral" style="margin-bottom:8px;">GÜVENLİK & KVKK</span>
+              <div style="font-size:16px;font-weight:800;">Profil & Ayarlar</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:4px;">2FA, veri indir, sil</div>
+            </button>
+          </div>
+
+          <div class="card sf-annotated" id="sessionHistoryCard">
+            <span class="xray-tag">[SF: Table + Skeleton Text + Alert] #sessionHistory · States: loading | empty | error | data</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+              <div>
+                <h3 class="card-title" style="margin:0;">Oturum Geçmişi (#sessionHistory)</h3>
+                <span style="font-size:12px;color:var(--muted);">Her liste 3 zorunlu durumu (loading, empty, error) destekler.</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-primary" data-list-state="data">Veri</button>
+                <button type="button" class="btn btn-sm btn-outline" data-list-state="loading">Loading</button>
+                <button type="button" class="btn btn-sm btn-outline" data-list-state="empty">Empty</button>
+                <button type="button" class="btn btn-sm btn-outline" data-list-state="error">Error</button>
+              </div>
+            </div>
+            <div id="sessionListArea"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">KARAR-1..6 Görsel Kart Sistemi</h3>
+            <div class="grid-3">
+              <div class="karar-card k-1"><span class="badge badge-ok">KARAR-1</span><div style="font-weight:800;margin-top:6px;">GÜVENLİ (85-100)</div><div style="font-size:11px;">Tam K1 ve K2 uyumlu.</div></div>
+              <div class="karar-card k-2"><span class="badge badge-warn">KARAR-2</span><div style="font-weight:800;margin-top:6px;">REVİZYON ŞART (60-84)</div><div style="font-size:11px;">Planlı iyileştirme gerekli.</div></div>
+              <div class="karar-card k-3"><span class="badge badge-danger">KARAR-3</span><div style="font-weight:800;margin-top:6px;">RİSKLİ (0-59)</div><div style="font-size:11px;">Yüksek güvenlik riski.</div></div>
+              <div class="karar-card k-4"><span class="badge badge-neutral">KARAR-4</span><div style="font-weight:800;margin-top:6px;">VERİ YETERSİZ</div><div style="font-size:11px;">K1 eksikse güvenli kilitli.</div></div>
+              <div class="karar-card k-5"><span class="badge badge-danger">KARAR-5 VETO</span><div style="font-weight:800;margin-top:6px;">ACİL MÜDAHALE</div><div style="font-size:11px;">Kapatılamaz, paywall dışı.</div></div>
+              <div class="karar-card k-6"><span class="badge badge-info">KARAR-6</span><div style="font-weight:800;margin-top:6px;">KAPSAM DIŞI</div><div style="font-size:11px;">Yetkili mühendis sevki.</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08-11 NEW INSPECTION WIZARD (Canlı Ölçüm Aletleri + Radar + Lazer Tarama) -->
+        <section class="screen" data-view="inspection">
+          <div class="stepper sf-annotated" role="tablist" aria-label="Ekspertiz adımları">
+            <button type="button" class="step-pill active" data-step="1"><span class="step-num">1</span> Adres & Geofence</button>
+            <button type="button" class="step-pill" data-step="2"><span class="step-num">2</span> Kamera & AI HITL</button>
+            <button type="button" class="step-pill" data-step="3"><span class="step-num">3</span> K1 Ölçüm Aletleri</button>
+            <button type="button" class="step-pill" data-step="4"><span class="step-num">4</span> KARAR Kadranı</button>
+          </div>
+
+          <!-- Step 1: Geofence Radar -->
+          <div class="card" id="wizStep1">
+            <span class="xray-tag">[SF: Stepper + Text Field + Select] GET /geocoding/lookup · POST /sessions/{id}/location</span>
+            <h3 class="card-title">Adım 1: Adres, Tesis Sınıfı ve 100 m GPS Geofence Radarı</h3>
+            <div class="radar-box" style="margin-bottom:14px;">
+              <svg width="180" height="180" viewBox="0 0 180 180" aria-label="100m Geofence Radarı">
+                <circle cx="90" cy="90" r="80" fill="#11181c" stroke="#2d3c43" stroke-width="2"/>
+                <circle cx="90" cy="90" r="56" fill="none" stroke="#2d3c43" stroke-dasharray="4 4"/>
+                <circle cx="90" cy="90" r="32" fill="none" stroke="#ddfe52" stroke-opacity="0.4"/>
+                <path class="radar-sweep" d="M90,90 L90,10 A80,80 0 0,1 160,50 Z" fill="rgba(221,254,82,0.18)"/>
+                <circle cx="90" cy="90" r="5" fill="#ddfe52"/>
+                <circle id="radarPin" cx="102" cy="82" r="6" fill="#22c55e" stroke="#fff" stroke-width="2"/>
+              </svg>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                  <span class="badge" id="geoStatusBadge" style="background:#22c55e;color:#0a0a0a;">FIELD_LOCATION_VERIFIED</span>
+                  <span style="font-family:var(--font-mono);font-size:12px;color:var(--acid);">Bilet: <strong id="ticketTimer">29:54</strong></span>
+                </div>
+                <div style="font-size:22px;font-weight:800;margin-bottom:6px;">Mesafe: <span id="geoDistText">14 m</span> <span style="font-size:13px;color:#b7c2c7;">/ 100 m eşik</span></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm" style="background:var(--acid);color:var(--ink);" id="btnGeoOk">Adreste Doğrula (14 m)</button>
+                  <button type="button" class="btn btn-sm btn-danger" id="btnGeoFail">Uzak Konum Testi (145 m)</button>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group"><label for="addrIn">Tesisat Adresi</label><input id="addrIn" class="form-control" value="Moda Cad. No:42, Kadıköy / İstanbul"></div>
+              <div class="form-group"><label for="facSel">Tesis Sınıfı / Şebeke / Faz</label>
+                <select id="facSel" class="form-control"><option>Konut · TT · 1F 230V</option><option>Ticari · TN-S · 3F 400V</option><option>Endüstriyel · TN-C-S · 3F 400V</option></select>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" data-step-go="2">Adım 2: Kamera & AI Taramaya Geç</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Camera Viewfinder + Laser Scan + HITL -->
+          <div class="card" id="wizStep2" style="display:none;">
+            <span class="xray-tag">POST /api/v1/sessions/{id}/vision/upload · HITL 5 Kuralı</span>
+            <h3 class="card-title">Adım 2: Kamera Vizörü, AI Vision Tarama Lazeri ve HITL Onay</h3>
+            <div class="grid-2">
+              <div>
+                <div class="viewfinder" id="viewfinder">
+                  <!-- Stylized Electrical Panel SVG -->
+                  <svg width="280" height="220" viewBox="0 0 280 220" aria-label="Örnek dağıtım panosu">
+                    <rect x="20" y="16" width="240" height="188" rx="8" fill="#1e292f" stroke="#475962" stroke-width="2"/>
+                    <rect x="38" y="42" width="204" height="10" rx="2" fill="#64748b"/>
+                    <rect x="44" y="64" width="38" height="72" rx="3" fill="#e2e8f0"/><rect x="54" y="92" width="18" height="14" fill="#9b241c"/>
+                    <rect x="92" y="64" width="24" height="72" rx="3" fill="#e2e8f0"/><rect x="97" y="94" width="14" height="12" fill="#161d21"/>
+                    <rect x="122" y="64" width="24" height="72" rx="3" fill="#e2e8f0"/><rect x="127" y="94" width="14" height="12" fill="#161d21"/>
+                    <rect x="152" y="64" width="24" height="72" rx="3" fill="#e2e8f0"/><rect x="157" y="94" width="14" height="12" fill="#161d21"/>
+                    <rect x="182" y="64" width="24" height="72" rx="3" fill="#e2e8f0"/><rect x="187" y="94" width="14" height="12" fill="#161d21"/>
+                    <rect x="44" y="160" width="192" height="14" rx="2" fill="#16a34a"/>
+                    <circle cx="62" cy="167" r="3" fill="#ddfe52"/><circle cx="88" cy="167" r="3" fill="#ddfe52"/><circle cx="114" cy="167" r="3" fill="#ddfe52"/>
+                  </svg>
+                  <div class="laser-line"></div>
+                  <div class="det-box warn" id="det1" style="top:54px;left:36px;width:54px;height:86px;">RCD: AC</div>
+                  <div class="det-box" id="det2" style="top:54px;left:90px;width:120px;height:86px;">MCB: 4xC16</div>
+                  <div class="det-box" id="det3" style="top:150px;left:38px;width:200px;height:30px;">PE Bara: Var</div>
+                </div>
+                <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center;">
+                  <button type="button" class="btn btn-primary" id="btnStartScan">AI Taramayı Başlat</button>
+                  <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);" id="scanSha">SHA-256: bekleniyor...</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div class="card" style="background:var(--info-bg);border-color:var(--info-ink);padding:14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+                    <span class="badge badge-info">AI ÖNERİSİ (K2 GÖRSEL)</span>
+                    <span style="font-family:var(--font-mono);font-size:10px;color:var(--muted);" id="auditTag">Durum: Bekliyor</span>
+                  </div>
+                  <div style="font-weight:800;margin-bottom:4px;">Kaçak Akım Rölesi: <span id="hitlVal">AC Tipi</span></div>
+                  <div style="font-size:11px;color:var(--muted);margin-bottom:8px;" id="hitlDiff">İnsan onayı verilmeden karar motoruna kesin veri olarak işlenmez.</div>
+                  <details style="font-size:11px;margin-bottom:10px;cursor:pointer;">
+                    <summary style="font-weight:700;color:var(--info-ink);">Neden bu öneri verildi? (Açıklanabilirlik)</summary>
+                    <p style="margin:4px 0 0;">RCD gövdesinde tek sinüs dalgası simgesi algılandı. Klemens ısı izi açı nedeniyle görülemiyor (unreadable).</p>
+                  </details>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-primary" id="btnHitlApprove">Onayla</button>
+                    <button type="button" class="btn btn-sm btn-outline" id="btnHitlEdit">Düzelt (A Tipi)</button>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:space-between;">
+                  <button type="button" class="btn btn-outline" data-step-go="1">Geri</button>
+                  <button type="button" class="btn btn-primary" data-step-go="3">Adım 3: K1 Ölçümleri</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Live K1 Electrical Measurement Instruments -->
+          <div class="card" id="wizStep3" style="display:none;">
+            <span class="xray-tag">POST /api/v1/sessions/{id}/evidence · 422 INVALID_MEASUREMENT doğrulama</span>
+            <h3 class="card-title">Adım 3: Canlı K1 Elektrik Ölçüm Aletleri</h3>
+            <p class="card-sub">Değerleri değiştirin; ibre, seviye barı ve karar motoru anında tepki verir. Negatif değer 422 uyarısı üretir.</p>
+            <div class="grid-3">
+              <!-- Topraklama Ohm Analog Kadran -->
+              <div class="instrument-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:11px;font-weight:700;color:#b7c2c7;">TOPRAKLAMA (Ω)</span>
+                  <span class="badge" id="ohmBadge" style="background:#22c55e;color:#0a0a0a;">UYGUN</span>
+                </div>
+                <svg viewBox="0 0 200 112" width="100%" aria-label="Topraklama direnci kadranı">
+                  <path d="M 20 96 A 80 80 0 0 1 180 96" fill="none" stroke="#2c3a42" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M 20 96 A 80 80 0 0 1 53.0 31.3" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M 55.6 29.4 A 80 80 0 0 1 97.6 16.0" fill="none" stroke="#facc15" stroke-width="14"/>
+                  <path d="M 101.6 16.0 A 80 80 0 0 1 180 96" fill="none" stroke="#ef4444" stroke-width="14" stroke-linecap="round"/>
+                  <g class="gauge-needle" id="ohmNeedle">
+                    <line x1="100" y1="96" x2="100" y2="26" stroke="#ddfe52" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+                  <circle cx="100" cy="96" r="8" fill="#ddfe52"/>
+                </svg>
+                <div class="instrument-readout" id="ohmReadout">1.8 Ω</div>
+                <input id="ohmInput" type="number" step="0.1" value="1.8" class="form-control" aria-label="Topraklama Ohm değeri">
+              </div>
+
+              <!-- Meger 500V DC -->
+              <div class="instrument-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:11px;font-weight:700;color:#b7c2c7;">MEGER 500V DC (MΩ)</span>
+                  <span class="badge" id="megerBadge" style="background:#22c55e;color:#0a0a0a;">≥ 1 MΩ</span>
+                </div>
+                <div style="margin:24px 0 8px;">
+                  <div class="meger-track">
+                    <div class="meger-fill" id="megerFill" style="width:72%;background:#22c55e;"></div>
+                    <div class="meger-threshold" title="1 MΩ alt sınır"></div>
+                  </div>
+                  <div style="position:relative;height:14px;font-size:10px;color:#9eb0b8;margin-top:6px;">
+                    <span style="position:absolute;left:0;">0</span>
+                    <span style="position:absolute;left:20%;transform:translateX(-50%);white-space:nowrap;">1 MΩ</span>
+                    <span style="position:absolute;right:0;">100+ MΩ</span>
+                  </div>
+                </div>
+                <div class="instrument-readout" id="megerReadout">42.0 MΩ</div>
+                <input id="megerInput" type="number" step="0.5" value="42" class="form-control" aria-label="Meger izolasyon değeri">
+              </div>
+
+              <!-- RCD 30mA Test -->
+              <div class="instrument-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:11px;font-weight:700;color:#b7c2c7;">RCD 30 mA TESTİ</span>
+                  <span class="badge" id="rcdBadge" style="background:#22c55e;color:#0a0a0a;">PASS</span>
+                </div>
+                <div style="margin:18px 0 12px;text-align:center;">
+                  <div class="instrument-readout" id="rcdReadout">PASS · 18 ms</div>
+                  <div style="font-size:11px;color:#9eb0b8;">Limit: &lt; 300 ms (TS EN 61008-1)</div>
+                </div>
+                <select id="rcdSelect" class="form-control" aria-label="RCD test sonucu">
+                  <option value="">Ölçülmedi (K1 Eksik Kilidi)</option>
+                  <option value="pass" selected>pass (Açtı, uygun)</option>
+                  <option value="fail">fail (Açmadı, riskli)</option>
+                </select>
+              </div>
+            </div>
+            <div id="k1ErrorBox" class="alert alert-error hidden" role="alert" style="margin-top:12px;"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:14px;">
+              <button type="button" class="btn btn-outline" data-step-go="2">Geri</button>
+              <button type="button" class="btn btn-primary" data-step-go="4">Sonucu Hesapla → Adım 4</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Live KARAR Gauge -->
+          <div class="card" id="wizStep4" style="display:none;">
+            <span class="xray-tag">GET /api/v1/sessions/{id}/report · Deterministik Karar Motoru</span>
+            <div class="grid-2" style="align-items:center;">
+              <div style="display:flex;flex-direction:column;align-items:center;text-align:center;">
+                <svg width="200" height="200" viewBox="0 0 200 200" aria-label="0-100 Karar skoru kadranı">
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="#eceae3" stroke-width="18"/>
+                  <circle id="scoreRing" cx="100" cy="100" r="82" fill="none" stroke="#176b3e" stroke-width="18" stroke-linecap="round"
+                    stroke-dasharray="515.22" stroke-dashoffset="41" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset 0.6s ease, stroke 0.3s ease;"/>
+                  <text id="scoreNum" x="100" y="98" text-anchor="middle" font-size="40" font-weight="800" fill="#161d21">92</text>
+                  <text x="100" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#5c676d">/ 100 SKOR</text>
+                </svg>
+              </div>
+              <div id="finalKararCard" class="karar-card k-1 active-k">
+                <span class="badge badge-ok" id="finalKararCode">KARAR-1</span>
+                <h2 id="finalKararTitle" style="margin:8px 0 6px;font-size:24px;">GÜVENLİ</h2>
+                <p id="finalKararDesc" style="margin:0 0 12px;font-size:13px;">K1 ölçümleri eksiksiz ve standart eşikleri içinde.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" data-goto="report">Tam Rapor & QR Gör</button>
+                  <button type="button" class="btn btn-outline" data-step-go="3">Ölçümleri Düzenle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11-12 REPORT & QR VERIFY -->
+        <section class="screen" data-view="report">
+          <div class="grid-2">
+            <div class="card">
+              <span class="xray-tag">GET /api/v1/sessions/{id}/report · GET /api/v1/report/download/{no}</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                <h3 class="card-title" style="margin:0;">Bilirkişi Ön Raporu (SK-2026-000142)</h3>
+                <span class="badge badge-ok" id="repKararBadge">KARAR-1 · 92/100</span>
+              </div>
+              <div style="font-size:12px;color:var(--muted);padding:12px;background:var(--paper);border-radius:8px;border:1px solid var(--border);margin-bottom:12px;">
+                1. Kapsam ve Tesisat Bilgisi · 2. Konum Damgası (`FIELD_LOCATION_VERIFIED`) · 3. K2 Görsel Bulgular (SHA-256) · 4. K1 Ölçümler · 5. Standart Eşleşmesi · 6. Kör Noktalar · 7. Yetki Sınırı Kaydı
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" onclick="showToast('PDF rapor indiriliyor (simülasyon)')">PDF İndir</button>
+                <button type="button" class="btn btn-outline" onclick="showToast('Rapor bağlantısı kopyalandı')">Paylaş</button>
+              </div>
+            </div>
+            <div class="card" style="border:2px solid var(--ok-ink);">
+              <span class="xray-tag">GET /api/v1/reporting/verify/SK-2026-000142 (girişsiz kamusal)</span>
+              <span class="badge badge-ok" style="margin-bottom:8px;">ORİJİNAL RAPOR DOĞRULANDI</span>
+              <div style="display:flex;gap:14px;align-items:center;">
+                <div style="width:84px;height:84px;border-radius:8px;border:2px solid var(--ink);background:repeating-conic-gradient(var(--ink) 0% 25%, #fff 0% 50%) 50% / 14px 14px;flex-shrink:0;" aria-label="Rapor QR kodu"></div>
+                <div>
+                  <strong style="display:block;font-size:15px;">SK-2026-000142</strong>
+                  <div style="font-size:11px;color:var(--muted);">25.12.2026 · Kadıköy · SHA-256 bütünlük doğrulandı.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 13 DOCUMENTS (Gerçek 10 MB JPEG/PNG/PDF Önizleme) -->
+        <section class="screen" data-view="documents">
+          <div class="grid-2">
+            <div class="card sf-annotated">
+              <span class="xray-tag">[SF: Select + Button + Alert] #documentFile · POST /api/v1/documents/upload (OCI saha-karar-docs)</span>
+              <h3 class="card-title">Mesleki Belge Yükle (Max 10 MB)</h3>
+              <div id="docError" class="alert alert-error hidden" role="alert" style="margin-bottom:10px;"></div>
+              <div id="docSuccess" class="alert alert-success hidden" role="status" style="margin-bottom:10px;"></div>
+              <div class="form-group">
+                <label for="docType">Belge Türü (#documentType)</label>
+                <select id="docType" class="form-control">
+                  <option value="eksper_uyelik">Eksper Üyelik Belgesi (EMO)</option>
+                  <option value="emlakci_sertifika">Emlakçı Sertifika Belgesi</option>
+                  <option value="mesleki_sorumluluk">Mesleki Sorumluluk Sigortası</option>
+                  <option value="diger">Diğer</option>
+                </select>
+              </div>
+              <label class="dropzone" id="docDropzone" for="docFile" style="display:block;margin-bottom:12px;">
+                <input id="docFile" type="file" accept="image/jpeg,image/png,application/pdf" capture="environment" style="display:none;">
+                <strong style="display:block;margin-bottom:4px;">Dosya Seç veya Kamerayla Çek</strong>
+                <span style="font-size:11px;color:var(--muted);">Yalnız JPEG, PNG veya PDF · Maksimum 10 MB</span>
+              </label>
+              <div id="docPreview" style="margin-bottom:12px;font-size:12px;color:var(--muted);">Önizleme burada görünecek.</div>
+              <button type="button" class="btn btn-primary btn-block" id="docSubmitBtn" disabled>Belgeyi Yükle (Disabled: dosya seçilmedi)</button>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Yüklü Belgelerim (#myDocuments)</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;" id="myDocsList">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:var(--ok-bg);">
+                  <div><strong>emo_uyelik_2026.pdf</strong><div style="font-size:11px;color:var(--muted);">2.1 MB · OCI Private</div></div>
+                  <span class="badge badge-ok">onaylandi</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:var(--warn-bg);">
+                  <div><strong>sigorta_police.jpg</strong><div style="font-size:11px;color:var(--muted);">4.8 MB · İnceleniyor</div></div>
+                  <span class="badge badge-warn">beklemede</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-radius:8px;background:var(--danger-bg);flex-wrap:wrap;">
+                  <div><strong>sertifika_bulanik.png</strong><div style="font-size:11px;color:var(--danger-ink);">Red: Belge tarihi okunmuyor.</div></div>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="document.getElementById('docFile').click()">Yeniden Yükle</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14 REVIEW QUEUE -->
+        <section class="screen" data-view="review">
+          <div class="grid-2">
+            <div class="card">
+              <span class="xray-tag">[SF: Table] GET /api/v1/review/queue (yalnız belge onaylı eksper)</span>
+              <h3 class="card-title">Eksper Hakem Onay Kuyruğu</h3>
+              <div class="sf-table-wrap">
+                <table class="sf-table">
+                  <thead><tr><th>Oturum</th><th>Konu</th><th>Durum</th></tr></thead>
+                  <tbody>
+                    <tr><td>SES-101</td><td>Kadıköy Pano</td><td><span class="badge badge-warn">AI Belirsiz</span></td></tr>
+                    <tr><td>SES-102</td><td>Şişli Banyo</td><td><span class="badge badge-danger">KARAR-5</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="drawer-panel">
+              <span class="xray-tag">[SF: Drawer + Text Area] POST /api/v1/review/decide</span>
+              <h3 class="card-title">İnceleme Çekmecesi: SES-101</h3>
+              <p class="card-sub">Eski AI değeri: <code>AC Tipi</code> → Düzenleme audit_log'a yazılır.</p>
+              <div class="form-group"><label for="revNote">Hakem Gerekçesi (zorunlu)</label><textarea id="revNote" class="form-control" rows="3" placeholder="Düzeltme veya onay gerekçesini yazın..."></textarea></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-primary" onclick="showToast('Karar onaylandı ve audit_log kaydı yazıldı')">Onayla</button>
+                <button type="button" class="btn btn-sm btn-outline" onclick="showToast('Düzeltme kaydedildi (eski→yeni izlendi)')">Düzelt</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="showToast('Kayıt reddedildi')">Reddet</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 15 ADMIN PANEL -->
+        <section class="screen" data-view="admin">
+          <div class="card">
+            <span class="xray-tag">GET /documents/admin/queue · GET /admin/documents/{id} (OCI PAR 24s) · POST /decision</span>
+            <h3 class="card-title">Admin Belge İnceleme Paneli (OCI Private Bucket: saha-karar-docs)</h3>
+            <div class="grid-2">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="padding:10px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn-ink);"><strong>Ahmet Y.</strong> · EMO Üyelik · 2 dk önce</div>
+                <div style="padding:10px;border-radius:8px;background:var(--paper);border:1px solid var(--border);"><strong>Zeynep K.</strong> · Emlakçı Sertifika · 18 dk önce</div>
+              </div>
+              <div class="card" style="background:var(--info-bg);border-color:var(--info-ink);">
+                <span class="badge badge-info" style="margin-bottom:8px;">PAR Önizleme · eu-frankfurt-1</span>
+                <div style="height:100px;background:#fff;border-radius:8px;border:1px dashed var(--info-ink);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);margin-bottom:10px;">
+                  [Kısa ömürlü imzalı belge önizlemesi]
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn btn-sm btn-primary" onclick="showToast('Belge onaylandı, rol yetkisi açıldı')">Onayla</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="showToast('Red gerekçesi kullanıcıya iletildi')">Reddet</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 16 SETTINGS / KVKK -->
+        <section class="screen" data-view="settings">
+          <div class="card">
+            <span class="xray-tag">GET /api/v1/kvkk/me/export · DELETE /api/v1/kvkk/me [SF: Dialog]</span>
+            <h3 class="card-title">Profil, Abonelik ve KVKK Veri Hakları</h3>
+            <p class="card-sub">Aydınlatma metni sürümlüdür (EK-10 taslak damgası korunur).</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" onclick="showToast('KVKK JSON veri dışa aktarımı başlatıldı')">Verilerimi İndir (JSON)</button>
+              <button type="button" class="btn btn-danger" id="btnOpenDeleteDialog">Hesabımı Kalıcı Sil</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="app-footer">
+        <span>Saha Karar · Hibrit Subframe + Canlı Ölçüm Aletli Uygulama Prototipi</span>
+        <span>Yetki Sınırı: Belgesel/teknik uzman görüşüdür; resmi bilirkişi raporu veya sertifika değildir.</span>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<!-- KVKK HESAP SİLME DİYALOGU (Subframe: Dialog) -->
+<div class="overlay-backdrop" id="deleteDialog" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+  <div class="modal-card">
+    <h3 id="delTitle" class="card-title" style="color:var(--danger-ink);">Hesabı Kalıcı Sil (Çift Onay)</h3>
+    <p class="card-sub">Bu işlem yumuşak silme başlatır ve zamanlanmış KVKK imha kuyruğuna alınır.</p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;">
+      <button type="button" class="btn btn-outline" id="btnCancelDelete">Vazgeç</button>
+      <button type="button" class="btn btn-danger" id="btnConfirmDelete">Evet, Silme Talebi Oluştur</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const screenMeta = {
+    landing: ["Landing Page", "/index.html"],
+    pricing: ["Paketler", "/pricing.html"],
+    checkout: ["Ödeme & Güvenli Link", "/checkout.html"],
+    register: ["Kayıt Ol", "/register.html"],
+    login: ["Giriş Yap", "/login.html"],
+    twofa: ["2FA & Şifre Sıfırlama", "/2fa.html"],
+    dashboard: ["Panel (Dashboard)", "/dashboard.html"],
+    inspection: ["Yeni Ekspertiz Sihirbazı", "/new-inspection.html"],
+    report: ["Rapor & QR Doğrulama", "/report.html"],
+    documents: ["Mesleki Belgelerim", "/documents.html"],
+    review: ["Eksper Hakem Kuyruğu", "/review.html"],
+    admin: ["Admin Paneli", "/admin.html"],
+    settings: ["Profil, 2FA & KVKK", "/settings.html"]
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+  window.showToast = showToast;
+
+  function goToScreen(key) {
+    if (!screenMeta[key]) return;
+    document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("active", s.dataset.view === key));
+    document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.screen === key));
+    document.getElementById("screenHeading").textContent = screenMeta[key][0];
+    document.getElementById("screenRouteBadge").textContent = screenMeta[key][1];
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll("[data-screen]").forEach((btn) => {
+    btn.addEventListener("click", () => goToScreen(btn.dataset.screen));
+  });
+  document.querySelectorAll("[data-goto]").forEach((el) => {
+    el.addEventListener("click", (e) => { e.preventDefault(); goToScreen(el.dataset.goto); });
+  });
+
+  // Studio Controls
+  const deviceFrame = document.getElementById("deviceFrame");
+  const btnDesktop = document.getElementById("btnDesktop");
+  const btnMobile = document.getElementById("btnMobile");
+  btnDesktop.addEventListener("click", () => {
+    deviceFrame.classList.remove("mobile-mode");
+    btnDesktop.classList.add("active");
+    btnMobile.classList.remove("active");
+  });
+  btnMobile.addEventListener("click", () => {
+    deviceFrame.classList.add("mobile-mode");
+    btnMobile.classList.add("active");
+    btnDesktop.classList.remove("active");
+  });
+
+  document.getElementById("btnOffline").addEventListener("click", function () {
+    this.classList.toggle("active");
+    document.getElementById("offlineBanner").classList.toggle("show");
+  });
+
+  const btnKarar5 = document.getElementById("btnKarar5");
+  const karar5Banner = document.getElementById("karar5Banner");
+  function setKarar5(on) {
+    karar5Banner.classList.toggle("show", on);
+    btnKarar5.classList.toggle("danger-active", on);
+    evaluateK1();
+  }
+  btnKarar5.addEventListener("click", () => setKarar5(!karar5Banner.classList.contains("show")));
+  document.getElementById("resetKarar5Btn").addEventListener("click", () => setKarar5(false));
+
+  document.getElementById("btnXray").addEventListener("click", function () {
+    this.classList.toggle("active");
+    document.body.classList.toggle("xray-on");
+  });
+
+  // Role & Trial Counter
+  document.getElementById("roleSelect").addEventListener("change", function () {
+    const tc = document.getElementById("trialCounter");
+    const rb = document.getElementById("roleBadge");
+    if (this.value === "trial") {
+      tc.className = "badge badge-warn"; tc.textContent = "Deneme: 5 gün kaldı";
+      rb.className = "badge badge-neutral"; rb.textContent = "Alıcı Deneme";
+    } else if (this.value === "expired") {
+      tc.className = "badge badge-danger"; tc.textContent = "Deneme süresi doldu";
+      rb.className = "badge badge-danger"; rb.textContent = "Salt Okunur (KARAR-5 açık)";
+    } else if (this.value === "emlakci") {
+      tc.className = "badge badge-ok"; tc.textContent = "Aktif Abonelik";
+      rb.className = "badge badge-ok"; rb.textContent = "Emlakçı (Belge Onaylı)";
+    } else if (this.value === "eksper") {
+      tc.className = "badge badge-ok"; tc.textContent = "Aktif Abonelik";
+      rb.className = "badge badge-acid"; rb.textContent = "Eksper (Belge Onaylı)";
+    } else {
+      tc.className = "badge badge-info"; tc.textContent = "Yönetici Modu";
+      rb.className = "badge badge-info"; rb.textContent = "Admin";
+    }
+  });
+
+  // Alert Demos
+  document.querySelectorAll("[data-alert-demo]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const [prefix, type] = b.dataset.alertDemo.split(":");
+      ["Error", "Success", "Loading"].forEach((s) => {
+        const el = document.getElementById(prefix + s);
+        if (el) el.classList.toggle("hidden", s.toLowerCase() !== type);
+      });
+    });
+  });
+
+  // Register checkbox enable/disable
+  function syncRegisterBtn() {
+    const ok = document.getElementById("agreeTerms").checked && document.getElementById("agreeKVKK").checked;
+    const btn = document.getElementById("btnRegisterSubmit");
+    btn.disabled = !ok;
+    btn.textContent = ok ? "Ücretsiz Hesap Oluştur" : "Ücretsiz Hesap Oluştur (Disabled: onay bekleniyor)";
+  }
+  document.getElementById("agreeTerms").addEventListener("change", syncRegisterBtn);
+  document.getElementById("agreeKVKK").addEventListener("change", syncRegisterBtn);
+  document.getElementById("btnRegisterSubmit").addEventListener("click", () => showToast("Kayıt oluşturuldu (simülasyon)"));
+
+  document.getElementById("btnSimCheckout").addEventListener("click", () => {
+    const m = document.getElementById("checkoutMsg");
+    m.textContent = "Sandbox ödeme webhook ile doğrulandı. Tek kullanımlık kayıt linki oluşturuldu.";
+    m.classList.remove("hidden");
+  });
+
+  // Session History States
+  const sessionArea = document.getElementById("sessionListArea");
+  function renderSessionState(state) {
+    if (state === "loading") {
+      sessionArea.innerHTML = '<div style="display:flex;flex-direction:column;gap:8px;"><div class="skeleton" style="width:92%;"></div><div class="skeleton" style="width:76%;"></div><div class="skeleton" style="width:84%;"></div></div>';
+    } else if (state === "empty") {
+      sessionArea.innerHTML = '<div style="text-align:center;padding:24px;background:var(--paper);border-radius:10px;border:1px dashed var(--border-strong);"><strong>Henüz ekspertiz oturumunuz yok.</strong><div style="font-size:12px;color:var(--muted);margin:6px 0 12px;">İlk konum kilitli incelemenizi başlatın.</div><button type="button" class="btn btn-primary btn-sm" onclick="document.querySelector(\'[data-screen=inspection]\').click()">+ Yeni Ekspertiz</button></div>';
+    } else if (state === "error") {
+      sessionArea.innerHTML = '<div class="alert alert-error"><span>Sunucu bağlantısı alınamadı (503).</span><button type="button" class="btn btn-sm btn-outline" id="retryListBtn">Tekrar Dene</button></div>';
+      document.getElementById("retryListBtn").addEventListener("click", () => renderSessionState("data"));
+    } else {
+      sessionArea.innerHTML = '<div class="sf-table-wrap"><table class="sf-table"><thead><tr><th>Oturum ID</th><th>Konum</th><th>Tarih</th><th>Sonuç</th></tr></thead><tbody><tr><td>SES-FDF074DF8E</td><td>Kadıköy Dağıtım Panosu</td><td>25.12.2026</td><td><span class="badge badge-ok">KARAR-1 · 92</span></td></tr><tr><td>SES-8EB0702A1F</td><td>Beşiktaş Priz Hattı</td><td>24.12.2026</td><td><span class="badge badge-neutral">KARAR-4 · K1 Eksik</span></td></tr></tbody></table></div>';
+    }
+  }
+  renderSessionState("data");
+  document.querySelectorAll("[data-list-state]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-list-state]").forEach((x) => { x.classList.remove("btn-primary"); x.classList.add("btn-outline"); });
+      btn.classList.remove("btn-outline"); btn.classList.add("btn-primary");
+      renderSessionState(btn.dataset.listState);
+    });
+  });
+
+  // Wizard Steps
+  function setStep(n) {
+    [1, 2, 3, 4].forEach((i) => {
+      document.getElementById("wizStep" + i).style.display = i === n ? "block" : "none";
+    });
+    document.querySelectorAll(".step-pill").forEach((p) => {
+      const sn = Number(p.dataset.step);
+      p.classList.toggle("active", sn === n);
+      p.classList.toggle("done", sn < n);
+    });
+    if (n === 4) evaluateK1();
+  }
+  document.querySelectorAll(".step-pill").forEach((p) => p.addEventListener("click", () => setStep(Number(p.dataset.step))));
+  document.querySelectorAll("[data-step-go]").forEach((b) => b.addEventListener("click", () => setStep(Number(b.dataset.stepGo))));
+
+  // Geofence Radar Controls & Ticket Countdown
+  document.getElementById("btnGeoOk").addEventListener("click", () => {
+    const b = document.getElementById("geoStatusBadge");
+    b.textContent = "FIELD_LOCATION_VERIFIED"; b.style.background = "#22c55e";
+    document.getElementById("geoDistText").textContent = "14 m";
+    const pin = document.getElementById("radarPin");
+    pin.setAttribute("cx", "102"); pin.setAttribute("cy", "82"); pin.setAttribute("fill", "#22c55e");
+  });
+  document.getElementById("btnGeoFail").addEventListener("click", () => {
+    const b = document.getElementById("geoStatusBadge");
+    b.textContent = "LOCATION_MISMATCH"; b.style.background = "#ef4444";
+    document.getElementById("geoDistText").textContent = "145 m";
+    const pin = document.getElementById("radarPin");
+    pin.setAttribute("cx", "158"); pin.setAttribute("cy", "126"); pin.setAttribute("fill", "#ef4444");
+  });
+  let ticketSec = 1794;
+  setInterval(() => {
+    ticketSec = ticketSec > 0 ? ticketSec - 1 : 1800;
+    const m = String(Math.floor(ticketSec / 60)).padStart(2, "0");
+    const s = String(ticketSec % 60).padStart(2, "0");
+    document.getElementById("ticketTimer").textContent = m + ":" + s;
+  }, 1000);
+
+  // AI Vision Laser Scan + SHA-256
+  document.getElementById("btnStartScan").addEventListener("click", async () => {
+    const vf = document.getElementById("viewfinder");
+    const boxes = ["det1", "det2", "det3"].map((id) => document.getElementById(id));
+    boxes.forEach((b) => b.classList.remove("show"));
+    vf.classList.add("scanning");
+    const payload = new TextEncoder().encode("saha-karar-pano-demo-" + Date.now());
+    let hashStr = "mock-sha256";
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest("SHA-256", payload);
+      hashStr = Array.from(new Uint8Array(buf)).map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 16) + "...";
+    }
+    setTimeout(() => boxes[0].classList.add("show"), 550);
+    setTimeout(() => boxes[1].classList.add("show"), 950);
+    setTimeout(() => {
+      boxes[2].classList.add("show");
+      vf.classList.remove("scanning");
+      document.getElementById("scanSha").textContent = "SHA-256: " + hashStr;
+      document.getElementById("auditTag").textContent = "AI Önerisi hazır (onay bekleniyor)";
+      showToast("AI K2 tarama tamamlandı");
+    }, 1500);
+  });
+
+  document.getElementById("btnHitlApprove").addEventListener("click", () => {
+    document.getElementById("auditTag").textContent = "Onaylandı · #AUD-1042";
+    document.getElementById("hitlDiff").textContent = "Kullanıcı AI önerisini değişiklik yapmadan onayladı.";
+    showToast("HITL onayı audit_log'a yazıldı");
+  });
+  document.getElementById("btnHitlEdit").addEventListener("click", () => {
+    document.getElementById("hitlVal").textContent = "A Tipi";
+    document.getElementById("auditTag").textContent = "Düzeltildi · #AUD-1043";
+    document.getElementById("hitlDiff").textContent = "Değişiklik izi: Eski (AC Tipi) → Yeni (A Tipi) kaydedildi.";
+    showToast("İnsan düzeltmesi kaydedildi");
+  });
+
+  // Live K1 Electrical Measurements + Score Gauge
+  function evaluateK1() {
+    const ohmEl = document.getElementById("ohmInput");
+    const megerEl = document.getElementById("megerInput");
+    const rcdVal = document.getElementById("rcdSelect").value;
+    const ohm = parseFloat(ohmEl.value);
+    const meger = parseFloat(megerEl.value);
+    const errBox = document.getElementById("k1ErrorBox");
+
+    let invalidMsg = "";
+    if (!Number.isNaN(ohm) && ohm < 0) { invalidMsg = "422 INVALID_MEASUREMENT: Topraklama direnci negatif olamaz."; ohmEl.classList.add("invalid"); }
+    else ohmEl.classList.remove("invalid");
+    if (!Number.isNaN(meger) && meger < 0) { invalidMsg = "422 INVALID_MEASUREMENT: Meger değeri negatif olamaz."; megerEl.classList.add("invalid"); }
+    else megerEl.classList.remove("invalid");
+    errBox.textContent = invalidMsg;
+    errBox.classList.toggle("hidden", !invalidMsg);
+
+    // Ohm needle (-90deg to +90deg for 0..10 Ohm)
+    const clampedOhm = Number.isNaN(ohm) ? 0 : Math.max(0, Math.min(10, ohm));
+    const deg = -90 + (clampedOhm / 10) * 180;
+    document.getElementById("ohmNeedle").style.transform = "rotate(" + deg + "deg)";
+    document.getElementById("ohmReadout").textContent = Number.isNaN(ohm) ? "--" : ohm.toFixed(1) + " Ω";
+    document.getElementById("ohmReadout").classList.toggle("err", ohm < 0 || ohm > 5);
+    const ohmB = document.getElementById("ohmBadge");
+    if (ohm < 0) { ohmB.textContent = "422 HATA"; ohmB.style.background = "#ef4444"; }
+    else if (ohm <= 3) { ohmB.textContent = "UYGUN"; ohmB.style.background = "#22c55e"; }
+    else if (ohm <= 5) { ohmB.textContent = "SINIRDA"; ohmB.style.background = "#facc15"; }
+    else { ohmB.textContent = "YÜKSEK"; ohmB.style.background = "#ef4444"; }
+
+    // Meger bar
+    const pct = Number.isNaN(meger) ? 0 : Math.max(0, Math.min(100, meger <= 1 ? meger * 20 : 20 + Math.min(80, (meger / 60) * 80)));
+    const mf = document.getElementById("megerFill");
+    mf.style.width = pct + "%";
+    mf.style.background = meger >= 1 ? "#22c55e" : "#ef4444";
+    document.getElementById("megerReadout").textContent = Number.isNaN(meger) ? "--" : meger.toFixed(1) + " MΩ";
+    const mb = document.getElementById("megerBadge");
+    mb.textContent = meger >= 1 ? "≥ 1 MΩ" : "DÜŞÜK!";
+    mb.style.background = meger >= 1 ? "#22c55e" : "#ef4444";
+
+    // RCD
+    const rb = document.getElementById("rcdBadge");
+    const rr = document.getElementById("rcdReadout");
+    if (!rcdVal) { rb.textContent = "EKSİK"; rb.style.background = "#a3a3a3"; rr.textContent = "ÖLÇÜLMEDİ"; }
+    else if (rcdVal === "pass") { rb.textContent = "PASS"; rb.style.background = "#22c55e"; rr.textContent = "PASS · 18 ms"; }
+    else { rb.textContent = "FAIL"; rb.style.background = "#ef4444"; rr.textContent = "FAIL · AÇMADI"; }
+
+    // Final Decision Engine Simulation
+    let code = "KARAR-1", title = "GÜVENLİ", desc = "K1 ölçümleri eksiksiz ve standart eşikleri içinde.", score = 92, cls = "k-1", stroke = "#176b3e", bCls = "badge-ok";
+    if (karar5Banner.classList.contains("show")) {
+      code = "KARAR-5"; title = "ACİL MÜDAHALE"; desc = "Enerjiyi kesin. Yetkili elektrikçi çağırın."; score = 0; cls = "k-5"; stroke = "#9b241c"; bCls = "badge-danger";
+    } else if (invalidMsg) {
+      code = "KARAR-4"; title = "GEÇERSİZ ÖLÇÜM"; desc = invalidMsg; score = 0; cls = "k-4"; stroke = "#5c676d"; bCls = "badge-neutral";
+    } else if (Number.isNaN(ohm) || Number.isNaN(meger) || !rcdVal) {
+      code = "KARAR-4"; title = "VERİ YETERSİZ"; desc = "K1 ölçüm şart. Eksik varken GÜVENLİ üretilmez."; score = 50; cls = "k-4"; stroke = "#5c676d"; bCls = "badge-neutral";
+    } else if (rcdVal === "fail" || meger < 1 || ohm > 5) {
+      code = "KARAR-3"; title = "RİSKLİ"; desc = "Kritik eşik ihlali tespit edildi. Kullanım öncesi onarım şart."; score = 38; cls = "k-3"; stroke = "#9b241c"; bCls = "badge-danger";
+    } else if (ohm > 3 || meger < 10) {
+      code = "KARAR-2"; title = "REVİZYON ŞART"; desc = "Sınırda değerler bulundu. Planlı iyileştirme önerilir."; score = 74; cls = "k-2"; stroke = "#7a4d00"; bCls = "badge-warn";
+    }
+
+    const circ = 515.22;
+    document.getElementById("scoreRing").setAttribute("stroke-dashoffset", String(circ - (circ * score) / 100));
+    document.getElementById("scoreRing").setAttribute("stroke", stroke);
+    document.getElementById("scoreNum").textContent = String(score);
+    const fk = document.getElementById("finalKararCard");
+    fk.className = "karar-card active-k " + cls;
+    const fkc = document.getElementById("finalKararCode");
+    fkc.className = "badge " + bCls; fkc.textContent = code;
+    document.getElementById("finalKararTitle").textContent = title;
+    document.getElementById("finalKararDesc").textContent = desc;
+    const repB = document.getElementById("repKararBadge");
+    repB.className = "badge " + bCls; repB.textContent = code + " · " + score + "/100";
+  }
+  document.getElementById("ohmInput").addEventListener("input", evaluateK1);
+  document.getElementById("megerInput").addEventListener("input", evaluateK1);
+  document.getElementById("rcdSelect").addEventListener("change", evaluateK1);
+  evaluateK1();
+
+  // Real 10 MB JPEG/PNG/PDF File Upload + Preview
+  const docFile = document.getElementById("docFile");
+  const docPreview = document.getElementById("docPreview");
+  const docSubmitBtn = document.getElementById("docSubmitBtn");
+  const docError = document.getElementById("docError");
+  const docSuccess = document.getElementById("docSuccess");
+  const dropzone = document.getElementById("docDropzone");
+
+  docFile.addEventListener("change", () => {
+    docError.classList.add("hidden");
+    docSuccess.classList.add("hidden");
+    dropzone.classList.remove("invalid", "valid");
+    const file = docFile.files && docFile.files[0];
+    if (!file) {
+      docSubmitBtn.disabled = true;
+      docSubmitBtn.textContent = "Belgeyi Yükle (Disabled: dosya seçilmedi)";
+      docPreview.textContent = "Önizleme burada görünecek.";
+      return;
+    }
+    const allowed = ["image/jpeg", "image/png", "application/pdf"];
+    if (!allowed.includes(file.type)) {
+      dropzone.classList.add("invalid");
+      docError.textContent = "Desteklenmeyen dosya türü. Yalnız JPEG, PNG veya PDF seçin.";
+      docError.classList.remove("hidden");
+      docSubmitBtn.disabled = true;
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      dropzone.classList.add("invalid");
+      docError.textContent = "Dosya boyutu 10 MB sınırını aşıyor.";
+      docError.classList.remove("hidden");
+      docSubmitBtn.disabled = true;
+      return;
+    }
+    dropzone.classList.add("valid");
+    docSubmitBtn.disabled = false;
+    docSubmitBtn.textContent = "Belgeyi Yükle (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
+    if (file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        docPreview.innerHTML = '<img src="' + ev.target.result + '" alt="Seçilen belge önizleme" style="max-width:100%;max-height:140px;border-radius:8px;border:1px solid var(--border);"><div style="font-size:11px;margin-top:4px;">' + file.name + '</div>';
+      };
+      reader.readAsDataURL(file);
+    } else {
+      docPreview.innerHTML = '<div style="padding:10px;border-radius:8px;background:var(--paper);border:1px solid var(--border);"><strong>PDF Seçildi:</strong> ' + file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)</div>';
+    }
+  });
+  docSubmitBtn.addEventListener("click", () => {
+    docSuccess.textContent = "Belge yüklendi ve admin onay kuyruğuna eklendi (beklemede).";
+    docSuccess.classList.remove("hidden");
+    showToast("OCI Private bucket simülasyonu: belge kaydedildi");
+  });
+
+  // Delete Account Dialog
+  const delDlg = document.getElementById("deleteDialog");
+  document.getElementById("btnOpenDeleteDialog").addEventListener("click", () => delDlg.classList.add("show"));
+  document.getElementById("btnCancelDelete").addEventListener("click", () => delDlg.classList.remove("show"));
+  document.getElementById("btnConfirmDelete").addEventListener("click", () => {
+    delDlg.classList.remove("show");
+    showToast("KVKK silme talebi kuyruğa alındı (simülasyon)");
+  });
+})();
+</script>
+</body>
+</html>

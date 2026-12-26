@@ -136,4 +136,11 @@ dependencies {
   implementation(libs.androidx.camerax.camera2)
   implementation(libs.androidx.camerax.lifecycle)
   implementation(libs.androidx.camerax.view)
+
+  // F3-B: Retrofit + OkHttp + kotlinx.serialization + WorkManager
+  implementation(libs.retrofit.core)
+  implementation(libs.retrofit.kotlinx.serialization)
+  implementation(libs.okhttp.core)
+  implementation(libs.kotlinx.serialization.json)
+  implementation(libs.androidx.work.runtime.ktx)
 }

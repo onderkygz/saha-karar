@@ -149,7 +149,7 @@ export function initPasswordReset() {
 
     try {
       showAuthLoading(true);
-      // API çağrısı yapılacak
+      await api.passwordResetRequest(email);
       showAuthSuccess('Şifre sıfırlama bağlantısı e-posta adresinize gönderildi.');
     } catch (error) {
       showAuthError('Hata: ' + error.message);

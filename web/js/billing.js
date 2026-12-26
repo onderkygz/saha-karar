@@ -98,14 +98,8 @@ export function initTrialCounter() {
   const counter = document.getElementById('trialCounter');
   if (!counter) return;
 
-  // Kullanıcı abonelik bilgisini API'den al
-  // Şimdilik statik gösterim
-  fetch('/api/v1/auth/me', {
-    headers: {
-      'Authorization': `Bearer ${tokenManager.getAccessToken()}`
-    }
-  })
-    .then(res => res.json())
+  // Kullanıcı abonelik bilgisini gerçek API'den al (api.me())
+  api.me()
     .then(user => {
       if (user.subscription_status === 'trial' && user.trial_ends_at) {
         const endDate = new Date(user.trial_ends_at);

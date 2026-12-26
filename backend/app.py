@@ -12,13 +12,14 @@ import threading
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from sqlalchemy.orm import Session
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
@@ -40,6 +41,7 @@ from nvidia_vision import (  # noqa: E402
     narrate_report_with_ai,
 )
 
+from auth.dependencies import require_role  # noqa: E402
 from auth.middleware import RateLimitMiddleware, init_rate_limiting  # noqa: E402
 from auth.router import router as auth_router  # noqa: E402
 from db.database import get_db  # noqa: E402
@@ -270,6 +272,99 @@ def create_session(req: CreateSessionRequest) -> Dict[str, Any]:
         "geofence_mode": GEOFENCE_MODE,
         "location_gate": geofence_result,
         "vision_contract_version": VISION_SCAN_CONTRACT["contract_version"],
+    }
+
+
+@app.get("/api/v1/sessions")
+def list_sessions(
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+) -> Dict[str, Any]:
+    """SQLite oturum kayıtlarını en yeni önce özet liste olarak döner."""
+    conn = _db()
+    try:
+        rows = conn.execute(
+            "SELECT id, created_at, updated_at, data_json FROM sessions ORDER BY updated_at DESC LIMIT ? OFFSET ?",
+            (limit, offset),
+        ).fetchall()
+        total = conn.execute("SELECT COUNT(*) FROM sessions").fetchone()[0]
+    finally:
+        conn.close()
+
+    items: List[Dict[str, Any]] = []
+    for row in rows:
+        try:
+            data = json.loads(row["data_json"])
+        except Exception:
+            data = {}
+        ctx = data.get("context") or {}
+        last_eval = data.get("last_evaluation") or {}
+        measurements = data.get("measurements") or {}
+        items.append(
+            {
+                "session_id": row["id"],
+                "address": ctx.get("address") or "",
+                "facility_class": ctx.get("facility_class") or "konut",
+                "user_role": data.get("user_role") or "alici",
+                "created_at": row["created_at"],
+                "updated_at": row["updated_at"],
+                "decision_code": last_eval.get("decision_code"),
+                "score": last_eval.get("score"),
+                "has_k1": any(v is not None and v != "" for v in measurements.values()),
+            }
+        )
+    return {"count": total, "sessions": items}
+
+
+@app.get("/api/v1/admin/users")
+def admin_list_users(
+    limit: int = Query(default=100, ge=1, le=500),
+    current_user=Depends(require_role(["admin"])),
+    db: Session = Depends(get_db),
+) -> Dict[str, Any]:
+    """Yalnız admin: PII-minimal kullanıcı listesi."""
+    from db.models import User as DbUser
+
+    users = db.query(DbUser).order_by(DbUser.id.desc()).limit(limit).all()
+    return {
+        "count": len(users),
+        "users": [
+            {
+                "id": u.id,
+                "email": u.email,
+                "role": u.role,
+                "is_active": u.is_active,
+                "is_verified": u.is_verified,
+                "created_at": u.created_at.isoformat() if u.created_at else None,
+            }
+            for u in users
+        ],
+    }
+
+
+@app.get("/api/v1/admin/audit-log")
+def admin_list_audit_log(
+    limit: int = Query(default=100, ge=1, le=500),
+    current_user=Depends(require_role(["admin"])),
+    db: Session = Depends(get_db),
+) -> Dict[str, Any]:
+    """Yalnız admin: son denetim kayıtları."""
+    from db.models import AuditLog
+
+    logs = db.query(AuditLog).order_by(AuditLog.id.desc()).limit(limit).all()
+    return {
+        "count": len(logs),
+        "entries": [
+            {
+                "id": e.id,
+                "user_id": e.user_id,
+                "action": e.action,
+                "target_table": e.target_table,
+                "target_id": e.target_id,
+                "created_at": e.created_at.isoformat() if e.created_at else None,
+            }
+            for e in logs
+        ],
     }
 
 

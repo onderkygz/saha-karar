@@ -1639,3 +1639,25 @@ html {
 .btn-danger:hover {
   background: #7a1d16;
 }
+
+/* ===== F2 Adım B: Konum kapısı + KARAR-5 + K1 eksik ===== */
+.gate-note { margin: 0.5rem 0; font-size: 0.85rem; min-height: 1.2em; }
+.gate-ok { color: var(--ok-ink); }
+.gate-danger { color: var(--danger-ink); }
+.gate-warn { color: var(--warn-ink); }
+
+.karar5-alert {
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border: 2px solid var(--danger-ink);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.k1-missing {
+  color: var(--warn-ink);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}

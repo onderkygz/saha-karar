@@ -3,9 +3,19 @@
  * Tüm API çağrılar için merkezi modül.
  */
 
-const API_BASE = window.location.protocol.startsWith('http') && window.location.port !== '8080'
-  ? window.location.origin
-  : 'https://api.92-6-72-58.sslip.io';
+const API_BASE = (() => {
+  const { protocol, hostname, port, origin } = window.location;
+  if (hostname.startsWith('app.')) {
+    return `${protocol}//api.${hostname.slice(4)}`;
+  }
+  if (protocol.startsWith('http') && (hostname === 'localhost' || hostname === '127.0.0.1') && port !== '8080' && port !== '8081') {
+    return 'https://api.92-6-72-58.sslip.io';
+  }
+  if (protocol.startsWith('http') && port !== '8080') {
+    return origin;
+  }
+  return 'https://api.92-6-72-58.sslip.io';
+})();
 
 /**
  * Token yönetimi
@@ -108,16 +118,39 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ email, password })
     });
-    if (res.ok) {
-      const data = await res.json();
+    const data = await res.json();
+    if (res.ok && data.access_token) {
       tokenManager.setTokens(data.access_token, data.refresh_token);
     }
-    return { ok: res.ok, data: await res.json() };
+    return { ok: res.ok, data };
+  },
+
+  async me() {
+    const res = await request('/api/v1/auth/me');
+    const data = await res.json();
+    return { ok: res.ok, status: res.status, data };
   },
 
   async logout() {
     tokenManager.clear();
     window.location.href = '/login.html';
+  },
+
+  // Şifre sıfırlama (F2 Adım B)
+  async passwordResetRequest(email) {
+    const res = await request('/api/v1/auth/password-reset/request', {
+      method: 'POST',
+      body: JSON.stringify({ email })
+    });
+    return res.json();
+  },
+
+  async passwordResetConfirm(token, newPassword) {
+    const res = await request('/api/v1/auth/password-reset/confirm', {
+      method: 'POST',
+      body: JSON.stringify({ token, new_password: newPassword })
+    });
+    return res.json();
   },
 
   // 2FA
@@ -146,6 +179,28 @@ export const api = {
   async getSession(sessionId) {
     const res = await request(`/api/v1/sessions/${sessionId}`);
     return res.json();
+  },
+
+  // Geocoding + konum kapısı (F2 Adım B)
+  async geocode(address) {
+    const res = await request(`/api/v1/geocode/lookup?address=${encodeURIComponent(address)}`);
+    if (!res.ok) throw new Error((await res.json()).detail || 'Geocoding başarısız');
+    return res.json();
+  },
+
+  async verifyLocation(sessionId, lat, lon, accuracy) {
+    const res = await request(`/api/v1/sessions/${sessionId}/location`, {
+      method: 'POST',
+      body: JSON.stringify({ gps_lat: lat, gps_lon: lon, gps_accuracy_m: accuracy })
+    });
+    return res.json();
+  },
+
+  async listSessions(limit = 50, offset = 0) {
+    const params = new URLSearchParams({ limit: String(limit), offset: String(offset) });
+    const res = await request(`/api/v1/sessions?${params}`);
+    const data = await res.json();
+    return { ok: res.ok, status: res.status, data };
   },
 
   async uploadPhoto(sessionId, file, photoType) {
@@ -220,7 +275,18 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ session_id: sessionId, decision, gerekce })
     });
-    return res.json();
+    return { ok: res.ok, status: res.status, data: await res.json() };
+  },
+
+  // Admin
+  async getAdminUsers(limit = 100) {
+    const res = await request(`/api/v1/admin/users?limit=${limit}`);
+    return { ok: res.ok, status: res.status, data: await res.json() };
+  },
+
+  async getAdminAuditLog(limit = 100) {
+    const res = await request(`/api/v1/admin/audit-log?limit=${limit}`);
+    return { ok: res.ok, status: res.status, data: await res.json() };
   }
 };
 

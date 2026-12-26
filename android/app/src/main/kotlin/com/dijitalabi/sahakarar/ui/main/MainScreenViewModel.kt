@@ -1,10 +1,13 @@
 package com.dijitalabi.sahakarar.ui.main
 
+import android.content.Context
 import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.dijitalabi.sahakarar.data.EvaluationSummary
 import com.dijitalabi.sahakarar.data.OracleRepository
+import com.dijitalabi.sahakarar.di.AppContainer
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -51,6 +54,18 @@ class MainScreenViewModel(
 
     init {
         refreshHealth()
+    }
+
+    companion object {
+        /** F3-C madde 1: AppContainer'dan gerçek OracleRepository enjekte eden fabrika. */
+        fun factory(context: Context): ViewModelProvider.Factory =
+            object : ViewModelProvider.Factory {
+                @Suppress("UNCHECKED_CAST")
+                override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                    val container = AppContainer.getInstance(context)
+                    return MainScreenViewModel(container.repository) as T
+                }
+            }
     }
 
     fun refreshHealth() {

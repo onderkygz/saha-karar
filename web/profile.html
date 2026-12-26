@@ -67,7 +67,7 @@
 
   <script type="module">
     import { requireAuth, initLogout } from './js/auth.js';
-    import { tokenManager } from './js/api.js';
+    import { api } from './js/api.js';
 
     if (requireAuth()) {
       initLogout();
@@ -79,32 +79,47 @@
       const subContainer = document.getElementById('subscriptionInfo');
 
       try {
-        // TODO: GET /api/v1/auth/me endpoint'i eklenecek
-        // Şimdilik token'dan bilgi çıkar
+        const { ok, data } = await api.me();
+        if (!ok) {
+          throw new Error(data?.detail || 'Profil bilgileri alınamadı.');
+        }
+
+        const esc = (v) => String(v ?? '-').replace(/[<>]/g, '');
         infoContainer.innerHTML = `
           <div class="info-row">
-            <span class="info-label">Durum:</span>
-            <span class="info-value">Oturum aktif</span>
+            <span class="info-label">E-posta:</span>
+            <span class="info-value">${esc(data.email)}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Token:</span>
-            <span class="info-value mono">${tokenManager.getAccessToken()?.substring(0, 20) || '-'}...</span>
+            <span class="info-label">Rol:</span>
+            <span class="info-value">${esc(data.role)}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">2FA Durumu:</span>
+            <span class="info-value">${data.is_2fa_enabled ? 'Etkin' : 'Kapalı'}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Mesleki Belge:</span>
+            <span class="info-value">${esc(data.document_status)}</span>
           </div>
         `;
 
+        const trialEnd = data.trial_ends_at ? new Date(data.trial_ends_at).toLocaleDateString('tr-TR') : null;
         subContainer.innerHTML = `
           <div class="info-row">
             <span class="info-label">Paket:</span>
-            <span class="info-value">Alıcı Deneme</span>
+            <span class="info-value">${esc(data.plan_code || 'alici_deneme')}</span>
           </div>
           <div class="info-row">
             <span class="info-label">Durum:</span>
-            <span class="info-value status-trial">Deneme</span>
+            <span class="info-value status-trial">${esc(data.subscription_status)}</span>
           </div>
+          ${trialEnd ? `<div class="info-row"><span class="info-label">Deneme Bitiş:</span><span class="info-value">${trialEnd}</span></div>` : ''}
           <a href="/pricing.html" class="btn btn-primary btn-sm">Paketi Yükselt</a>
         `;
       } catch (error) {
         infoContainer.innerHTML = `<p class="error-state">Profil yüklenemedi: ${error.message}</p>`;
+        subContainer.innerHTML = `<p class="error-state">Abonelik bilgisi alınamadı.</p>`;
       }
     }
   </script>
