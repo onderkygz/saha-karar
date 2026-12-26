@@ -325,3 +325,37 @@ Nihai Web hedefi: **Akıllı Saha (02)** (karar.md'de açıkça yazılı). Neden
 - `AuthViewModel.login` başarı mesajı `successMessage`'e taşındı (test tutarlılığı).
 - Bozuk Android intermediate (`ic_launcher_background N.xml`, `BuildConfig N.java`) Desktop/iCloud sync kaynaklı; her derleme öncesi `:app:clean` ile çözüldü (kullanıcı kuralı: `rm -rf` yok).
 - A4'te yüksek bağamlı kartlar (`SessionCard`, `K1Card`, `ReportCard`, `PhotoCard`) bilinçli olarak `MainScreen`'de bırakıldı (güvenli yol).
+
+## 17. Canlı Oracle Deploy + HTTPS Doğrulama (2026-12-26, beşinci oturum)
+
+### 17.1. Keşif + Yedek + Geri Alma
+| Madde | Durum | Kanıt |
+|-------|-------|-------|
+| Servis/dizin doğrulama (8080 eski servise dokunulmadı) | ✅ | `saha-karar.service` (8080) + `saha-karar-new.service` (8081) ayrı |
+| Yedek `/tmp/deploy_backup_20261226_125424/` | ✅ | backend/engine/web kodu + data + `saha_karar_pg.sql` |
+| Tek komutluk geri alma | ✅ | `BK=$(cat /tmp/last_deploy_backup_path) && sudo rsync -a --delete "$BK/backend_code/" /opt/saha-karar-new/backend/ && ... && sudo systemctl restart saha-karar-new.service` |
+
+### 17.2. Korumalı Senkronizasyon
+| Madde | Durum | Kanıt |
+|-------|-------|-------|
+| rsync backend/engine/web -> /opt/saha-karar-new | ✅ | `.env`/`.venv`/`data`/`storage`/`*.db`/`__pycache__`/`node_modules` exclude ile korundu |
+| `.venv` korundu | ✅ | uvicorn mevcut |
+| `OCI_ENABLED=true` korundu | ✅ | grep doğrulandı (anahtar yazdırılmadı) |
+| `GEOFENCE_MODE=strict` | ✅ | test_bypass->strict çekildi (production güvenli kural) |
+| `pip install -r requirements.txt` kontrolü | ✅ | OK |
+
+### 17.3. Servis Restart + Canlı HTTPS (traceability)
+| Uç | Beklenen | Gerçekleşen | Durum |
+|----|----------|-------------|-------|
+| `systemctl is-active saha-karar-new` | active | active | ✅ |
+| journalctl son 30 hata | yok | yok | ✅ |
+| `GET /health` | 200 | 200 (`geofence_mode:strict`) | ✅ |
+| `GET /api/v1/sessions` | 200 | 200 | ✅ |
+| `GET /api/v1/auth/me` | 401/403 | 401 | ✅ |
+| `GET app/` | 200 | 200 | ✅ |
+| `GET app/review.html` | 200 | 200 | ✅ |
+| 5xx | yok | yok | ✅ |
+
+### 17.4. Not
+- Eski `saha-karar.service` (8080) çalışır durumda bırakıldı; geçiş kararı kullanıcıda.
+- DURUM.md bu bölümü için commit/push ayrı onay bekler.
