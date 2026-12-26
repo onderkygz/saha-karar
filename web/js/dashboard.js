@@ -12,8 +12,52 @@ import { requireAuth } from './auth.js';
 export function initDashboard() {
   if (!requireAuth()) return;
 
+  initRoleNav();
   loadSessionHistory();
   initNewInspectionWizard();
+}
+
+/**
+ * F-A2: Rol, belge ve abonelik bazlı navigasyon görünürlüğü.
+ * Hakem Kuyruğu yalnız onaylı eksper/admin; Admin yalnız admin;
+ * subscription expired ise Yeni Ekspertiz kilitli + Paket Yükselt görünür.
+ */
+async function initRoleNav() {
+  try {
+    const { ok, data: me } = await api.me();
+    if (!ok || !me) return;
+    const role = me.role;
+    const docStatus = me.document_status;
+    const subStatus = me.subscription_status;
+
+    const review = document.getElementById('actionReview');
+    const admin = document.getElementById('actionAdmin');
+    const upgrade = document.getElementById('actionUpgrade');
+    const newInsp = document.getElementById('actionNewInspection');
+    const notice = document.getElementById('expiredNotice');
+
+    // Hakem Kuyruğu: onaylı eksper veya admin
+    if (review) {
+      const showReview = (role === 'eksper' && docStatus === 'approved') || role === 'admin';
+      review.classList.toggle('hidden', !showReview);
+    }
+    // Admin Panel: yalnız admin
+    if (admin) {
+      admin.classList.toggle('hidden', role !== 'admin');
+    }
+    // Abonelik expired: Yeni Ekspertiz kilitli, Paket Yükselt + uyarı görünür
+    if (subStatus === 'expired') {
+      if (newInsp) {
+        newInsp.classList.add('locked');
+        newInsp.setAttribute('aria-disabled', 'true');
+        newInsp.addEventListener('click', (e) => { e.preventDefault(); }, { capture: true });
+      }
+      if (upgrade) upgrade.classList.remove('hidden');
+      if (notice) notice.classList.remove('hidden');
+    }
+  } catch (e) {
+    // Rol alınamazsa varsayılan: yalnız temel kartlar görünür (güvenli tarafta kal)
+  }
 }
 
 /**
@@ -55,7 +99,7 @@ async function loadSessionHistory() {
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="status-pill">${decision}</span>
-            <a class="btn btn-outline btn-sm" href="/report.html?session_id=${encodeURIComponent(s.session_id)}">Rapor</a>
+            <a class="btn btn-outline btn-sm" href="/report.html?session=${encodeURIComponent(s.session_id)}">Rapor</a>
           </div>
         </div>
       `;

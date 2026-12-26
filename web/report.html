@@ -50,7 +50,8 @@
 
     if (requireAuth()) {
       const params = new URLSearchParams(window.location.search);
-      const sessionId = params.get('session');
+      // F-A1: kanonik 'session' + geriye dönük uyumluluk 'session_id'
+      const sessionId = params.get('session') || params.get('session_id');
       const container = document.getElementById('reportContent');
 
       if (!sessionId) {

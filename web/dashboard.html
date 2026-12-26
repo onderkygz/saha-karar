@@ -44,27 +44,36 @@
     <section class="quick-actions">
       <h2>Hızlı İşlemler</h2>
       <div class="action-grid">
-        <a href="/new-inspection.html" class="action-card">
-          <span class="action-icon">📷</span>
+        <a href="/new-inspection.html" id="actionNewInspection" class="action-card">
+          <span class="action-icon" aria-hidden="true">EK</span>
           <span>Yeni Ekspertiz</span>
         </a>
         <a href="/documents.html" class="action-card">
-          <span class="action-icon">📄</span>
+          <span class="action-icon" aria-hidden="true">BL</span>
           <span>Belgelerim</span>
         </a>
-        <a href="/review.html" class="action-card">
-          <span class="action-icon">⚖️</span>
+        <a href="/review.html" id="actionReview" class="action-card hidden">
+          <span class="action-icon" aria-hidden="true">HK</span>
           <span>Hakem Kuyruğu</span>
         </a>
+        <a href="/admin.html" id="actionAdmin" class="action-card hidden">
+          <span class="action-icon" aria-hidden="true">AD</span>
+          <span>Admin Panel</span>
+        </a>
+        <a href="/pricing.html" id="actionUpgrade" class="action-card hidden">
+          <span class="action-icon" aria-hidden="true">UP</span>
+          <span>Paket Yükselt</span>
+        </a>
         <a href="/profile.html" class="action-card">
-          <span class="action-icon">👤</span>
+          <span class="action-icon" aria-hidden="true">PR</span>
           <span>Profil</span>
         </a>
         <a href="/settings.html" class="action-card">
-          <span class="action-icon">⚙️</span>
+          <span class="action-icon" aria-hidden="true">AY</span>
           <span>Ayarlar</span>
         </a>
       </div>
+      <div id="expiredNotice" class="alert hidden" role="status">Aboneliğinizin süresi doldu. Geçmiş raporlarınıza erişebilirsiniz; yeni ekspertiz için paket yükseltin.</div>
     </section>
   </main>
 

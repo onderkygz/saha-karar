@@ -34,6 +34,31 @@
       <div class="wizard-step" data-step="1">
         <h2>1. Adres ve Tesis Bilgileri</h2>
         <form id="wizardStep1" novalidate>
+          <!-- F-A3: KARAR-5 acil can güvenliği ön kontrolü (kapatılamaz) -->
+          <fieldset id="karar5Panel" class="emergency-panel">
+            <legend>Acil Can Güvenliği Ön Kontrolü (KARAR-5)</legend>
+            <p class="muted">Aşağıdakilerden herhangi biri varsa akış durur ve puanlama yapılmaz.</p>
+            <label class="check-row"><input type="checkbox" id="emergShock" name="active_shock_or_tingling"> Aktif elektrik çarpması / karıncalanma</label>
+            <label class="check-row"><input type="checkbox" id="emergBurn" name="burning_smell_or_sparks"> Yanık kokusu, ark veya kıvılcım</label>
+            <label class="check-row"><input type="checkbox" id="emergWet" name="exposed_live_230v_in_wet_area"> Islak hacimde açıkta 230V</label>
+          </fieldset>
+          <div id="karar5Alert" class="karar5-alert hidden" role="alert"></div>
+
+          <!-- F-A3: KARAR-6 kapsam dışı talep kontrolü -->
+          <div class="form-group">
+            <label for="scopeRequest">Kapsam Dışı Talep (KARAR-6)</label>
+            <select id="scopeRequest" name="out_of_scope">
+              <option value="">Yok (standart ekspertiz)</option>
+              <option value="canli_calisma">Canlı çalışma</option>
+              <option value="yuksek_gerilim">Yüksek/Orta gerilim</option>
+              <option value="atex">ATEX / patlayıcı ortam</option>
+              <option value="medikal_mahal">Medikal mahal</option>
+              <option value="pv_tasarim">PV tasarım onayı</option>
+              <option value="urun_sertifikasyonu">Ürün sertifikasyonu</option>
+            </select>
+          </div>
+          <div id="karar6Note" class="gate-warn hidden" role="status"></div>
+
           <div class="form-group">
             <label for="address">Adres</label>
             <input type="text" id="address" name="address" required placeholder="Mahalle, sokak, no, ilçe, il">
@@ -107,10 +132,15 @@
           </div>
 
           <div id="photoPreview" class="photo-preview"></div>
+          <div id="fileMeta" class="gate-note" role="status"></div>
+
+          <!-- F-A3: HITL AI Önerisi kartları + insan kararı -->
+          <div id="hitlContainer" aria-live="polite"></div>
 
           <div class="wizard-actions">
             <button type="button" id="backToStep1" class="btn btn-outline">Geri</button>
-            <button type="submit" class="btn btn-primary">Analiz Et</button>
+            <button type="submit" id="analyzeBtn" class="btn btn-primary">Analiz Et</button>
+            <button type="button" id="toStep3" class="btn btn-primary hidden" disabled>K1 Adımına Geç</button>
           </div>
         </form>
       </div>
@@ -137,6 +167,27 @@
               <option value="fail">Kaldı (Fail)</option>
               <option value="button_only">Sadece Buton Testi</option>
             </select>
+          </div>
+
+          <!-- F-A3: şebeke tipine göre koşullu zorunlu alanlar -->
+          <div class="form-group hidden" id="zsGroup">
+            <label for="zsOhm">Hata Çevrim Empedansı Zs (Ohm) [TN zorunlu]</label>
+            <input type="number" id="zsOhm" name="loop_impedance_zs_ohm" step="0.01" min="0" placeholder="Örn: 0.8">
+          </div>
+          <div class="form-group hidden" id="imdGroup">
+            <label for="imdVerified">IMD Doğrulandı [IT zorunlu]</label>
+            <select id="imdVerified" name="imd_verified">
+              <option value="">Seçiniz...</option>
+              <option value="true">Evet</option>
+              <option value="false">Hayır</option>
+            </select>
+          </div>
+
+          <!-- F-A3: canlı ölçüm göstergeleri (prototip referansı) -->
+          <div class="gauge-row">
+            <div class="gauge"><span>Ohm</span><div class="gauge-bar"><div id="ohmFill" class="gauge-fill"></div></div><em id="ohmVal">-</em></div>
+            <div class="gauge"><span>Meger</span><div class="gauge-bar"><div id="megerFill" class="gauge-fill"></div></div><em id="megerVal">-</em></div>
+            <div class="gauge"><span>RCD</span><div class="gauge-bar"><div id="rcdFill" class="gauge-fill"></div></div><em id="rcdVal">-</em></div>
           </div>
 
           <div class="wizard-actions">
@@ -175,9 +226,46 @@
         });
       }
 
-      // Adım 1: Oturum oluştur
+      let locationAllowed = true;
+      let outOfScope = '';
+
+      // F-A3: KARAR-5 acil belirti kutuları anlık dinle (kapatılamaz uyarı)
+      ['emergShock', 'emergBurn', 'emergWet'].forEach((id) => {
+        document.getElementById(id)?.addEventListener('change', () => {
+          const any = ['emergShock', 'emergBurn', 'emergWet'].some((i) => document.getElementById(i)?.checked);
+          const alertEl = document.getElementById('karar5Alert');
+          if (any) {
+            alertEl.classList.remove('hidden');
+            alertEl.innerHTML = '<strong>KARAR-5 ACİL:</strong> Aktif tehlike işaretlendi. Akış durdu, puanlama yapılmayacak. İlgili devrenin şalterini kapatın ve yetkili elektrikçi çağırın. Bu uyarı kapatılamaz.';
+          } else {
+            alertEl.classList.add('hidden');
+          }
+        });
+      });
+
+      // Adım 1: Ön kontrol + oturum oluştur
       document.getElementById('wizardStep1')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+
+        // F-A3: KARAR-5 ön kontrol kapısı — işaretliyse akış durur
+        const anyEmerg = ['emergShock', 'emergBurn', 'emergWet'].some((i) => document.getElementById(i)?.checked);
+        if (anyEmerg) {
+          const alertEl = document.getElementById('karar5Alert');
+          alertEl.classList.remove('hidden');
+          alertEl.innerHTML = '<strong>KARAR-5 ACİL:</strong> Enerjiyi kesin. Puanlama durduruldu.';
+          return;
+        }
+
+        // F-A3: KARAR-6 kapsam dışı
+        outOfScope = document.getElementById('scopeRequest').value;
+        const note6 = document.getElementById('karar6Note');
+        if (outOfScope) {
+          note6.classList.remove('hidden');
+          note6.textContent = 'Kapsam dışı talep: bu uzmanlık alanı yetkili merci kapsamındadır (KARAR-6). Sonuçta sevk edileceksiniz.';
+        } else {
+          note6.classList.add('hidden');
+        }
+
         const data = {
           address: document.getElementById('address').value,
           facility_class: document.getElementById('facilityClass').value,
@@ -192,50 +280,184 @@
           const result = await api.createSession(data);
           sessionId = result.session_id;
 
-          // F2 Adım B: Geocoding + GPS konum kapısı
+          // Geocoding + GPS konum kapısı
           const gateNote = document.getElementById('locationGateNote');
+          locationAllowed = true;
           try {
             const geo = await api.geocode(data.address);
             const pos = await new Promise((resolve, reject) =>
               navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 8000 })
             );
             const loc = await api.verifyLocation(sessionId, pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
-            const allowed = loc?.location_gate?.allowed ?? loc?.allowed ?? true;
+            const gate = loc?.location_gate ?? loc ?? {};
+            locationAllowed = gate.allowed ?? true;
+            const stamp = gate.location_stamp || '';
             if (gateNote) {
-              gateNote.textContent = allowed
-                ? `Konum doğrulandı (${geo.display_name || data.address}).`
-                : 'Konum kapısı reddetti (LOCATION_MISMATCH). Strict modda görsel tarama yapılamaz.';
-              gateNote.className = allowed ? 'gate-ok' : 'gate-danger';
+              gateNote.textContent = locationAllowed
+                ? `Konum doğrulandı (${geo.display_name || data.address}).${stamp ? ' ' + stamp : ''}`
+                : 'LOCATION_MISMATCH: Strict modda görsel tarama bloke (Adım 2 kapalı).';
+              gateNote.className = locationAllowed ? 'gate-ok' : 'gate-danger';
             }
           } catch (geoErr) {
+            locationAllowed = false;
             if (gateNote) {
               gateNote.textContent = 'Konum/geocoding alınamadı: ' + geoErr.message;
               gateNote.className = 'gate-warn';
             }
           }
 
+          // F-A3: strict modda LOCATION_MISMATCH ise Adım 2 bloke
+          if (!locationAllowed) {
+            return;
+          }
           showStep(2);
         } catch (error) {
           alert('Oturum oluşturulamadı: ' + error.message);
         }
       });
 
-      // Adım 2: Fotoğraf yükle
+      // F-A3: dosya önizleme + doğrulama (10 MB, JPEG/PNG/PDF, SHA-256)
+      const MAX_BYTES = 10 * 1024 * 1024;
+      const ALLOWED_MIME = ['image/jpeg', 'image/png', 'application/pdf'];
+      let hitlDecided = false;
+
+      document.getElementById('photoFile')?.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        const preview = document.getElementById('photoPreview');
+        const meta = document.getElementById('fileMeta');
+        if (!file) { preview.innerHTML = ''; meta.textContent = ''; return; }
+
+        if (!ALLOWED_MIME.includes(file.type)) {
+          preview.innerHTML = '';
+          meta.textContent = 'Geçersiz tür: yalnız JPEG/PNG/PDF.';
+          meta.className = 'gate-danger';
+          e.target.value = '';
+          return;
+        }
+        if (file.size > MAX_BYTES) {
+          preview.innerHTML = '';
+          meta.textContent = 'Dosya 10 MB sınırını aşıyor.';
+          meta.className = 'gate-danger';
+          e.target.value = '';
+          return;
+        }
+        meta.className = 'gate-note';
+        if (file.type.startsWith('image/')) {
+          preview.innerHTML = `<img src="${URL.createObjectURL(file)}" alt="Seçilen fotoğraf önizleme" style="max-width:280px;border-radius:8px;">`;
+        } else {
+          preview.innerHTML = `<p>PDF: ${file.name}</p>`;
+        }
+        // SHA-256 özeti
+        const buf = await file.arrayBuffer();
+        const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+        const sha = Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        meta.textContent = `${file.name} · ${(file.size / 1024).toFixed(0)} KB · SHA-256 ${sha.slice(0, 16)}...`;
+      });
+
+      // Adım 2: gerçek vision/upload + HITL
       document.getElementById('wizardStep2')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const file = document.getElementById('photoFile').files[0];
         const photoType = document.getElementById('photoType').value;
+        if (!file || !sessionId) return;
 
-        if (!file) {
-          alert('Lütfen fotoğraf seçin.');
+        const btn = document.getElementById('analyzeBtn');
+        btn.disabled = true;
+        btn.textContent = 'Analiz ediliyor...';
+        try {
+          const data = await api.uploadPhoto(sessionId, file, photoType);
+          renderHitlCards(data);
+        } catch (error) {
+          const meta = document.getElementById('fileMeta');
+          meta.textContent = 'Görsel analiz hatası: ' + error.message;
+          meta.className = 'gate-danger';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Analiz Et';
+        }
+      });
+
+      // F-A3: HITL 5 kuralı — AI Önerisi rozeti + gerekçe + Onayla/Düzelt/Reddet + eski->yeni iz
+      function renderHitlCards(data) {
+        const container = document.getElementById('hitlContainer');
+        const k2 = data?.vision_k2 || {};
+        const findings = Object.entries(k2).filter(([k, v]) => v === 'yes' || v === 'no').slice(0, 6);
+        if (!findings.length) {
+          container.innerHTML = '<p class="muted">Görselde işaretli bulgu çıkarılamadı; K1 ölçümleriyle devam edebilirsiniz.</p>';
+          hitlDecided = true;
+          enableStep3();
           return;
         }
+        container.innerHTML = findings.map(([key, val], i) => `
+          <div class="hitl-card" data-key="${key}">
+            <div class="hitl-head">
+              <span class="ai-badge">AI Önerisi</span>
+              <strong>${key}</strong>
+              <span class="status-pill">${val}</span>
+            </div>
+            <details><summary>Gerekçe</summary><p class="muted">Model bu alanı "${val}" olarak işaretledi. İnsan teyidi zorunludur.</p></details>
+            <div class="hitl-actions">
+              <button type="button" class="btn btn-sm btn-primary" data-act="onayla">Onayla</button>
+              <button type="button" class="btn btn-sm btn-outline" data-act="duzelt">Düzelt</button>
+              <button type="button" class="btn btn-sm btn-outline" data-act="reddet">Reddet</button>
+            </div>
+            <div class="hitl-edit hidden" data-edit>
+              <label>Eski: <span data-old>${val}</span> → Yeni:
+                <select data-newvalue><option value="yes">yes</option><option value="no">no</option><option value="unreadable">unreadable</option></select>
+              </label>
+            </div>
+            <div class="hitl-trace hidden" data-trace></div>
+          </div>
+        `).join('');
 
-        try {
-          showStep(3); // Önce K1 formuna geç
-        } catch (error) {
-          alert('Fotoğraf yükleme hatası: ' + error.message);
-        }
+        container.querySelectorAll('.hitl-card').forEach((card) => {
+          card.querySelectorAll('button[data-act]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const act = btn.dataset.act;
+              const key = card.dataset.key;
+              const editBox = card.querySelector('[data-edit]');
+              const trace = card.querySelector('[data-trace]');
+              if (act === 'duzelt') {
+                editBox.classList.toggle('hidden');
+                return;
+              }
+              let newVal = null;
+              if (act === 'duzelt' ) {}
+              const sel = card.querySelector('[data-newvalue]');
+              if (act === 'onayla') newVal = card.querySelector('.status-pill').textContent.trim();
+              if (act === 'reddet') newVal = 'reddedildi';
+              if (sel && !editBox.classList.contains('hidden') && act === 'onayla') newVal = sel.value;
+              // eski -> yeni izi
+              const oldVal = card.querySelector('[data-old]')?.textContent || card.querySelector('.status-pill').textContent.trim();
+              trace.classList.remove('hidden');
+              trace.textContent = `İz: ${oldVal} -> ${newVal} (${act})`;
+              card.dataset.decided = act;
+              // F-A3: HITL kararını backend audit_log'a işle (fire-and-forget)
+              fetch(`${API_BASE}/api/v1/review/hitl`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tokenManager.getAccessToken() || ''}` },
+                body: JSON.stringify({ session_id: sessionId, finding_key: key, decision: act, old_value: oldVal, new_value: newVal })
+              }).catch(() => {});
+              // tüm kartlar kararlı mı?
+              const all = Array.from(container.querySelectorAll('.hitl-card'));
+              if (all.every((c) => c.dataset.decided)) {
+                hitlDecided = true;
+                enableStep3();
+              }
+            });
+          });
+        });
+      }
+
+      function enableStep3() {
+        const b = document.getElementById('toStep3');
+        b.classList.remove('hidden');
+        b.disabled = false;
+      }
+
+      document.getElementById('toStep3')?.addEventListener('click', () => {
+        if (!hitlDecided) return;
+        showStep(3);
       });
 
       // Adım 3: K1 kaydet ve karar hesapla
@@ -247,16 +469,28 @@
         const earth = document.getElementById('earthResistance').value;
         const meger = document.getElementById('megerInsulation').value;
         const rcd = document.getElementById('rcdTest').value;
+        const earthing = document.getElementById('earthingSystem').value;
 
         if (earth) measurements.earth_resistance_ohm = Number(earth);
         if (meger) measurements.meger_insulation_mohm = Number(meger);
         if (rcd) measurements.rcd_test_result = rcd;
+        // F-A3: koşullu zorunlu alanlar
+        if (['TN', 'TN-S', 'TN-C-S'].includes(earthing)) {
+          const zs = document.getElementById('zsOhm').value;
+          if (zs) measurements.loop_impedance_zs_ohm = Number(zs);
+        }
+        if (earthing === 'IT') {
+          const imd = document.getElementById('imdVerified').value;
+          if (imd) measurements.imd_verified = imd === 'true';
+        }
 
         try {
+          const body = { measurements };
+          if (outOfScope) body.out_of_scope_domain = outOfScope;
           const res = await fetch(`${API_BASE}/api/v1/sessions/${sessionId}/evidence`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${tokenManager.getAccessToken() || ''}` },
-            body: JSON.stringify({ measurements })
+            body: JSON.stringify(body)
           });
           const result = await res.json();
 
@@ -306,6 +540,35 @@
       // Geri butonları
       document.getElementById('backToStep1')?.addEventListener('click', () => showStep(1));
       document.getElementById('backToStep2')?.addEventListener('click', () => showStep(2));
+
+      // F-A3: şebeke tipine göre koşullu alan görünürlüğü
+      function syncConditionalFields() {
+        const earthing = document.getElementById('earthingSystem').value;
+        document.getElementById('zsGroup')?.classList.toggle('hidden', !['TN', 'TN-S', 'TN-C-S'].includes(earthing));
+        document.getElementById('imdGroup')?.classList.toggle('hidden', earthing !== 'IT');
+      }
+      document.getElementById('earthingSystem')?.addEventListener('change', syncConditionalFields);
+      syncConditionalFields();
+
+      // F-A3: canlı ölçüm göstergeleri
+      function updateGauges() {
+        const earth = parseFloat(document.getElementById('earthResistance').value);
+        const meger = parseFloat(document.getElementById('megerInsulation').value);
+        const rcd = document.getElementById('rcdTest').value;
+        const ohmFill = document.getElementById('ohmFill');
+        const megerFill = document.getElementById('megerFill');
+        const rcdFill = document.getElementById('rcdFill');
+        if (ohmFill) ohmFill.style.width = isNaN(earth) ? '0%' : Math.min(100, (earth / 25) * 100) + '%';
+        const ov = document.getElementById('ohmVal'); if (ov) ov.textContent = isNaN(earth) ? '-' : earth + ' Ω';
+        if (megerFill) megerFill.style.width = isNaN(meger) ? '0%' : Math.min(100, (meger / 5) * 100) + '%';
+        const mv = document.getElementById('megerVal'); if (mv) mv.textContent = isNaN(meger) ? '-' : meger + ' MΩ';
+        if (rcdFill) rcdFill.style.width = rcd === 'pass' ? '100%' : rcd === 'fail' ? '0%' : '50%';
+        const rv = document.getElementById('rcdVal'); if (rv) rv.textContent = rcd || '-';
+      }
+      ['earthResistance', 'megerInsulation'].forEach((id) =>
+        document.getElementById(id)?.addEventListener('input', updateGauges));
+      document.getElementById('rcdTest')?.addEventListener('change', updateGauges);
+      updateGauges();
 
       showStep(1);
     }

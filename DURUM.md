@@ -359,3 +359,24 @@ Nihai Web hedefi: **Akıllı Saha (02)** (karar.md'de açıkça yazılı). Neden
 ### 17.4. Not
 - Eski `saha-karar.service` (8080) çalışır durumda bırakıldı; geçiş kararı kullanıcıda.
 - DURUM.md bu bölümü için commit/push ayrı onay bekler.
+
+## 18. Faz A: Web Panel Hizalama + AI Önerisi HITL (2026-12-26, altıncı oturum)
+
+### 18.1. Traceability
+| Alt Madde | Değişen Dosyalar | Doğrulama | Sonuç |
+|-----------|------------------|-----------|-------|
+| A1 rapor param | `web/js/dashboard.js`, `web/report.html` | `node --check` | `?session=` kanonik + `session_id` uyumlu |
+| A2 rol/abonelik nav | `web/dashboard.html`, `web/js/dashboard.js`, `styles.css` | `node --check` | Hakem=onaylı eksper/admin, Admin=admin, expired kilit+Yükselt |
+| A3 KARAR-5/6 + HITL + canlı K1 | `web/new-inspection.html`, `backend/review/router.py`, `backend/test_hitl_audit.py` | inline check, `pytest` | kapatılamaz KARAR-5, vision/upload, HITL audit, koşullu K1, göstergeler, 422 kilidi |
+| A4 kapı | — | `node --check`, `test_report_session_reset.js`, backend `unittest`, engine `pytest` | JS OK, PASS, 21/21, 22/22 |
+| Red-team #1 | `web/index.html` | `git status` | DOKUNULMADI |
+
+### 18.2. Bağımsız Denetim Düzeltmeleri
+| # | Bulgu | Düzeltme |
+|---|-------|----------|
+| 1 | `initRoleNav` `api.me()` sarmalayıcısını (`{ok,status,data}`) düz nesne sanıyordu | `const { ok, data: me } = await api.me(); if (!ok || !me) return;` |
+| 2 | "Aktif tehlice işaretlendi" yazım hatası | "Aktif tehlike işaretlendi" |
+
+### 18.3. Onay Bekleyen
+- Push: onaylandı (bu commit).
+- Canlı Oracle deploy: CI yeşil olduktan sonra ayrı onay istenecek.

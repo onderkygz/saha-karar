@@ -23,6 +23,39 @@ class ReviewDecisionRequest(BaseModel):
     corrected_evaluation: Optional[Dict[str, Any]] = None
 
 
+class HitlDecisionRequest(BaseModel):
+    """F-A3: AI Önerisi (K2) insan kararı — HITL 5. kural audit_log kaydı."""
+    session_id: str
+    finding_key: str
+    decision: str  # "onayla" | "duzelt" | "reddet"
+    old_value: Optional[str] = None
+    new_value: Optional[str] = None
+
+
+@router.post("/hitl")
+def record_hitl_decision(
+    req: HitlDecisionRequest,
+    current_user: User = Depends(get_current_active_user),
+    db: Session = Depends(get_db),
+) -> Dict[str, Any]:
+    """HITL insan kararını audit_log'a yazar (eski->yeni izi ile)."""
+    if req.decision not in ("onayla", "duzelt", "reddet"):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Geçersiz HITL kararı.")
+
+    audit = AuditLog(
+        user_id=current_user.id,
+        action=f"hitl_{req.decision}",
+        target_table="sessions",
+        target_id=req.session_id,
+        old_values_json={"finding_key": req.finding_key, "old_value": req.old_value},
+        new_values_json={"decision": req.decision, "new_value": req.new_value},
+        created_at=datetime.now(timezone.utc),
+    )
+    db.add(audit)
+    db.commit()
+    return {"recorded": True, "session_id": req.session_id, "finding_key": req.finding_key}
+
+
 @router.get("/queue", dependencies=[Depends(require_role(["eksper"])), Depends(require_professional_document_approved)])
 def get_review_queue(
     db: Session = Depends(get_db),
