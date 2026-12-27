@@ -382,4 +382,31 @@ Nihai Web hedefi: **Akıllı Saha (02)** (karar.md'de açıkça yazılı). Neden
 | 6 | Abonelik `expired` olunca `KARAR-5` acil kontrolüne panelden erişim kapanıyordu | `#actionEmergency` (`/new-inspection.html?mode=emergency`) paywall dışında görünür + odak |
 
 ### 18.3. Onay Bekleyen
-- Push ve canlı Oracle deploy (`92.6.72.58`, `saha-karar-new.service`): 4 düzeltme doğrulandıktan sonra onay bekliyor.
+- Tamamlandı: `e6fc1bb` (CI `51980935714`, 4/4 yeşil) ve `350bb65` (CI `52100306653`, 4/4 yeşil) push edildi ve canlıya alındı.
+
+## 19. Canlı Oracle Deploy + Faz B Canlı Web E2E Doğrulaması (2026-12-27)
+
+### 19.1. Canlıda Yakalanan ve Çözülen 5 Üretim Sorunu
+| # | Sorun | Kök Neden | Çözüm / Kanıt |
+|---|-------|-----------|---------------|
+| 1 | Web dosyaları canlıda güncellenmiyordu | Önceki deploy dosyaları `/opt/saha-karar-new/web/web/` altına iç içe kopyalanmıştı | Yedeklenerek düzeltildi, `web/` doğru köke `rsync` edildi (`hitlContainer`, `actionEmergency`, `reviewQueue` doğrulandı) |
+| 2 | `OPTIONS` CORS preflight `HTTP 400` | Sunucu `.env` içinde `ALLOWED_ORIGINS` yoktu | `ALLOWED_ORIGINS=https://app.92-6-72-58.sslip.io,http://localhost:3000,http://localhost:8080` eklendi -> `OPTIONS HTTP/2 200` |
+| 3 | `register` 422'de yeşil başarı, `login` 422'de `[object Object]`, checkbox kırık sarma | `api.register()` `res.ok` döndürmüyordu; `auth.js` dizi `detail`'i formatlamıyordu | Commit `350bb65` (CI `52100306653` 4/4 yeşil) + Check 0 negatif test PASSED |
+| 4 | `register` / `login` `HTTP 500` | Sunucu `.env` içinde `DATABASE_URL` yoktu (`fe_sendauth: no password supplied`) | `saha_karar` PG rolüne CSPRNG şifre atandı, `.env`'ye `DATABASE_URL` eklendi -> `PG_CONNECT_OK` |
+| 5 | `register` `HTTP 500` "Varsayılan deneme planı tanımlı değil" | Canlı PostgreSQL `plans` tablosu boştu (0 satır) | 4 plan (`alici_deneme` 7g, `alici_bireysel`, `emlakci`, `eksper`) idempotent seed edildi (`INSERT 0 4`) |
+
+### 19.2. Faz B Canlı E2E Sonuçları (`https://app.92-6-72-58.sslip.io/`, 0 JS konsol hatası)
+| Kontrol | Sonuç | Kanıt |
+|---------|-------|-------|
+| Check 0: Negatif kayıt (`bad@invalid.test`) | PASS | Kırmızı `alert error`, okunabilir mesaj, temiz checkbox satırları |
+| Check 1: Kayıt (`e2e_qa_20261226@sahakarar.com`) | PASS | `POST /api/v1/auth/register` `201`, yeşil banner, `/login.html` yönlendirme |
+| Check 2: Giriş + Dashboard | PASS | `POST /api/v1/auth/login` `200`, `0` console error, `0` overflow, `#actionReview` ve `#actionAdmin` gizli |
+| Check 3: `/admin.html` (`alici` rolü) | PASS | `"Bu sayfa yalnız admin rolü içindir."` + `Yetkisiz erişim (403).` |
+| Check 4a: `KARAR-5` acil veto | PASS | `#karar5Alert` anında açıldı, submit Adım 1'de kaldı |
+| Check 4b: Adım 1 `strict` konum kapısı | Adım 2 kilitli | `GET /api/v1/geocode/lookup` `502` (Nominatim `403`, `USER_AGENT` `example.com`) |
+| Check 5: `?mode=emergency` | PASS | `#karar5Panel` aktif odak + kırmızı 2px çerçeve (`final_step_70.png`) |
+
+### 19.3. Açık Kalanlar (Sıradaki Adımlar)
+- `backend/geocoding/router.py` Nominatim `User-Agent` başlığı (`saha-karar@example.com` -> geçerli iletişim adresi env ile) ve fallback.
+- Küçük UI cilası: `dashboard.html` `"Çıkış"` buton kontrastı ve `new-inspection.html` üst boşluk (`padding-top`).
+- Faz C1: Android yerel Panel rotaları ve çevrimdışı durum rozetleri; Faz C2: imzalı APK + fiziksel cihaz/uçak modu; Faz C3: eski `8080` servisi kapatma; Faz D: `web/index.html` (en son).
