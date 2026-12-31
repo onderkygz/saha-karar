@@ -35,6 +35,28 @@
     <section class="dashboard-header">
       <h1>Ekspertiz Paneli</h1>
       <p>Oturumlarınızı yönetin, yeni ekspertiz başlatın.</p>
+      <div id="betaBanner" class="beta-banner hidden" role="status">
+        <span id="betaBannerText">30 Günlük Kontrollü Beta</span>
+        <button type="button" id="toggleFeedbackBtn" class="btn btn-outline btn-sm">Hata / Görüş Bildir</button>
+      </div>
+      <form id="feedbackForm" class="feedback-card hidden" novalidate>
+        <h3>Beta Geri Bildirimi</h3>
+        <div class="form-group">
+          <label for="feedbackCategory">Kategori</label>
+          <select id="feedbackCategory" name="category">
+            <option value="bug">Hata (Bug)</option>
+            <option value="ux">Kullanım / Arayüz</option>
+            <option value="accuracy">Ölçüm / AI Doğruluğu</option>
+            <option value="feature">Yeni Özellik Önerisi</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="feedbackMessage">Açıklama</label>
+          <textarea id="feedbackMessage" rows="3" required minlength="3" placeholder="Karşılaştığınız durumu kısaca yazın..."></textarea>
+        </div>
+        <div id="feedbackStatus" class="alert hidden" role="status"></div>
+        <button type="submit" id="feedbackSubmitBtn" class="btn btn-primary btn-sm">Gönder</button>
+      </form>
     </section>
 
     <section class="session-history" id="sessionHistory">

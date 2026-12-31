@@ -251,3 +251,39 @@ class Consent(Base):
     revoked_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
     user: Mapped["User"] = relationship(back_populates="consents")
+
+
+class TrainingSample(Base):
+    """KVKK rızalı ve anonimleştirilmiş eğitim görsel havuzu."""
+    __tablename__ = "training_samples"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    sample_uuid: Mapped[str] = mapped_column(String(36), unique=True, index=True, nullable=False)
+    source_photo_id: Mapped[Optional[int]] = mapped_column(ForeignKey("photos.id", ondelete="SET NULL"), nullable=True)
+    user_id: Mapped[Optional[int]] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True)
+    clean_object_key: Mapped[str] = mapped_column(String(512), nullable=False)
+    clean_sha256: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
+    phash: Mapped[str] = mapped_column(String(32), index=True, nullable=False)
+    photo_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    facility_class: Mapped[str] = mapped_column(String(32), nullable=False, default="konut")
+    earthing_system: Mapped[str] = mapped_column(String(32), nullable=False, default="TT")
+    tier: Mapped[str] = mapped_column(String(24), nullable=False, default="silver")  # gold | silver | quarantine
+    ground_truth_json: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    ai_prediction_json: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    hitl_diff_json: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    curator_user_id: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    dataset_version: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    status: Mapped[str] = mapped_column(String(24), nullable=False, default="candidate", index=True)  # candidate | approved | rejected | exported | revoked
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+class BetaFeedback(Base):
+    """30 günlük Beta programı kullanıcı geri bildirim ve hata kayıtları."""
+    __tablename__ = "beta_feedback"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[Optional[int]] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True, nullable=True)
+    category: Mapped[str] = mapped_column(String(32), nullable=False, default="bug")  # bug | ux | accuracy | feature
+    page: Mapped[str] = mapped_column(String(128), nullable=False, default="dashboard")
+    message: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)

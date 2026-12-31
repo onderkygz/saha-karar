@@ -92,6 +92,16 @@
       <div class="settings-list">
         <div class="setting-item">
           <div class="setting-info">
+            <span class="setting-label">Anonim AI Eğitim Katkısı (Opsiyonel)</span>
+            <span class="setting-desc">Yalnız EXIF/GPS ve kişisel veriden arındırılmış görsellerin model iyileştirmesinde kullanılmasına izin ver. Hizmeti kullanmak için zorunlu değildir; dilediğiniz an kapatabilirsiniz.</span>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="aiTrainingConsent" aria-label="Anonim AI Eğitim Katkısı">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
             <span class="setting-label">Verilerimi Dışa Aktar</span>
             <span class="setting-desc">Tüm verilerinizi JSON formatında indirin</span>
           </div>
@@ -135,7 +145,40 @@
       initSettings();
     }
 
-    function initSettings() {
+    async function initSettings() {
+      // Anonim AI Eğitim Katkısı rıza durumu (varsayılan: kapalı / opt-in)
+      const consentBox = document.getElementById('aiTrainingConsent');
+      if (consentBox) {
+        try {
+          const { ok, data } = await api.getConsents();
+          if (ok) {
+            consentBox.checked = Boolean(data?.ai_training_consent);
+          }
+        } catch (err) {
+          // Varsayılan kapalı kalır
+        }
+        consentBox.addEventListener('change', async () => {
+          consentBox.disabled = true;
+          try {
+            if (consentBox.checked) {
+              const { ok, data } = await api.grantConsent('ai_training_anonymized', '1.0');
+              if (!ok) throw new Error(data?.detail || 'Rıza kaydedilemedi.');
+              showSuccess('Anonim AI eğitim katkısı rızanız açıldı.');
+            } else {
+              const { ok, data } = await api.revokeConsent('ai_training_anonymized');
+              if (!ok) throw new Error(data?.detail || 'Rıza geri alınamadı.');
+              const n = data?.revoked_training_candidates ?? 0;
+              showSuccess(`Rızanız geri alındı. İptal edilen aday görsel: ${n}.`);
+            }
+          } catch (error) {
+            consentBox.checked = !consentBox.checked;
+            showError('Rıza güncelleme hatası: ' + error.message);
+          } finally {
+            consentBox.disabled = false;
+          }
+        });
+      }
+
       // Veri dışa aktarma
       document.getElementById('exportDataBtn')?.addEventListener('click', async () => {
         try {

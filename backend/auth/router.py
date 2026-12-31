@@ -21,6 +21,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import io
+import os
 import secrets
 from datetime import datetime, timedelta, timezone
 
@@ -41,6 +42,7 @@ from auth.security import (
 )
 from db.database import get_db
 from db.models import (
+    Consent,
     Plan,
     ProfessionalDocument,
     RegistrationToken,
@@ -92,7 +94,25 @@ async def register(
     if existing is not None:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Bu e-posta adresiyle kayıtlı bir hesap zaten var")
 
-    plan = db.query(Plan).filter(Plan.name == "alici_deneme").first()
+    beta_mode = os.getenv("BETA_MODE", "true").strip().lower() in {"1", "true", "yes"}
+    plan = None
+    if beta_mode:
+        beta_plan = db.query(Plan).filter(Plan.name == "beta_30g").first()
+        if beta_plan is not None:
+            beta_max = int(os.getenv("BETA_MAX_USERS", "50"))
+            active_beta_count = (
+                db.query(Subscription)
+                .filter(Subscription.plan_id == beta_plan.id, Subscription.status.in_(["trial", "active"]))
+                .count()
+            )
+            if active_beta_count >= beta_max:
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail=f"30 günlük Beta kontenjanı doldu ({beta_max}/{beta_max}).",
+                )
+            plan = beta_plan
+    if plan is None:
+        plan = db.query(Plan).filter(Plan.name == "alici_deneme").first()
     if plan is None:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Varsayılan deneme planı tanımlı değil")
 
@@ -225,6 +245,25 @@ async def get_me(
         .order_by(ProfessionalDocument.id.desc())
         .first()
     )
+    ai_training_consent = (
+        db.query(Consent)
+        .filter(
+            Consent.user_id == current_user.id,
+            Consent.consent_type == "ai_training_anonymized",
+            Consent.revoked_at.is_(None),
+        )
+        .first()
+        is not None
+    )
+    beta_days_left = None
+    if current_user.trial_ends_at is not None:
+        end_dt = current_user.trial_ends_at
+        if end_dt.tzinfo is None:
+            end_dt = end_dt.replace(tzinfo=timezone.utc)
+        delta_sec = (end_dt - datetime.now(timezone.utc)).total_seconds()
+        beta_days_left = max(0, int((delta_sec + 86399) // 86400)) if delta_sec > 0 else 0
+    beta_session_quota = 30 if plan_code == "beta_30g" else (3 if plan_code == "alici_deneme" else None)
+
     return {
         "id": current_user.id,
         "email": current_user.email,
@@ -235,6 +274,9 @@ async def get_me(
         "subscription_status": sub.status if sub is not None else "trial",
         "plan_code": plan_code,
         "trial_ends_at": current_user.trial_ends_at.isoformat() if current_user.trial_ends_at else None,
+        "beta_days_left": beta_days_left,
+        "beta_session_quota": beta_session_quota,
+        "ai_training_consent": ai_training_consent,
         "document_status": latest_doc.status if latest_doc is not None else "none",
     }
 

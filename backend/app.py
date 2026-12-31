@@ -51,6 +51,7 @@ from geocoding.router import router as geocoding_router  # noqa: E402
 from review.router import router as review_router  # noqa: E402
 from reporting.router import router as reporting_router  # noqa: E402
 from kvkk.router import router as kvkk_router  # noqa: E402
+from training.router import router as training_router  # noqa: E402
 
 GEOFENCE_MODE = os.getenv("GEOFENCE_MODE", "test_bypass").strip().lower()
 SQLITE_PATH = Path(os.getenv("SQLITE_PATH", str(BASE_DIR / "data" / "saha_karar.db")))
@@ -193,6 +194,7 @@ app.add_middleware(
 
 # Güvenlik başlıkları (F1 adım 7)
 from security.headers import SecurityHeadersMiddleware  # noqa: E402
+from security.output_guard import get_applicable_standards, validate_narrated_markdown  # noqa: E402
 app.add_middleware(SecurityHeadersMiddleware)
 
 app.add_middleware(RateLimitMiddleware)
@@ -203,6 +205,7 @@ app.include_router(geocoding_router)
 app.include_router(review_router)
 app.include_router(reporting_router)
 app.include_router(kvkk_router)
+app.include_router(training_router)
 
 
 @app.on_event("startup")
@@ -610,6 +613,10 @@ async def get_session_report(
 
     narrated_md = None
     narration_model = None
+    guard_triggered = False
+    guard_violations: List[str] = []
+    facility_class = (session.get("context") or {}).get("facility_class", "konut")
+    applicable_standards = get_applicable_standards(facility_class)
     if narrate:
         try:
             nar = await narrate_report_with_ai(
@@ -619,14 +626,16 @@ async def get_session_report(
                 level=resolved_level,
                 location_stamp=stamp,
             )
-            narrated_md = (
-                nar["markdown"]
-                .replace(" — ", ": ")
-                .replace("—", ", ")
-                .replace("–", "-")
+            guarded = validate_narrated_markdown(
+                narrated_md=nar["markdown"],
+                evaluation=evaluation,
+                fallback_markdown=report_md,
+                location_stamp=stamp,
+                mandatory_disclaimer=MANDATORY_DISCLAIMER,
             )
-            if MANDATORY_DISCLAIMER not in narrated_md:
-                narrated_md = f"{narrated_md}\n\n---\n**Yetki ve Kapsam Sınırı:** {MANDATORY_DISCLAIMER}\n**Konum Damgası:** `{stamp}`"
+            narrated_md = guarded["markdown"]
+            guard_triggered = guarded["guard_triggered"]
+            guard_violations = guarded["violations"]
             narration_model = nar["model"]
         except Exception as exc:
             raise HTTPException(status_code=503, detail=f"Mod B anlatım üretilemedi: {exc}") from exc
@@ -638,9 +647,12 @@ async def get_session_report(
         "level": resolved_level,
         "location_stamp": stamp,
         "evaluation": evaluation,
+        "applicable_standards": applicable_standards,
         "report_markdown": report_md,
         "narrated_markdown": narrated_md,
         "narration_model": narration_model,
+        "guard_triggered": guard_triggered,
+        "guard_violations": guard_violations,
         "disclaimer": MANDATORY_DISCLAIMER,
     }
 

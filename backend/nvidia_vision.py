@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import io
 import json
 import os
 import re
@@ -9,6 +11,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import httpx
+from PIL import Image, ImageOps
 
 ROOT_CHARACTER_PATH = Path(__file__).resolve().parent / "prompts" / "root_character.md"
 
@@ -63,12 +66,40 @@ def _extract_json_block(text: str) -> Dict[str, Any]:
         return json.loads(match.group(0))
 
 
+def prepare_ocr_data_url(image_data_url: str, max_b64_bytes: int = 165_000) -> str:
+    """EXIF soyulmuş ve base64 boyutu max_b64_bytes altında olan JPEG OCR kopyası üretir."""
+    if "," not in image_data_url:
+        return image_data_url
+    _, b64_part = image_data_url.split(",", 1)
+    if len(b64_part) <= max_b64_bytes:
+        return image_data_url
+    raw_bytes = base64.b64decode(b64_part)
+    with Image.open(io.BytesIO(raw_bytes)) as img:
+        img = ImageOps.exif_transpose(img).convert("RGB")
+        clean = Image.new("RGB", img.size)
+        clean.paste(img)
+        if max(clean.size) > 1280:
+            clean.thumbnail((1280, 1280), Image.Resampling.LANCZOS)
+        for max_side in (1280, 1024, 800):
+            work = clean.copy()
+            if max(work.size) > max_side:
+                work.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+            for quality in (88, 80, 70):
+                buf = io.BytesIO()
+                work.save(buf, format="JPEG", quality=quality, optimize=True)
+                encoded = base64.b64encode(buf.getvalue()).decode("ascii")
+                if len(encoded) <= max_b64_bytes:
+                    return f"data:image/jpeg;base64,{encoded}"
+    return image_data_url
+
+
 async def run_nemotron_ocr(image_data_url: str, timeout_seconds: float = 30.0) -> List[str]:
-    """Optional micro-label OCR pre-pass (enabled only when NVIDIA_OCR_ENABLED=true, e.g. self-hosted GPU)."""
+    """Optional micro-label OCR pre-pass (enabled only when NVIDIA_OCR_ENABLED=true)."""
     cfg = get_nvidia_config()
     if not cfg["ocr_enabled"] or not cfg["secondary_key"] or "," not in image_data_url:
         return []
-    b64_part = image_data_url.split(",", 1)[1]
+    prepared_url = prepare_ocr_data_url(image_data_url)
+    b64_part = prepared_url.split(",", 1)[1]
     if len(b64_part) >= 175_000:
         return []
 
@@ -77,7 +108,7 @@ async def run_nemotron_ocr(image_data_url: str, timeout_seconds: float = 30.0) -
         "Accept": "application/json",
         "Content-Type": "application/json",
     }
-    payload = {"input": [{"type": "image_url", "url": image_data_url}]}
+    payload = {"input": [{"type": "image_url", "url": prepared_url}]}
 
     try:
         async with httpx.AsyncClient(timeout=timeout_seconds) as client:
@@ -237,7 +268,7 @@ async def analyze_photo_with_nvidia(
                 user_prompt=user_prompt,
                 image_data_url=image_data_url,
                 use_thinking=False,
-                timeout_seconds=timeout_seconds,
+                timeout_seconds=min(timeout_seconds, 45.0),
             )
             parsed = _extract_json_block(content)
             parsed["photo_path"] = photo_filename
@@ -261,7 +292,7 @@ async def analyze_photo_with_nvidia(
                 user_prompt=user_prompt,
                 image_data_url=image_data_url,
                 use_thinking=False,
-                timeout_seconds=timeout_seconds,
+                timeout_seconds=min(timeout_seconds, 30.0),
             )
             parsed = _extract_json_block(content)
             parsed["photo_path"] = photo_filename
@@ -288,7 +319,7 @@ async def analyze_photo_with_nvidia(
                     system_prompt=system_prompt,
                     user_prompt=user_prompt,
                     image_data_url=image_data_url,
-                    timeout_seconds=timeout_seconds,
+                    timeout_seconds=min(timeout_seconds, 20.0),
                 )
                 parsed = _extract_json_block(content)
                 parsed["photo_path"] = photo_filename

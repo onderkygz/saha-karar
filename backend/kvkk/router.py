@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 
 from auth.dependencies import get_current_active_user
 from db.database import get_db
-from db.models import User, Consent, Subscription, ProfessionalDocument, Session as DbSession, Report, AuditLog
+from db.models import User, Consent, Subscription, ProfessionalDocument, Session as DbSession, Report, AuditLog, TrainingSample
 
 router = APIRouter(prefix="/api/v1/kvkk", tags=["kvkk"])
 
@@ -45,6 +45,74 @@ async def create_consent(
         "consent_type": consent.consent_type,
         "version": consent.version,
         "granted_at": consent.granted_at.isoformat(),
+    }
+
+
+@router.get("/consents")
+async def list_my_consents(
+    current_user: User = Depends(get_current_active_user),
+    db: Session = Depends(get_db),
+) -> Dict[str, Any]:
+    """Kullanıcının aktif rızalarını listeler."""
+    rows = (
+        db.query(Consent)
+        .filter(Consent.user_id == current_user.id, Consent.revoked_at.is_(None))
+        .all()
+    )
+    return {
+        "consents": [
+            {
+                "consent_id": c.id,
+                "consent_type": c.consent_type,
+                "version": c.version,
+                "granted_at": c.granted_at.isoformat() if c.granted_at else None,
+            }
+            for c in rows
+        ],
+        "ai_training_consent": any(c.consent_type == "ai_training_anonymized" for c in rows),
+    }
+
+
+@router.delete("/consents/{consent_type}")
+async def revoke_consent(
+    consent_type: str,
+    current_user: User = Depends(get_current_active_user),
+    db: Session = Depends(get_db),
+) -> Dict[str, Any]:
+    """Açık rızayı geri alır; ai_training_anonymized ise aday eğitim örneklerini anında iptal eder."""
+    now = datetime.now(timezone.utc)
+    rows = (
+        db.query(Consent)
+        .filter(
+            Consent.user_id == current_user.id,
+            Consent.consent_type == consent_type,
+            Consent.revoked_at.is_(None),
+        )
+        .all()
+    )
+    for c in rows:
+        c.revoked_at = now
+
+    revoked_samples = 0
+    if consent_type == "ai_training_anonymized":
+        candidates = (
+            db.query(TrainingSample)
+            .filter(
+                TrainingSample.user_id == current_user.id,
+                TrainingSample.status == "candidate",
+            )
+            .all()
+        )
+        for sample in candidates:
+            sample.status = "revoked"
+            revoked_samples += 1
+
+    db.commit()
+    return {
+        "consent_type": consent_type,
+        "revoked_count": len(rows),
+        "revoked_training_candidates": revoked_samples,
+        "revoked_at": now.isoformat(),
     }
 
 

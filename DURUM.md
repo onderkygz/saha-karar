@@ -410,3 +410,20 @@ Nihai Web hedefi: **Akıllı Saha (02)** (karar.md'de açıkça yazılı). Neden
 - `backend/geocoding/router.py` Nominatim `User-Agent` başlığı (`saha-karar@example.com` -> geçerli iletişim adresi env ile) ve fallback.
 - Küçük UI cilası: `dashboard.html` `"Çıkış"` buton kontrastı ve `new-inspection.html` üst boşluk (`padding-top`).
 - Faz C1: Android yerel Panel rotaları ve çevrimdışı durum rozetleri; Faz C2: imzalı APK + fiziksel cihaz/uçak modu; Faz C3: eski `8080` servisi kapatma; Faz D: `web/index.html` (en son).
+
+## 20. 30 Günlük Kontrollü Beta Çıkış Çekirdek Paketi (2026-12-31)
+
+### 20.1. Uygulanan Bileşenler
+| Alan | Dosyalar | Özet |
+|------|----------|------|
+| Plan ve Operasyon Belgeleri | `docs/NVIDIA_DARBOGAZ_VE_AKSIYON_MIMARISI_PLANI.md`, `docs/KULLANICI_GORSEL_EGITIM_OPERASYON_PLANI.md` | 5 darboğaz + 3 NVIDIA hamlesi + KVKK uyumlu görsel eğitim veri fabrikası planları |
+| Faz 0 Canlı Sağlık | `backend/geocoding/router.py`, `backend/nvidia_vision.py`, `web/styles.css` | Env `GEOCODING_USER_AGENT` + Photon TR fallback, kademeli timeout (`45/30/20s`), Pillow `<= 165 KB` OCR küçültücü, `.topbar .btn-outline` kontrast + `.wizard-container` üst boşluk |
+| Mod B Guardrail + Mevzuat | `backend/security/output_guard.py`, `backend/app.py`, `backend/test_output_guard.py` | 4 sert çıkış kuralı (`MISSING_DECISION_CODE`, `FALSE_SAFE_CLAIM`, `FORBIDDEN_AUTHORITY_CLAIM`, `MISSING_EMERGENCY_STOP`) + `standards_db.json` bağlayıcısı |
+| 30 Günlük Beta + KVKK + Eğitim Havuzu | `backend/db/models.py`, `backend/alembic/versions/0002_training_pool_and_beta.py`, `backend/auth/router.py`, `backend/kvkk/router.py`, `backend/training/sanitizer.py`, `backend/training/router.py`, `backend/test_beta_and_training.py` | `beta_30g` (30 gün / 30 analiz / 50 kontenjan fallback'li), `GET/DELETE /api/v1/kvkk/consents`, `training_samples` + `beta_feedback`, EXIF/GPS silme + `1024px` normalize bulanıklık (`10.0`) + `dHash`, `stats/candidates/curate/export` (PII'siz `80/10/10`) |
+| Panel Web UI | `web/js/api.js`, `web/dashboard.html`, `web/js/dashboard.js`, `web/settings.html` | `#betaBanner` geri sayım, Hata/Görüş Bildir formu, `#aiTrainingConsent` opsiyonel rıza anahtarı (`web/index.html` dokunulmadı) |
+
+### 20.2. Yerel Doğrulama
+- Backend `pytest`: **42 passed** (`test_api_completeness`, `test_document_storage`, `test_evidence_validation`, `test_hitl_audit`, `test_output_guard`, `test_beta_and_training`).
+- Engine `pytest`: **22 passed** (`engine/decision_engine.py` dokunulmadı).
+- Web lint/inline/test: tüm `web/js/*.js` + `new-inspection.html` / `settings.html` inline modüller OK + `test_report_session_reset.js` PASS.
+- Gerçek görsel duman testi (`STOK GORSEL/electrical-panel-with-fuses-contactors-closeup.jpg`): `sanitizer` `OK` (`1600x1067`, `229 KB`, `edge_std=22.45`), OCR küçültücü `7.8 MB -> 139 KB`.

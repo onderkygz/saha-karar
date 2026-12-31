@@ -13,6 +13,7 @@ export function initDashboard() {
   if (!requireAuth()) return;
 
   initRoleNav();
+  initBetaFeedback();
   loadSessionHistory();
   initNewInspectionWizard();
 }
@@ -36,6 +37,16 @@ async function initRoleNav() {
     const emergency = document.getElementById('actionEmergency');
     const newInsp = document.getElementById('actionNewInspection');
     const notice = document.getElementById('expiredNotice');
+    const betaBanner = document.getElementById('betaBanner');
+    const betaBannerText = document.getElementById('betaBannerText');
+
+    // 30 günlük Beta geri sayım bandı
+    if (betaBanner && betaBannerText && me.beta_days_left !== null && me.beta_days_left !== undefined) {
+      const label = me.plan_code === 'beta_30g' ? '30 Günlük Beta' : 'Deneme Süresi';
+      const quotaTxt = me.beta_session_quota ? ` · Kota: ${me.beta_session_quota} analiz` : '';
+      betaBannerText.textContent = `${label}: ${me.beta_days_left} gün kaldı${quotaTxt}`;
+      betaBanner.classList.remove('hidden');
+    }
 
     // Hakem Kuyruğu: onaylı eksper veya admin
     if (review) {
@@ -60,6 +71,51 @@ async function initRoleNav() {
   } catch (e) {
     // Rol alınamazsa varsayılan: yalnız temel kartlar görünür (güvenli tarafta kal)
   }
+}
+
+/**
+ * Beta geri bildirim formu
+ */
+function initBetaFeedback() {
+  const toggleBtn = document.getElementById('toggleFeedbackBtn');
+  const form = document.getElementById('feedbackForm');
+  const statusEl = document.getElementById('feedbackStatus');
+  const submitBtn = document.getElementById('feedbackSubmitBtn');
+  if (!toggleBtn || !form) return;
+
+  toggleBtn.addEventListener('click', () => {
+    form.classList.toggle('hidden');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const category = document.getElementById('feedbackCategory')?.value || 'bug';
+    const message = (document.getElementById('feedbackMessage')?.value || '').trim();
+    if (message.length < 3) {
+      if (statusEl) {
+        statusEl.textContent = 'Lütfen en az 3 karakter yazın.';
+        statusEl.className = 'alert error';
+      }
+      return;
+    }
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const { ok, data } = await api.submitBetaFeedback(category, 'dashboard', message);
+      if (!ok) throw new Error(data?.detail || 'Geri bildirim gönderilemedi.');
+      if (statusEl) {
+        statusEl.textContent = 'Teşekkürler, geri bildiriminiz kaydedildi.';
+        statusEl.className = 'alert success';
+      }
+      document.getElementById('feedbackMessage').value = '';
+    } catch (err) {
+      if (statusEl) {
+        statusEl.textContent = err.message;
+        statusEl.className = 'alert error';
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
 }
 
 /**

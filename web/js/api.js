@@ -255,6 +255,34 @@ export const api = {
   },
 
   // KVKK
+  async getConsents() {
+    const res = await request('/api/v1/kvkk/consents');
+    return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) };
+  },
+
+  async grantConsent(consentType, version = '1.0') {
+    const res = await request('/api/v1/kvkk/consents', {
+      method: 'POST',
+      body: JSON.stringify({ consent_type: consentType, version })
+    });
+    return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) };
+  },
+
+  async revokeConsent(consentType) {
+    const res = await request(`/api/v1/kvkk/consents/${encodeURIComponent(consentType)}`, {
+      method: 'DELETE'
+    });
+    return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) };
+  },
+
+  async submitBetaFeedback(category, page, message) {
+    const res = await request('/api/v1/beta/feedback', {
+      method: 'POST',
+      body: JSON.stringify({ category, page, message })
+    });
+    return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) };
+  },
+
   async exportData() {
     const res = await request('/api/v1/kvkk/me/export');
     return res.json();
