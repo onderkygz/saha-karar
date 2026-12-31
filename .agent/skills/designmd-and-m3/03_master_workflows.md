@@ -104,3 +104,19 @@ Kanal bilgisi — Kamuya açık bağlantı etiketleri — docs
 ## [ÖĞRENİM SETİ GÜNCELLEMESİ (SELF-TRAINING LOG)]
 
 Bu pakette 6 URL kaydı işlendi. Yeniden ölçümde tarih ve sürümle birlikte designmd için şu kontrolün sonucunu kaydet — Kartın kenar boşluğu ve etiket kontrastını kaynak ölçülerle karşılaştır. HTTP değişimini 01’e, yöntem ve plan değişimini 02’ye, sınanmış akışı 03’e, engel ve yeniden deneme sonucunu 04’e işle. Oturum değerlerini saklama.
+
+<!-- OFFICIAL_DOCS_SYNC_2026_12_31 -->
+## Resmi Doküman Havuzu (`llms.txt` / `/docs` / `context7`)
+
+| Araç | Resmi `llms.txt` | Doğrulanan Doküman | Context7 Kütüphane | CLI / Komut Örnekleri |
+|---|---|---|---|---|
+| `designmd` | https://designmd.me/llms.txt | yok | yok | `npm install -g`, `npx skills` |
+| `sleek-design` | https://sleek.design/llms.txt | yok | yok | `npx skills` |
+| `framer` | https://www.framer.com/llms.txt | https://www.framer.com/docs | `/websites/framer_developers` (2874 snippet) | yok |
+| `material-3` | yok | https://m3.material.io/docs | yok | yok |
+| `material-angular` | yok | https://material.angular.dev/docs | `/websites/material_angular_dev` (5136 snippet) | yok |
+| `unlayer` | https://unlayer.com/llms.txt | https://docs.unlayer.com/ | yok | `npm install @hyper-elements/react`, `npx skills` |
+
+### Resmi Framer Developers & Material Angular Özetleri (`context7`)
+- **Framer (`/websites/framer_developers`, 2.874 snippet):** Nodes API, Plugins API ve Server API (`/websites/framer_developers_server-api-reference`).
+- **Angular Material M3 (`/websites/material_angular_dev`, 5.136 snippet):** `@include mat.theme((color, typography, density))` ve `--mat-sys-*` CSS belirteçleri (`primary`, `surface`, `error`, `display-*`, `body-*`, `label-*`).

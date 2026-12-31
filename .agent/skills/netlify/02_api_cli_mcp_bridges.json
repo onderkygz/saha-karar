@@ -108,7 +108,41 @@
         "netlify-agent-runner-services-reader",
         "netlify-agent-runner-services-updater",
         "netlify-feedback-services-updater"
-      ]
+      ],
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.netlify.com/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://docs.netlify.com/"
+        ],
+        "cli_samples": [
+          "npm install -g",
+          "npx -y",
+          "npx skills"
+        ],
+        "export_signals": [
+          "CSS",
+          "GIF",
+          "HTML",
+          "JSON",
+          "PNG",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Netlify",
+          "## Platform",
+          "## Solutions",
+          "## Company",
+          "## Resources",
+          "## Optional",
+          "Build your way",
+          "Building fundamentals",
+          "Primitives",
+          "Security and scale"
+        ]
+      }
     }
   ],
   "site_roles": [
@@ -121,5 +155,6 @@
       "evidence_status": "live_mcp_introspected",
       "design_master_role": "Canlı web önizleme, edge fonksiyonları ve dağıtım"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

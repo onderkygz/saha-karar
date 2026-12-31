@@ -79,7 +79,27 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "design-md",
       "pricing_limits": "URL çözümleme ve yeniden üretim hakkını kontrol et.",
-      "limit_check": "URL çözümleme ve yeniden üretim hakkını kontrol et."
+      "limit_check": "URL çözümleme ve yeniden üretim hakkını kontrol et.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://designmd.me/llms.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [
+          "npm install -g",
+          "npx skills"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML"
+        ],
+        "doc_headings_sample": [
+          "# DesignMD",
+          "## Core pages",
+          "## Writing",
+          "## Optional"
+        ]
+      }
     },
     {
       "slug": "sleek-design",
@@ -115,7 +135,43 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "sleek-design-mobile-apps",
       "pricing_limits": "Ücretsiz başlangıç açıklaması mevcut. Kod ihracı hakkını ayrıca doğrula.",
-      "limit_check": "Ücretsiz başlangıç açıklaması mevcut. Kod ihracı hakkını ayrıca doğrula."
+      "limit_check": "Ücretsiz başlangıç açıklaması mevcut. Kod ihracı hakkını ayrıca doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://sleek.design/llms.txt",
+          "https://sleek.design/llms-full.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [
+          "npx skills"
+        ],
+        "export_signals": [
+          "CSS",
+          "Flutter",
+          "HTML",
+          "JSON",
+          "Kotlin",
+          "PDF",
+          "PNG",
+          "React",
+          "SVG",
+          "Swift",
+          "Tailwind",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Sleek",
+          "## Product",
+          "## Compare",
+          "## Guides",
+          "## Templates",
+          "## Free tools",
+          "## Optional",
+          "# Sleek",
+          "## Core Features",
+          "## API & AI Agents"
+        ]
+      }
     },
     {
       "slug": "framer",
@@ -179,7 +235,43 @@
         "read_only_exec",
         "submit_feedback",
         "view_image"
-      ]
+      ],
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.framer.com/llms.txt",
+          "https://www.framer.com/docs/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.framer.com/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "HTML",
+          "React"
+        ],
+        "doc_headings_sample": [
+          "# Framer",
+          "## Product",
+          "## AI and agents",
+          "## Learning and support",
+          "## Developers",
+          "## Solutions and programs",
+          "## Compare",
+          "## Marketplace",
+          "## Contact, security, and privacy",
+          "## Optional"
+        ],
+        "context7": {
+          "library_id": "/websites/framer_developers",
+          "snippets": 2874,
+          "alt_server_id": "/websites/framer_developers_server-api-reference",
+          "key_apis": [
+            "Framer Nodes API",
+            "Server API",
+            "Plugins API"
+          ]
+        }
+      }
     },
     {
       "slug": "material-3",
@@ -205,7 +297,21 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Başvuru sayfası için üretim kredisi ölçülmedi.",
-      "limit_check": "Başvuru sayfası için üretim kredisi ölçülmedi."
+      "limit_check": "Başvuru sayfası için üretim kredisi ölçülmedi.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://m3.material.io/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG"
+        ],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "material-angular",
@@ -231,7 +337,30 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Doküman erişimi uygulama bağımlılıklarının lisansını belirlemez.",
-      "limit_check": "Doküman erişimi uygulama bağımlılıklarının lisansını belirlemez."
+      "limit_check": "Doküman erişimi uygulama bağımlılıklarının lisansını belirlemez.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://material.angular.dev/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG"
+        ],
+        "doc_headings_sample": [],
+        "context7": {
+          "library_id": "/websites/material_angular_dev",
+          "snippets": 5136,
+          "key_apis": [
+            "mat.theme()",
+            "--mat-sys-* color & typography tokens"
+          ]
+        }
+      }
     },
     {
       "slug": "unlayer",
@@ -263,7 +392,36 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — docs",
       "pricing_limits": "Gömme ve export API planlarını ayrı denetle.",
-      "limit_check": "Gömme ve export API planlarını ayrı denetle."
+      "limit_check": "Gömme ve export API planlarını ayrı denetle.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://unlayer.com/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://docs.unlayer.com/"
+        ],
+        "cli_samples": [
+          "npm install @hyper-elements/react",
+          "npx skills"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "PDF",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Unlayer",
+          "## For developers and AI agents",
+          "## Platform",
+          "## AI",
+          "## Solutions",
+          "## Developers",
+          "## Resources",
+          "## Company & Legal"
+        ]
+      }
     }
   ],
   "site_roles": [
@@ -321,5 +479,6 @@
       "evidence_status": "live_http_profiled",
       "design_master_role": "Gömülebilir e-posta ve sayfa düzenleyici mimarisi"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

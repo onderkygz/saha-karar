@@ -44,3 +44,10 @@ netlify-project-services-reader ile studio hesabındaki tek siteyi alan adıyla 
 ## [ÖĞRENİM SETİ GÜNCELLEMESİ (SELF-TRAINING LOG)]
 
 Bu pakette 1 URL kaydı işlendi. Yeniden ölçümde tarih ve sürümle birlikte netlify için şu kontrolün sonucunu kaydet — Derin bağlantıyı yenile. Ana sayfa yerine beklenen başlık geldiğini ve görsel CDN’den gelen resmin mobilde kırpılmadığını denetle. HTTP değişimini 01’e, yöntem ve plan değişimini 02’ye, sınanmış akışı 03’e, engel ve yeniden deneme sonucunu 04’e işle. Oturum değerlerini saklama.
+
+<!-- OFFICIAL_DOCS_SYNC_2026_12_31 -->
+## Resmi Doküman Havuzu (`llms.txt` / `/docs` / `context7`)
+
+| Araç | Resmi `llms.txt` | Doğrulanan Doküman | Context7 Kütüphane | CLI / Komut Örnekleri |
+|---|---|---|---|---|
+| `netlify` | https://www.netlify.com/llms.txt | https://docs.netlify.com/ | yok | `npm install -g`, `npx -y` |

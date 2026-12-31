@@ -96,3 +96,19 @@ Dönüş merkezini sabitle. İlk ve son anahtar kareleri eşle. Starter ile Anim
 ## [ÖĞRENİM SETİ GÜNCELLEMESİ (SELF-TRAINING LOG)]
 
 Bu pakette 5 URL kaydı işlendi. Yeniden ölçümde tarih ve sürümle birlikte motion-dev için şu kontrolün sonucunu kaydet — Kapanan panelde klavye odağı kalmamalı. İlk ve son karede düzen atlamasını ölç. HTTP değişimini 01’e, yöntem ve plan değişimini 02’ye, sınanmış akışı 03’e, engel ve yeniden deneme sonucunu 04’e işle. Oturum değerlerini saklama.
+
+<!-- OFFICIAL_DOCS_SYNC_2026_12_31 -->
+## Resmi Doküman Havuzu (`llms.txt` / `/docs` / `context7`)
+
+| Araç | Resmi `llms.txt` | Doğrulanan Doküman | Context7 Kütüphane | CLI / Komut Örnekleri |
+|---|---|---|---|---|
+| `motion-dev` | https://motion.dev/llms.txt | https://motion.dev/assets/docs-grid-demo-DilnY3PT.js | `/websites/motion_dev` (4520 snippet) | `npm install motion`, `npm install motion-plus-vue` |
+| `spline` | https://spline.design/llms.txt | https://docs.spline.design/ | `/splinetool/react-spline` (178 snippet) | yok |
+| `threejs-cc` | https://threejs.cc/llms.txt | yok | `/mrdoob/three.js` (35431 snippet) | yok |
+| `svglab` | https://svglab.app/llms.txt | https://svglab.app/api-docs | yok | `claude mcp add --transport`, `codex mcp add svglab` |
+| `svgator` | yok | yok | yok | yok |
+
+### Resmi SDK Özetleri (`context7`)
+- **Motion (`/websites/motion_dev`, 4.520 snippet):** `import { useScroll, useTransform, useSpring } from "motion/react"` (GPU dostu `scaleX`/`opacity`, `clamp`, `ease`, `skipInitialAnimation`).
+- **Three.js (`/mrdoob/three.js`, 35.431 snippet; `/llmstxt/threejs_llms-full_txt`):** `WebGPURenderer`, `GLTFLoader` ve TSL node materyalleri.
+- **React Spline (`/splinetool/react-spline`, 178 snippet):** `onLoad(splineApp)` ref -> `emitEvent(eventName, nameOrUuid)`, `emitEventReverse`, `findObjectById`, `findObjectByName`, `setZoom`.

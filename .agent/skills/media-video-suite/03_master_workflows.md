@@ -268,3 +268,37 @@ Kanal bilgisi — Kamuya açık bağlantı etiketleri — docs, mcp
 ## [ÖĞRENİM SETİ GÜNCELLEMESİ (SELF-TRAINING LOG)]
 
 Bu pakette 19 URL kaydı işlendi. Yeniden ölçümde tarih ve sürümle birlikte envato için şu kontrolün sonucunu kaydet — Dikey kırpımda özne güvenli alanda kalmalı. HTTP değişimini 01’e, yöntem ve plan değişimini 02’ye, sınanmış akışı 03’e, engel ve yeniden deneme sonucunu 04’e işle. Oturum değerlerini saklama.
+
+<!-- OFFICIAL_DOCS_SYNC_2026_12_31 -->
+## Resmi Doküman Havuzu (`llms.txt` / `/docs` / `context7`)
+
+| Araç | Resmi `llms.txt` | Doğrulanan Doküman | Context7 Kütüphane | CLI / Komut Örnekleri |
+|---|---|---|---|---|
+| `envato` | yok | https://app.envato.com/assets/McpPromoActions-1IlGk8Gm.js | yok | yok |
+| `mixkit` | https://mixkit.co/llms.txt | https://mixkit.co/free-sound-effects/click/ | yok | yok |
+| `designelier` | yok | https://app.designelier.com/docs/api | yok | `claude mcp add --help`, `claude mcp add --transport` |
+| `ideogram` | https://ideogram.ai/llms.txt | https://ideogram.ai/api-learn/ | yok | yok |
+| `textile-designer` | https://www.textile-designer.ai/llms.txt | https://www.textile-designer.ai/docs | yok | yok |
+| `minimax-design` | yok | https://platform.minimax.io/docs/guides/models-intro | yok | yok |
+| `megascenes` | https://megascenes.com/llms.txt | yok | yok | yok |
+| `kling-ai` | https://kling.ai/llms.txt | https://kling.ai/docs/user-policy | yok | yok |
+| `auteo` | https://auteo.ai/llms.txt | https://auteo.ai/api/analytics/tracker?v=5 | yok | `claude mcp add --transport` |
+| `magnific` | yok | yok | yok | yok |
+| `open-design` | yok | yok | yok | yok |
+| `unblast` | yok | yok | yok | yok |
+| `skeudesign` | https://www.skeudesign.com/llms.txt | https://www.skeudesign.com/docs | yok | yok |
+| `makemancer` | https://makemancer.com/llms.txt | https://makemancer.com/developers | yok | `claude mcp add --scope`, `codex mcp add makemancer` |
+| `remotion` | https://www.remotion.dev/llms.txt | https://www.remotion.dev/docs/api | `/remotion-dev/remotion` (19528 snippet) | `npx create-video@latest`, `npx remotion` |
+| `magiclight` | yok | yok | yok | yok |
+| `remotionvideo` | https://www.remotionvideo.com/llms.txt | https://www.remotionvideo.com/docs | yok | yok |
+| `hyperframes` | https://hyperframes.studio/llms.txt | https://hyperframes.studio/tools/mcp-server-for-video | yok | `npx skills` |
+| `motion-so` | https://motion.so/llms.txt | https://docs.motion.so/guides/mcp | yok | `claude mcp add --transport` |
+
+### Resmi InVideo Yükleme & URL Mimarisi ve Remotion CLI (`invideo:get_help` + `context7`)
+- **InVideo yükleme sınırları:** Doğrudan `start_upload` -> `PUT upload_url` -> `add_media` limiti **`5 GB` / `15 dk`**; `5 GB` üstü dosyalarda **`invideo asset upload`**.
+- **URL hiyerarşisi:** `workspace -> project -> notebook/page -> #thread -> seq-X.Y` (her retake yeni bir sequence'tır).
+- **Stok maliyeti:** `search_library` araması ücretsiz; `add_media` ile stok eklemek iStock lisansı veya kredi harcar.
+- **Remotion CLI (`/remotion-dev/remotion`, 19.528 snippet):**
+  ```sh
+  npx remotion render <entry-point> <composition-id> out/video.mp4 --props=./props.json
+  ```

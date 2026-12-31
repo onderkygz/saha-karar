@@ -26,6 +26,23 @@
       "check": "Yerel JSX ile kanvas görüntüsünde devre dışı düğme, odak halkası ve uzun etiket satırını kıyasla. Git farkında özel dosyayı denetle.",
       "fix": "Özel sarmalayıcıyı üretilen görsel dosyadan ayır ve olay testini yeniden çalıştır.",
       "evidence_status": "recommended"
+    },
+    {
+      "slug": "subframe",
+      "risk": "transition: all performans/layout maliyeti",
+      "check": "CSS geçiş listesinde all olmamalı.",
+      "fix": "Yalnızca değişen transform/opacity özelliklerini listele.",
+      "evidence_status": "verified_doc",
+      "source": "subframe:get_motion_guidance"
+    },
+    {
+      "slug": "subframe",
+      "risk": "prefers-reduced-motion eksikliği",
+      "check": "matchMedia dinleyicisi ve sade fade/instant fallback kontrolü.",
+      "fix": "Büyük hareketleri prefers-reduced-motion altında fade veya anlık geçişe indir.",
+      "evidence_status": "verified_doc",
+      "source": "subframe:get_motion_guidance"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

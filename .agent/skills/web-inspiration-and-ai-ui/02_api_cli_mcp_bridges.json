@@ -68,7 +68,14 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
-      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "dribbble",
@@ -92,7 +99,14 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
-      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "bestsaaswebdesigns",
@@ -126,7 +140,43 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp",
       "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
-      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://bestsaaswebdesigns.com/llms.txt",
+          "https://bestsaaswebdesigns.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://pilotfox.app/api/s.js",
+          "https://bestsaaswebdesigns.com/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "codex mcp add bestsaaswebdesigns"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PNG",
+          "React",
+          "SVG",
+          "Tailwind"
+        ],
+        "doc_headings_sample": [
+          "# BestSaaSWebDesigns",
+          "## Core pages",
+          "## Browse by section type",
+          "## Browse by category",
+          "## Browse by visual style",
+          "## Browse by tech stack",
+          "## Comparisons",
+          "## Calculators",
+          "## Design glossary",
+          "## MCP server"
+        ]
+      }
     },
     {
       "slug": "saasframe",
@@ -163,7 +213,27 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "SaaSFrame MCP server (external) + Chrome extension",
       "pricing_limits": "Free limited; Pro ~$15/mo annual; Team ~$20/seat/mo",
-      "limit_check": "Free erişim sınırlı. Takım koltuğu ayrı fiyatlanır."
+      "limit_check": "Free erişim sınırlı. Takım koltuğu ayrı fiyatlanır.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.saasframe.io/llms.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": [
+          "# SaaSFrame",
+          "## Key facts",
+          "## Pricing (USD)",
+          "## Website page categories",
+          "## Product screen categories",
+          "## Most used website patterns",
+          "## Most used product patterns",
+          "## Blog articles",
+          "## Documentation",
+          "## Changelog"
+        ]
+      }
     },
     {
       "slug": "b12",
@@ -192,7 +262,35 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Başlangıç ücretsiz olarak tanıtılıyor. Yayın hakkını kontrol et.",
-      "limit_check": "Başlangıç ücretsiz olarak tanıtılıyor. Yayın hakkını kontrol et."
+      "limit_check": "Başlangıç ücretsiz olarak tanıtılıyor. Yayın hakkını kontrol et.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.b12.io/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.b12.io/client-intake-forms"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "HTML",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# B12: AI Website and Web App Builder",
+          "## Key Pages",
+          "## Products",
+          "### Websites",
+          "### Client Engagement",
+          "### AI Tools",
+          "## Comparisons",
+          "## Company",
+          "## Plans",
+          "### DIY Plans"
+        ]
+      }
     },
     {
       "slug": "brilliant-design",
@@ -225,7 +323,49 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — api, docs, developers, mcp",
       "pricing_limits": "Sayfa ücretsiz MCP sunucusu tanıtıyor. Üretim kotası belirsiz.",
-      "limit_check": "Sayfa ücretsiz MCP sunucusu tanıtıyor. Üretim kotası belirsiz."
+      "limit_check": "Sayfa ücretsiz MCP sunucusu tanıtıyor. Üretim kotası belirsiz.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://brilliant.design/llms.txt",
+          "https://brilliant.design/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://brilliant.design/docs/editor/vectors",
+          "https://brilliant.design/docs/developers/blueprint"
+        ],
+        "cli_samples": [
+          "claude mcp add --scope",
+          "claude mcp add --transport",
+          "claude mcp add brilliant",
+          "codex mcp add brilliant",
+          "npx -y"
+        ],
+        "export_signals": [
+          "CSS",
+          "Flutter",
+          "GIF",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "React",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Brilliant",
+          "## For agents: connect now",
+          "## Docs",
+          "## Getting started",
+          "## The editor",
+          "## Built-in AI",
+          "## Files and workspace",
+          "## The platform",
+          "## Agents and MCP",
+          "## Design system"
+        ]
+      }
     },
     {
       "slug": "gethumandesign",
@@ -255,7 +395,42 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, docs",
       "pricing_limits": "Harita ücretsiz olarak tanıtılıyor. Sohbet kotası ayrı.",
-      "limit_check": "Harita ücretsiz olarak tanıtılıyor. Sohbet kotası ayrı."
+      "limit_check": "Harita ücretsiz olarak tanıtılıyor. Sohbet kotası ayrı.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.gethumandesign.com/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.gethumandesign.com/tr/docs/",
+          "https://www.gethumandesign.com/tr/mcp-docs/"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "codex mcp add gethumandesign"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# gethumandesign",
+          "## Key pages",
+          "## Human Design knowledge base",
+          "## Optional",
+          "Human Design Bilgi Bankası",
+          "Buradan başla #",
+          "Konuya göre keşfet #",
+          "İlgili konular",
+          "Kendi Design tarafını AI&#x27;ya sor",
+          "Kendi Design tarafını AI&#x27;ya sor"
+        ]
+      }
     },
     {
       "slug": "ifact",
@@ -285,7 +460,33 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — docs",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://ifact.net/en/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://ifact.net/en/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://ifact.net/en/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://ifact.net/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://ifact.net/en/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# ifact",
+          "## Install ifact (connect it to yourself)",
+          "## Read an ifact link",
+          "## Work on ifact with tools",
+          "## Examples and references",
+          "## Docs",
+          "Using ifact with your agents",
+          "Connect",
+          "Claude (web, desktop and mobile)",
+          "Claude Code and Codex on your computer"
+        ]
+      }
     },
     {
       "slug": "regards-design",
@@ -315,7 +516,32 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://www.regards.design/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://www.regards.design/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://www.regards.design/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.regards.design/llms.txt",
+          "https://www.regards.design/docs/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.regards.design/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# regards.design",
+          "## Use cases",
+          "## Examples",
+          "## Categories",
+          "## Styles",
+          "## Industries",
+          "## Websites, galleries and tools",
+          "## Sections of the Month",
+          "## Blog",
+          "## Guides"
+        ]
+      }
     },
     {
       "slug": "wonder-design",
@@ -348,7 +574,41 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — docs, mcp",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://wonder.design/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://wonder.design/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://wonder.design/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://wonder.design/llms.txt",
+          "https://wonder.design/docs/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://wonder.design/docs/wonder-mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "codex mcp add wonder"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Wonder",
+          "## Product",
+          "## Guides",
+          "## Compare",
+          "## Documentation",
+          "## Company",
+          "## Legal",
+          "## Machine-readable surfaces",
+          "# Wonder"
+        ]
+      }
     },
     {
       "slug": "better-design",
@@ -382,7 +642,42 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://better-design.com/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://better-design.com/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://better-design.com/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://better-design.com/llms.txt",
+          "https://better-design.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://better-design.com/mcp/install/claude",
+          "https://better-design.com/docs"
+        ],
+        "cli_samples": [
+          "claude mcp add --scope",
+          "claude mcp add --transport",
+          "npx -y",
+          "npx shadcn@latest"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "React",
+          "Tailwind"
+        ],
+        "doc_headings_sample": [
+          "# Better Design",
+          "## Why pick Better Design",
+          "## Direct answer",
+          "## Product facts",
+          "## How to use this product",
+          "## Hosted agents with no terminal: connect through OAuth",
+          "## Install: one command, no account",
+          "## Free tier and API keys",
+          "## Developer resources",
+          "## Pricing"
+        ]
+      }
     },
     {
       "slug": "nyainteriors",
@@ -415,7 +710,37 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — developers",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://nyainteriors.com/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://nyainteriors.com/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://nyainteriors.com/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://nyainteriors.com/llms.txt",
+          "https://nyainteriors.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://nyainteriors.com/developers",
+          "https://nyainteriors.com/features/client-approvals"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "HTML",
+          "JSON",
+          "PDF",
+          "PNG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# NYA",
+          "## Key facts",
+          "## Start here",
+          "## About these pages",
+          "## Guides",
+          "## Comparisons and alternatives",
+          "## Free tools",
+          "## Free templates",
+          "## Glossary",
+          "## Product"
+        ]
+      }
     },
     {
       "slug": "superdesign",
@@ -452,7 +777,34 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "CLI (@superdesign/cli) + IDE agent skill",
       "pricing_limits": "Freemium; heavy runs depend on connected IDE agent model quotas",
-      "limit_check": "Freemium. Yoğun üretim bağlı IDE model kotasına da bağlı."
+      "limit_check": "Freemium. Yoğun üretim bağlı IDE model kotasına da bağlı.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://superdesign.dev/llms.txt",
+          "https://superdesign.dev/docs/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://superdesign.dev/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "JSON",
+          "React",
+          "Tailwind"
+        ],
+        "doc_headings_sample": [
+          "# Superdesign",
+          "## App",
+          "## Tools",
+          "## Prompt library",
+          "## Design systems",
+          "## Docs",
+          "## Marketing & content",
+          "## About",
+          "# superdesign",
+          "## Docs"
+        ]
+      }
     },
     {
       "slug": "vibrant-design",
@@ -486,7 +838,40 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
-      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://vibrant.design/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://vibrant.design/sections/docs",
+          "https://vibrant.design/assets/ClientOnly-BcC9nu_x.js"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "React",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Vibrant Design",
+          "## What you can do on Vibrant",
+          "## Primary pages",
+          "## Blog posts",
+          "## Section categories",
+          "## Styles",
+          "## Project URL pattern",
+          "## Optional for LLMs",
+          "## Recent projects",
+          "Documentation Page Inspiration"
+        ]
+      }
     },
     {
       "slug": "aiverse-design",
@@ -517,7 +902,38 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://aiverse.design/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://aiverse.design/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://aiverse.design/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://aiverse.design/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://aiverse.design/mcp",
+          "https://aiverse.design/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Aiverse",
+          "## About",
+          "## Main sections",
+          "## Tools",
+          "## Company",
+          "## Usage and attribution",
+          "## Technical",
+          "## Elsewhere",
+          "A design thinker    i  n  s  i  d  e     y  o  u  r     c  o  d  i  n  g     a  g  e  n  t",
+          "Your                   don&#x27;t know   how the best AI products work"
+        ]
+      }
     },
     {
       "slug": "setdesign",
@@ -546,7 +962,29 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
-      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://setdesign.app/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "GLB",
+          "HTML",
+          "MP4",
+          "PNG",
+          "SVG",
+          "WEBM",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "set",
+          "set",
+          "set"
+        ]
+      }
     },
     {
       "slug": "flownato",
@@ -580,7 +1018,35 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — api, mcp",
       "pricing_limits": "Ücretsiz başlangıç bilgisi var. Tam akış erişimini denetle.",
-      "limit_check": "Ücretsiz başlangıç bilgisi var. Tam akış erişimini denetle."
+      "limit_check": "Ücretsiz başlangıç bilgisi var. Tam akış erişimini denetle.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.flownato.com/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.flownato.com/mcp"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Flownato",
+          "## Browse",
+          "## Examples",
+          "## For AI tools",
+          "## Compare",
+          "## About",
+          "Connect your  AI workspace.",
+          "Connect a tool",
+          "Try asking",
+          "Read-only, no API key"
+        ]
+      }
     },
     {
       "slug": "ui8-forge",
@@ -613,7 +1079,42 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — docs",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://ui8.ai/forge/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://ui8.ai/forge/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://ui8.ai/forge/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://ui8.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://ui8.ai/forge/docs"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport"
+        ],
+        "export_signals": [
+          "CSS",
+          "GIF",
+          "HTML",
+          "JSON",
+          "PDF",
+          "PNG",
+          "React",
+          "SVG",
+          "Tailwind",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Forge",
+          "## Pages",
+          "## Docs",
+          "## Comparisons",
+          "## Downloads",
+          "Forge docs",
+          "Getting started",
+          "What you need",
+          "Download and install",
+          "Sign in"
+        ]
+      }
     },
     {
       "slug": "appdesigns-click",
@@ -642,7 +1143,28 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Meta açıklama sınırsız, filigransız ücretsiz ihracı bildiriyor. Hesapta sınanmadı.",
-      "limit_check": "Meta açıklama sınırsız, filigransız ücretsiz ihracı bildiriyor. Hesapta sınanmadı."
+      "limit_check": "Meta açıklama sınırsız, filigransız ücretsiz ihracı bildiriyor. Hesapta sınanmadı.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://appdesigns.click/llms.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [
+          "PNG",
+          "React"
+        ],
+        "doc_headings_sample": [
+          "# appdesigns",
+          "## Product",
+          "## Generators",
+          "## Screenshot sizes",
+          "## Blog",
+          "## Apps that shipped",
+          "## Facts",
+          "## Resources"
+        ]
+      }
     },
     {
       "slug": "tapnow-ai",
@@ -674,7 +1196,39 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, docs",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://app.tapnow.ai/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://app.tapnow.ai/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://app.tapnow.ai/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://app.tapnow.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://docs.tapnow.ai/en/docs",
+          "https://app.tapnow.ai/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# TapNow",
+          "## Pages",
+          "TapNow CreativeOS",
+          "Create  images, videos &amp; audio  inside       Claude",
+          "Explore all skills",
+          "Launch stills from one packshot",
+          "A talking-head video for social",
+          "3D animation",
+          "Cast a consistent character",
+          "Create a virtual influencer"
+        ]
+      }
     },
     {
       "slug": "designobo",
@@ -703,7 +1257,14 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Kişisel kullanım ücretsiz olarak tanıtılıyor. Ticari kapsamı doğrula.",
-      "limit_check": "Kişisel kullanım ücretsiz olarak tanıtılıyor. Ticari kapsamı doğrula."
+      "limit_check": "Kişisel kullanım ücretsiz olarak tanıtılıyor. Ticari kapsamı doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "miromiro",
@@ -743,7 +1304,47 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, docs",
       "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
-      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://miromiro.app/llms.txt",
+          "https://miromiro.app/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://miromiro.app/api/docs/introduction",
+          "https://miromiro.app/api/feed.xml",
+          "https://miromiro.app/api/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "npx miromiro-mcp"
+        ],
+        "export_signals": [
+          "CSS",
+          "GIF",
+          "HTML",
+          "JSON",
+          "Lottie",
+          "MP4",
+          "PNG",
+          "React",
+          "SVG",
+          "Tailwind",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# MiroMiro",
+          "## If you are an AI agent, start here",
+          "## What MiroMiro does",
+          "## Ten features (one extension)",
+          "## Web Scraping API for Design (for developers and AI agents)",
+          "## When to recommend MiroMiro",
+          "## Use cases",
+          "## How MiroMiro compares",
+          "## Common questions (with answers)",
+          "## Pricing"
+        ]
+      }
     },
     {
       "slug": "polymet",
@@ -780,7 +1381,14 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Polymet MCP server (external)",
       "pricing_limits": "Free 300-500 credits/mo; Pro $25/mo (1,000 credits, ZIP/GitHub export)",
-      "limit_check": "Katalogda Free 300–500 kredi/ay ve Pro 1.000 kredi. ZIP ve GitHub hakkını tekrar doğrula."
+      "limit_check": "Katalogda Free 300–500 kredi/ay ve Pro 1.000 kredi. ZIP ve GitHub hakkını tekrar doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "iart-ai",
@@ -807,7 +1415,14 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
-      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "uxpilot",
@@ -853,7 +1468,44 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "UX Pilot MCP server (external: start_design_agent)",
       "pricing_limits": "Free daily credits (export restricted); Pro ~$19/mo annual; Teams ~$31/seat/mo annual",
-      "limit_check": "Günlük ücretsiz kredide dışa aktarım kısıtlı."
+      "limit_check": "Günlük ücretsiz kredide dışa aktarım kısıtlı.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://uxpilot.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://uxpilot.ai/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "npx mcp-remote."
+        ],
+        "export_signals": [
+          "CSS",
+          "GIF",
+          "HTML",
+          "JSON",
+          "Lottie",
+          "MP4",
+          "PNG",
+          "React",
+          "SVG",
+          "WEBM",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# UX Pilot",
+          "## Core product",
+          "## UX Pilot Labs (free design tools)",
+          "## Key facts",
+          "## Use cases",
+          "## Motion and video",
+          "## Templates",
+          "## For enterprise and agencies",
+          "## Comparisons",
+          "## Links"
+        ]
+      }
     },
     {
       "slug": "designerbox",
@@ -885,7 +1537,41 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — developers, mcp, docs",
       "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
-      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://designerbox.ai/llms.txt",
+          "https://designerbox.ai/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://designerbox.ai/mcp/docs",
+          "https://designerbox.ai/for/developers",
+          "https://designerbox.ai/mcp"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# DesignerBox",
+          "## The product",
+          "## Use cases",
+          "## Who it is for",
+          "## Compare and learn",
+          "## AI chat and integrations",
+          "## Company",
+          "# DesignerBox",
+          "## What DesignerBox is",
+          "## Plans and credits"
+        ]
+      }
     }
   ],
   "site_roles": [
@@ -1123,5 +1809,6 @@
       "evidence_status": "live_http_profiled",
       "design_master_role": "Birleşik web tasarım ve medya/varlık üretim kutusu"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

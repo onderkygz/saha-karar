@@ -93,7 +93,22 @@
         "designkit_query_editable_pptx",
         "designkit_feedback",
         "designkit_resume_after_recharge"
-      ]
+      ],
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.designkit.com/llms.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [
+          "MP4",
+          "PNG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# https://www.designkit.com llms.txt"
+        ]
+      }
     }
   ],
   "site_roles": [
@@ -106,5 +121,6 @@
       "evidence_status": "live_mcp_introspected",
       "design_master_role": "Sunum/PPTX ve görsel varlık üretim platformu"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

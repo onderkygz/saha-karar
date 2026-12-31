@@ -177,6 +177,23 @@
       "check": "Kapanış mesajının ekranda okunabildiği süreyi ölç.",
       "fix": "Son mesaj için sabit okuma payı ayır.",
       "evidence_status": "recommended"
+    },
+    {
+      "slug": "invideo",
+      "risk": "Doğrudan medya yükleme sınırı (5 GB / 15 dk)",
+      "check": "Dosya boyutu ve süre start_upload öncesi ölçülmeli.",
+      "fix": "5 GB / 15 dk sınırını aşan dosyalarda `invideo asset upload` kullan.",
+      "evidence_status": "verified_doc",
+      "source": "invideo:get_help(the_notebook)"
+    },
+    {
+      "slug": "remotion",
+      "risk": "Non-interactive ortamda eksik composition-id",
+      "check": "CLI komutunda composition-id ve --props JSON geçerliliği kontrol edilmeli.",
+      "fix": "Her zaman `npx remotion render <entry> <composition-id> out.mp4 --props=./props.json` biçimini kullan.",
+      "evidence_status": "verified_doc",
+      "source": "context7:/remotion-dev/remotion"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

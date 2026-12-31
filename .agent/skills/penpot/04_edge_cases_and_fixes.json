@@ -27,6 +27,15 @@
       "check": "SVG viewBox sınırında dış konturu ve 16 px ölçekte iç boşluğu iki zeminde karşılaştır.",
       "fix": "Şekil sınırına yarım çizgi kalınlığını da dahil ederek tekrar çıkar.",
       "evidence_status": "recommended"
+    },
+    {
+      "slug": "penpot",
+      "risk": "execute_code çift loglama",
+      "check": "Return edilen veri ayrıca console.log ile basılmamalı.",
+      "fix": "execute_code içinde return edilen nesneyi ikinci kez loglama.",
+      "evidence_status": "verified_doc",
+      "source": "penpot:high_level_overview"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

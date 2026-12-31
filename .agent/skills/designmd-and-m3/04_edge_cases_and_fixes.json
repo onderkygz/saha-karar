@@ -54,6 +54,15 @@
       "check": "Dar görünümde sütun sırası ve bağlantı metni korunmalı.",
       "fix": "Blokların kaynak sırasını değiştir ve aynı şablonu tekrar yükle.",
       "evidence_status": "recommended"
+    },
+    {
+      "slug": "material-angular",
+      "risk": "M2 ve M3 tema karışımı",
+      "check": "v19+ projelerde @include mat.theme() ve --mat-sys-* kullanılmalı.",
+      "fix": "Eski M2 tokenlarını --mat-sys-* sistem belirteçlerine taşı.",
+      "evidence_status": "verified_doc",
+      "source": "context7:/websites/material_angular_dev"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

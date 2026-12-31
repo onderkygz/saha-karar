@@ -352,3 +352,35 @@ Aynı ürünle kare ve dikey kompozisyon dene. Marka alanını sabit tut ve yaln
 ## [ÖĞRENİM SETİ GÜNCELLEMESİ (SELF-TRAINING LOG)]
 
 Bu pakette 26 URL kaydı işlendi. Yeniden ölçümde tarih ve sürümle birlikte collectui için şu kontrolün sonucunu kaydet — Etiket ile alan mesafesi gruplar arası boşluktan küçük olmalı. HTTP değişimini 01’e, yöntem ve plan değişimini 02’ye, sınanmış akışı 03’e, engel ve yeniden deneme sonucunu 04’e işle. Oturum değerlerini saklama.
+
+<!-- OFFICIAL_DOCS_SYNC_2026_12_31 -->
+## Resmi Doküman Havuzu (`llms.txt` / `/docs` / `context7`)
+
+| Araç | Resmi `llms.txt` | Doğrulanan Doküman | Context7 Kütüphane | CLI / Komut Örnekleri |
+|---|---|---|---|---|
+| `collectui` | yok | yok | yok | yok |
+| `dribbble` | yok | yok | yok | yok |
+| `bestsaaswebdesigns` | https://bestsaaswebdesigns.com/llms.txt | https://pilotfox.app/api/s.js | yok | `claude mcp add --transport`, `codex mcp add bestsaaswebdesigns` |
+| `saasframe` | https://www.saasframe.io/llms.txt | yok | yok | yok |
+| `b12` | https://www.b12.io/llms.txt | https://www.b12.io/client-intake-forms | yok | yok |
+| `brilliant-design` | https://brilliant.design/llms.txt | https://brilliant.design/docs/editor/vectors | yok | `claude mcp add --scope`, `claude mcp add --transport` |
+| `gethumandesign` | https://www.gethumandesign.com/llms.txt | https://www.gethumandesign.com/tr/docs/ | yok | `claude mcp add --transport`, `codex mcp add gethumandesign` |
+| `ifact` | https://ifact.net/llms.txt | https://ifact.net/en/docs | yok | yok |
+| `regards-design` | https://www.regards.design/llms.txt | https://www.regards.design/docs | yok | yok |
+| `wonder-design` | https://wonder.design/llms.txt | https://wonder.design/docs/wonder-mcp | yok | `claude mcp add --transport`, `codex mcp add wonder` |
+| `better-design` | https://better-design.com/llms.txt | https://better-design.com/mcp/install/claude | yok | `claude mcp add --scope`, `claude mcp add --transport` |
+| `nyainteriors` | https://nyainteriors.com/llms.txt | https://nyainteriors.com/developers | yok | yok |
+| `superdesign` | https://superdesign.dev/llms.txt | https://superdesign.dev/docs | yok | yok |
+| `vibrant-design` | https://vibrant.design/llms.txt | https://vibrant.design/sections/docs | yok | yok |
+| `aiverse-design` | https://aiverse.design/llms.txt | https://aiverse.design/mcp | yok | yok |
+| `setdesign` | yok | https://setdesign.app/docs | yok | yok |
+| `flownato` | https://www.flownato.com/llms.txt | https://www.flownato.com/mcp | yok | yok |
+| `ui8-forge` | https://ui8.ai/llms.txt | https://ui8.ai/forge/docs | yok | `claude mcp add --transport` |
+| `appdesigns-click` | https://appdesigns.click/llms.txt | yok | yok | yok |
+| `tapnow-ai` | https://app.tapnow.ai/llms.txt | https://docs.tapnow.ai/en/docs | yok | `claude mcp add --transport` |
+| `designobo` | yok | yok | yok | yok |
+| `miromiro` | https://miromiro.app/llms.txt | https://miromiro.app/api/docs/introduction | yok | `claude mcp add --transport`, `npx miromiro-mcp` |
+| `polymet` | yok | yok | yok | yok |
+| `iart-ai` | yok | yok | yok | yok |
+| `uxpilot` | https://uxpilot.ai/llms.txt | https://uxpilot.ai/mcp | yok | `claude mcp add --transport`, `npx mcp-remote.` |
+| `designerbox` | https://designerbox.ai/llms.txt | https://designerbox.ai/mcp/docs | yok | yok |

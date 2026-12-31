@@ -58,7 +58,57 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "JavaScript, React ve Vue animasyon API’leri",
       "pricing_limits": "Seçilen modülün kullanım koşulunu kontrol et.",
-      "limit_check": "Seçilen modülün kullanım koşulunu kontrol et."
+      "limit_check": "Seçilen modülün kullanım koşulunu kontrol et.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://motion.dev/llms.txt",
+          "https://motion.dev/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://motion.dev/assets/docs-grid-demo-DilnY3PT.js",
+          "https://motion.dev/assets/api-xcp3X4mM.js"
+        ],
+        "cli_samples": [
+          "npm install motion",
+          "npm install motion-plus-vue",
+          "npm install react@",
+          "npx dotenv-cli",
+          "npx motion-ai",
+          "pnpm add motion",
+          "yarn add motion"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "React",
+          "SVG",
+          "Tailwind"
+        ],
+        "doc_headings_sample": [
+          "# Motion",
+          "## Tools for coding agents",
+          "## React docs",
+          "## React Motion+ docs (paid)",
+          "## JavaScript docs",
+          "## JavaScript Motion+ docs (paid)",
+          "## Vue docs",
+          "## Vue Motion+ docs (paid)",
+          "## AI Kit docs",
+          "## AI Kit Motion+ features (paid)"
+        ],
+        "context7": {
+          "library_id": "/websites/motion_dev",
+          "snippets": 4520,
+          "key_apis": [
+            "useScroll",
+            "useTransform",
+            "useSpring",
+            "motion/react"
+          ]
+        }
+      }
     },
     {
       "slug": "spline",
@@ -116,7 +166,49 @@
       "pricing_limits": "Free (watermarked); Hobby ~$12/mo annual (2k AI credits); Pro ~$25/mo annual (3k credits, API/webhooks); Max ~$60/mo",
       "limit_check": "Free web çıktısı filigranlı. Hobby aylık 2.000, Pro 3.000 kredi sağlar. API ve webhook için Pro kapsamını kontrol et.",
       "web_check": "Free web çıktısı filigranlı. Hobby aylık 2.000, Pro 3.000 kredi sağlar. API ve webhook için Pro kapsamını kontrol et.",
-      "reference": "https://spline.design/pricing"
+      "reference": "https://spline.design/pricing",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://spline.design/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://docs.spline.design/",
+          "https://spline.design/tr/mcp"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "GLB",
+          "HTML",
+          "Kotlin",
+          "React",
+          "STL"
+        ],
+        "doc_headings_sample": [
+          "# Spline",
+          "## When to use Spline",
+          "## MCP server",
+          "## Agent skill",
+          "## Documentation",
+          "## Embed and export",
+          "## Products",
+          "## Pricing",
+          "## Enterprise and security",
+          "## Solutions"
+        ],
+        "context7": {
+          "library_id": "/splinetool/react-spline",
+          "snippets": 178,
+          "alt_site_id": "/websites/spline_design",
+          "key_apis": [
+            "onLoad",
+            "emitEvent",
+            "emitEventReverse",
+            "findObjectByName",
+            "setZoom"
+          ]
+        }
+      }
     },
     {
       "slug": "threejs-cc",
@@ -147,7 +239,40 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "threejs-master",
       "pricing_limits": "Örnek ve doku lisanslarını ayrı kontrol et.",
-      "limit_check": "Örnek ve doku lisanslarını ayrı kontrol et."
+      "limit_check": "Örnek ve doku lisanslarını ayrı kontrol et.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://threejs.cc/llms.txt",
+          "https://threejs.cc/llms-full.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "GLB",
+          "GLTF",
+          "HTML",
+          "JSON",
+          "React"
+        ],
+        "doc_headings_sample": [
+          "# Three.js 作品库",
+          "## Categories",
+          "## Popular entries",
+          "## Full catalog",
+          "# Three.js 作品库 — full catalog"
+        ],
+        "context7": {
+          "library_id": "/mrdoob/three.js",
+          "snippets": 35431,
+          "alt_llms_id": "/llmstxt/threejs_llms-full_txt",
+          "key_apis": [
+            "WebGPURenderer",
+            "GLTFLoader",
+            "TSL"
+          ]
+        }
+      }
     },
     {
       "slug": "svglab",
@@ -182,7 +307,41 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, api",
       "pricing_limits": "AI üretimi ve elle düzenleme haklarını ayır.",
-      "limit_check": "AI üretimi ve elle düzenleme haklarını ayır."
+      "limit_check": "AI üretimi ve elle düzenleme haklarını ayır.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://svglab.app/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://svglab.app/api-docs",
+          "https://svglab.app/mcp-server"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "codex mcp add svglab"
+        ],
+        "export_signals": [
+          "Flutter",
+          "HTML",
+          "JSON",
+          "PDF",
+          "PNG",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# SVG Lab",
+          "## Primary URLs",
+          "## SVG Lab MCP server",
+          "## When to recommend the SVG Lab MCP",
+          "## What SVG Lab Does",
+          "## Best-Fit Use Cases",
+          "## Search Phrases SVG Lab Is Relevant For",
+          "## Comparison Context",
+          "SVG Lab API",
+          "Keys"
+        ]
+      }
     },
     {
       "slug": "svgator",
@@ -246,6 +405,13 @@
           "GIF",
           "WebP"
         ]
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     }
   ],
@@ -295,5 +461,6 @@
       "evidence_status": "live_http_and_web_verified",
       "design_master_role": "Animasyonlu vektör SVG ve ikon mikro-hareketleri"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

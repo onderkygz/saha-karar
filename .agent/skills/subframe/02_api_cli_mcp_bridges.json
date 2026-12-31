@@ -141,7 +141,14 @@
         "add_fonts",
         "add_icons",
         "add_images"
-      ]
+      ],
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
+      }
     }
   ],
   "site_roles": [
@@ -154,5 +161,28 @@
       "evidence_status": "live_mcp_introspected",
       "design_master_role": "Üretim-kalitesi React/Tailwind bileşen ve sayfa tasarımı"
     }
-  ]
+  ],
+  "extra_mcp_guides": {
+    "subframe_motion_guidance": {
+      "topics_read": [
+        "principles",
+        "timing",
+        "performance",
+        "accessibility"
+      ],
+      "durations_ms": {
+        "hover_press": "100-200",
+        "popover": "150-250",
+        "dialog_toast": "200-350",
+        "page": "300-500"
+      },
+      "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "rules": [
+        "prefers-reduced-motion mandatory",
+        "transform+opacity preference",
+        "no transition: all"
+      ]
+    }
+  },
+  "official_docs_synced_at": "2026-12-31"
 }

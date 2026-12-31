@@ -44,3 +44,10 @@ designkit_get_profile sonrası designkit_prepare_upload ile tek görsel hazırla
 ## [ÖĞRENİM SETİ GÜNCELLEMESİ (SELF-TRAINING LOG)]
 
 Bu pakette 1 URL kaydı işlendi. Yeniden ölçümde tarih ve sürümle birlikte designkit için şu kontrolün sonucunu kaydet — PPTX’i yeniden aç. İlk, en yoğun ve son slaytta metni seç, başlık taşmasını ve resim oranını denetle. HTTP değişimini 01’e, yöntem ve plan değişimini 02’ye, sınanmış akışı 03’e, engel ve yeniden deneme sonucunu 04’e işle. Oturum değerlerini saklama.
+
+<!-- OFFICIAL_DOCS_SYNC_2026_12_31 -->
+## Resmi Doküman Havuzu (`llms.txt` / `/docs` / `context7`)
+
+| Araç | Resmi `llms.txt` | Doğrulanan Doküman | Context7 Kütüphane | CLI / Komut Örnekleri |
+|---|---|---|---|---|
+| `designkit` | https://www.designkit.com/llms.txt | yok | yok | yok |

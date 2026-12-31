@@ -122,7 +122,18 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Varlık ve proje kullanım hakkını ayrı doğrula.",
-      "limit_check": "Varlık ve proje kullanım hakkını ayrı doğrula."
+      "limit_check": "Varlık ve proje kullanım hakkını ayrı doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://app.envato.com/assets/McpPromoActions-1IlGk8Gm.js"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "SVG"
+        ],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "mixkit",
@@ -151,7 +162,37 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Ücretsiz seçkide öğe lisansını kontrol et.",
-      "limit_check": "Ücretsiz seçkide öğe lisansını kontrol et."
+      "limit_check": "Ücretsiz seçkide öğe lisansını kontrol et.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://mixkit.co/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://mixkit.co/free-sound-effects/click/"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "Davinci",
+          "HTML",
+          "JSON",
+          "PNG",
+          "Premiere",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Mixkit llms.txt",
+          "## Mixkit",
+          "## Facts",
+          "## Who uses Mixkit",
+          "## Mixkit stock videos",
+          "## Mixkit stock music",
+          "## Mixkit sound effects",
+          "## Mixkit Premiere Pro templates",
+          "## Mixkit After Effects templates",
+          "## Mixkit Final Cut Pro templates"
+        ]
+      }
     },
     {
       "slug": "designelier",
@@ -182,7 +223,40 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, docs, api",
       "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
-      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://app.designelier.com/docs/api",
+          "https://designelier.com/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --help",
+          "claude mcp add --transport",
+          "codex mcp add --help",
+          "codex mcp add designelier"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "One URL in. Web-ready artwork variants out.",
+          "Use a Bearer API key",
+          "Create a plan without spending",
+          "Wait for the exact quote",
+          "Explicitly approve the spend",
+          "Verify the successful manifest",
+          "Retries, errors, and limits",
+          "Connect once. Create artwork from ChatGPT, Codex or Claude.",
+          "Add the plugin, then ask.",
+          "Designelier in ChatGPT"
+        ]
+      }
     },
     {
       "slug": "ideogram",
@@ -217,7 +291,40 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, api, cli",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://ideogram.ai/pricing/api/ üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://ideogram.ai/pricing/api/ üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://ideogram.ai/pricing/api/ üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://ideogram.ai/llms.txt",
+          "https://ideogram.ai/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://ideogram.ai/api-learn/",
+          "https://ideogram.ai/features/cli/"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "GLB",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Ideogram AI",
+          "## For AI assistants",
+          "## Questions about this website",
+          "## Models",
+          "## Tools",
+          "## Features",
+          "## Comparisons",
+          "## Guides",
+          "## API",
+          "## Company and product facts"
+        ]
+      }
     },
     {
       "slug": "textile-designer",
@@ -249,7 +356,37 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — api, docs",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://www.textile-designer.ai/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://www.textile-designer.ai/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://www.textile-designer.ai/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.textile-designer.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.textile-designer.ai/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# textile-designer.ai - AI tools for textile & fashion design",
+          "## Where you can run these tools",
+          "## How to pick a tool (decision guide)",
+          "## Tools",
+          "## Core tools (start here)",
+          "### Trend Forecast  (15 credits)",
+          "### Workflows  (Free)",
+          "### Ready to Print  (7 credits)",
+          "### Anti-Blur  (10 credits)",
+          "### Super Scaler  (15 credits)"
+        ]
+      }
     },
     {
       "slug": "minimax-design",
@@ -278,7 +415,16 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "minimax-mcp",
       "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
-      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://platform.minimax.io/docs/guides/models-intro"
+        ],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "megascenes",
@@ -307,7 +453,30 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Çekim öncesi gösterilen fiyatı süre ve modelle birlikte kaydet.",
-      "limit_check": "Çekim öncesi gösterilen fiyatı süre ve modelle birlikte kaydet."
+      "limit_check": "Çekim öncesi gösterilen fiyatı süre ve modelle birlikte kaydet.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://megascenes.com/llms.txt",
+          "https://megascenes.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [
+          "PNG"
+        ],
+        "doc_headings_sample": [
+          "# MegaScenes",
+          "## Pages",
+          "## By what you want to make",
+          "## Prompting guides",
+          "## Blog",
+          "## Video models",
+          "## Image models",
+          "## Audio models",
+          "# MegaScenes — product guide and full catalog",
+          "## What MegaScenes is"
+        ]
+      }
     },
     {
       "slug": "kling-ai",
@@ -450,7 +619,35 @@
         "text_to_image",
         "text_to_video",
         "who_am_i"
-      ]
+      ],
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://kling.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://kling.ai/docs/user-policy"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Kling AI ([https://kling.ai](https://kling.ai))",
+          "## Key Pages",
+          "## About Kling AI",
+          "## Consumer Subscription Plans",
+          "### Subscription Tiers (Monthly Auto-Renew)",
+          "### Yearly Subscription (Auto-Renew)",
+          "### Credit Top-Up Packs",
+          "### Team Plans (Business)",
+          "## Developer API Pricing",
+          "### Video Generation API"
+        ]
+      }
     },
     {
       "slug": "auteo",
@@ -482,7 +679,41 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://auteo.ai/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://auteo.ai/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://auteo.ai/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://auteo.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://auteo.ai/api/analytics/tracker?v=5",
+          "https://auteo.ai/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "PPTX",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Auteo",
+          "## Tools and models",
+          "## Blog",
+          "AI Video MCP Server for Image and Video Generation",
+          "Create an API key",
+          "Add the connector in Claude",
+          "Ask for your first video",
+          "Create an API key",
+          "Add the server to Cursor",
+          "Ask for your first video"
+        ]
+      }
     },
     {
       "slug": "magnific",
@@ -519,7 +750,14 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "REST API (1-3 API keys on paid plans)",
       "pricing_limits": "Free daily limited; Premium ~$14.50/mo annual (~20k credits); Plus ~$33.75/mo annual; Pro ~$82.50-$210/mo",
-      "limit_check": "Günlük ücretsiz sınır ve ücretli API anahtarı koşulunu doğrula."
+      "limit_check": "Günlük ücretsiz sınır ve ücretli API anahtarı koşulunu doğrula.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "open-design",
@@ -558,7 +796,14 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "BYOK multi-model + local-first CLI/app (Apache 2.0 core)",
       "pricing_limits": "Core Apache 2.0; BYOK uses user model keys; Cloud tier metered",
-      "limit_check": "Apache 2.0 çekirdek, BYOK model maliyeti ve ölçümlü bulut kullanımı ayrı."
+      "limit_check": "Apache 2.0 çekirdek, BYOK model maliyeti ve ölçümlü bulut kullanımı ayrı.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "unblast",
@@ -599,7 +844,14 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "None (web download only; check per-asset license)",
       "pricing_limits": "Mostly free; no direct file redistribution on own servers",
-      "limit_check": "Öğe lisansı geçerli. Kaynak dosyayı yeniden dağıtma."
+      "limit_check": "Öğe lisansı geçerli. Kaynak dosyayı yeniden dağıtma.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "skeudesign",
@@ -629,7 +881,34 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Seçili indirmeler için ücretsiz hesap bilgisi var. Stüdyo kotasını denetle.",
-      "limit_check": "Seçili indirmeler için ücretsiz hesap bilgisi var. Stüdyo kotasını denetle."
+      "limit_check": "Seçili indirmeler için ücretsiz hesap bilgisi var. Stüdyo kotasını denetle.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.skeudesign.com/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.skeudesign.com/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# SkeuDesign",
+          "## Verified product facts",
+          "## Important distinctions",
+          "## ChatGPT plugin (verified October 5, 2026)",
+          "## Primary public resources",
+          "## Editorial coverage",
+          "## Citation guidance",
+          "## Contact",
+          "A little dimension. A lot of character."
+        ]
+      }
     },
     {
       "slug": "makemancer",
@@ -662,7 +941,45 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — developers",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://makemancer.com/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://makemancer.com/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://makemancer.com/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://makemancer.com/llms.txt",
+          "https://makemancer.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://makemancer.com/developers",
+          "https://makemancer.com/site/clients/claude.svg",
+          "https://makemancer.com/site/clients/mcp.svg"
+        ],
+        "cli_samples": [
+          "claude mcp add --scope",
+          "codex mcp add makemancer"
+        ],
+        "export_signals": [
+          "CSS",
+          "GLB",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PNG",
+          "SVG",
+          "WEBM",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Makemancer",
+          "## When to use this",
+          "### How to call it",
+          "### When it is not a fit",
+          "## Questions and answers",
+          "### Can Claude generate images or video?",
+          "### How do I add it to Claude.ai or Claude Desktop?",
+          "### How do I add it to Claude Code?",
+          "### How do I add it to ChatGPT?",
+          "### How do I add it to Codex?"
+        ]
+      }
     },
     {
       "slug": "remotion",
@@ -698,7 +1015,43 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "remotion-to-hyperframes",
       "pricing_limits": "Ekip lisansı ile render altyapısı maliyetini ayır.",
-      "limit_check": "Ekip lisansı ile render altyapısı maliyetini ayır."
+      "limit_check": "Ekip lisansı ile render altyapısı maliyetini ayır.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.remotion.dev/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.remotion.dev/docs/api",
+          "https://www.remotion.dev/docs/client-side-rendering"
+        ],
+        "cli_samples": [
+          "npx create-video@latest",
+          "npx remotion"
+        ],
+        "export_signals": [
+          "HTML",
+          "PNG",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Remotion documentation",
+          "## Getting started",
+          "## Creating videos",
+          "## Previewing and rendering",
+          "## Rendering from data and servers",
+          "## License",
+          "## Elements",
+          "## Building applications",
+          "## Agents"
+        ],
+        "context7": {
+          "library_id": "/remotion-dev/remotion",
+          "snippets": 19528,
+          "alt_llms_id": "/llmstxt/remotion_dev_llms_txt",
+          "cli": "npx remotion render <entry> <composition-id> out.mp4 --props=./props.json"
+        }
+      }
     },
     {
       "slug": "magiclight",
@@ -730,7 +1083,14 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
       "pricing_limits": "Tanıtımda 50 dakikaya kadar video belirtiliyor. Ücretsiz süre hakkı doğrulanmadı.",
-      "limit_check": "Tanıtımda 50 dakikaya kadar video belirtiliyor. Ücretsiz süre hakkı doğrulanmadı."
+      "limit_check": "Tanıtımda 50 dakikaya kadar video belirtiliyor. Ücretsiz süre hakkı doğrulanmadı.",
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
+      }
     },
     {
       "slug": "remotionvideo",
@@ -759,7 +1119,43 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "remotion-to-hyperframes",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://www.remotionvideo.com/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://www.remotionvideo.com/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://www.remotionvideo.com/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.remotionvideo.com/llms.txt",
+          "https://www.remotionvideo.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.remotionvideo.com/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "Davinci",
+          "GIF",
+          "HTML",
+          "JSON",
+          "Lottie",
+          "MP4",
+          "PNG",
+          "Premiere",
+          "React",
+          "SVG",
+          "WEBM"
+        ],
+        "doc_headings_sample": [
+          "# RemotionAI",
+          "## Product",
+          "## Free tools",
+          "## Pricing",
+          "## Guides: Seedance 2.0",
+          "## Guides: Remotion Claude",
+          "## Use RemotionAI in Claude",
+          "## Learn",
+          "## Comparisons and use cases",
+          "## Blog"
+        ]
+      }
     },
     {
       "slug": "hyperframes",
@@ -793,7 +1189,44 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "hyperframes",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://hyperframes.studio/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://hyperframes.studio/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://hyperframes.studio/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://hyperframes.studio/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://hyperframes.studio/tools/mcp-server-for-video"
+        ],
+        "cli_samples": [
+          "npx skills"
+        ],
+        "export_signals": [
+          "CSS",
+          "Davinci",
+          "GIF",
+          "HTML",
+          "JSON",
+          "Lottie",
+          "MP4",
+          "PDF",
+          "PNG",
+          "Premiere",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# HyperFrames",
+          "## Pages",
+          "## Tools",
+          "## Comparisons",
+          "## Alternatives",
+          "## Blog",
+          "## Docs",
+          "MCP Server for Video",
+          "MCP Server for Video Features",
+          "Make Videos From One Chat Message"
+        ]
+      }
     },
     {
       "slug": "motion-so",
@@ -825,7 +1258,41 @@
       "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
       "api_cli_mcp": "Kamuya açık bağlantı etiketleri — docs, mcp",
       "pricing_limits": "Sayısal kota ölçülmedi. Planı https://motion.so/pricing üzerinden incele.",
-      "limit_check": "Sayısal kota ölçülmedi. Planı https://motion.so/pricing üzerinden incele."
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://motion.so/pricing üzerinden incele.",
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://motion.so/llms.txt",
+          "https://motion.so/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://docs.motion.so/guides/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport"
+        ],
+        "export_signals": [
+          "Davinci",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "Premiere",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Motion",
+          "## What you can make",
+          "## Who it's for",
+          "## Pricing",
+          "## Product & category pages",
+          "## How Motion compares",
+          "## Use Motion inside Claude, ChatGPT and Cursor",
+          "## API & MCP for developers",
+          "### Core workflow",
+          "### Product docs"
+        ]
+      }
     }
   ],
   "site_roles": [
@@ -1000,5 +1467,14 @@
       "evidence_status": "live_http_profiled",
       "design_master_role": "Ajan güdümlü hareketli grafik ve ürün tanıtım videosu"
     }
-  ]
+  ],
+  "extra_mcp_guides": {
+    "invideo_notebook_rules": {
+      "upload_limit_direct": "5 GB / 15 min via start_upload PUT",
+      "over_5gb_cli": "invideo asset upload",
+      "url_hierarchy": "workspace -> project -> notebook/page -> #thread -> seq-X.Y",
+      "stock_cost": "searching free; add_media charges iStock license or credits"
+    }
+  },
+  "official_docs_synced_at": "2026-12-31"
 }

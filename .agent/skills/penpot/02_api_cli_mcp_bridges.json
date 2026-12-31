@@ -80,7 +80,43 @@
         "high_level_overview",
         "import_image",
         "penpot_api_info"
-      ]
+      ],
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://penpot.app/llms.txt",
+          "https://penpot.app/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://penpot.app/ai/mcp-server"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "GIF",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Penpot",
+          "## Product",
+          "## AI Workflows",
+          "## Ecosystem",
+          "## Buyer Research",
+          "## About",
+          "## Optional",
+          "# Penpot — Full Reference for AI Systems",
+          "## Penpot Roadmap",
+          "### Available (16)"
+        ],
+        "context7": {
+          "library_id": "/penpot/penpot-mcp",
+          "snippets": 495,
+          "alt_export_id": "/penpot/penpot-export",
+          "api_interface": "Penpot (createRectangle/Board/Ellipse/Path/Boolean/Text, createShapeFromSvg, generateMarkup, generateStyle, generateFontFaces, alignHorizontal, flatten)"
+        }
+      }
     }
   ],
   "site_roles": [
@@ -93,5 +129,6 @@
       "evidence_status": "live_mcp_introspected",
       "design_master_role": "Birincil açık kaynak tasarım aracı: vektör, kanvas, SVG ve tokenlar"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

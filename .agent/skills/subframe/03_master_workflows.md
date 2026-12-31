@@ -44,3 +44,16 @@ list_projects ile Dijital Abi (8898df79cd9c) hedefini doğrula. get_theme ve get
 ## [ÖĞRENİM SETİ GÜNCELLEMESİ (SELF-TRAINING LOG)]
 
 Bu pakette 1 URL kaydı işlendi. Yeniden ölçümde tarih ve sürümle birlikte subframe için şu kontrolün sonucunu kaydet — Yerel JSX ile kanvas görüntüsünde devre dışı düğme, odak halkası ve uzun etiket satırını kıyasla. Git farkında özel dosyayı denetle. HTTP değişimini 01’e, yöntem ve plan değişimini 02’ye, sınanmış akışı 03’e, engel ve yeniden deneme sonucunu 04’e işle. Oturum değerlerini saklama.
+
+<!-- OFFICIAL_DOCS_SYNC_2026_12_31 -->
+## Resmi Doküman Havuzu (`llms.txt` / `/docs` / `context7`)
+
+| Araç | Resmi `llms.txt` | Doğrulanan Doküman | Context7 Kütüphane | CLI / Komut Örnekleri |
+|---|---|---|---|---|
+| `subframe` | yok | yok | yok | yok |
+
+### Resmi Hareket ve Erişilebilirlik Kuralları (`subframe:get_motion_guidance`)
+- **Süreler:** hover/press/toggle `100-200 ms`, tooltip/menu/popover `150-250 ms`, dialog/drawer/toast `200-350 ms`, sayfa geçişi `300-500 ms` (çıkışlar ~%33 daha hızlı).
+- **Eğri:** `cubic-bezier(0.22, 1, 0.36, 1)` (güçlü ease-out); ürün UI'ında spring bounce `0`.
+- **Performans:** `transition: all` kullanma; `transform` ve `opacity` tercih et; yalnızca profilleme sonrası kapsamlı `will-change` ekle.
+- **Erişilebilirlik:** `prefers-reduced-motion` zorunlu; hareket tek başına anlam taşımaz, 5sn+ otomatik harekette durdurma kontrolü gerekir.

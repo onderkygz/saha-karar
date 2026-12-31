@@ -55,6 +55,13 @@
         ],
         "public_links": {},
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -75,6 +82,13 @@
         "detected_stack": [],
         "public_links": {},
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -122,6 +136,40 @@
             "observability"
           ]
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.netlify.com/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://docs.netlify.com/"
+        ],
+        "cli_samples": [
+          "npm install -g",
+          "npx -y",
+          "npx skills"
+        ],
+        "export_signals": [
+          "CSS",
+          "GIF",
+          "HTML",
+          "JSON",
+          "PNG",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Netlify",
+          "## Platform",
+          "## Solutions",
+          "## Company",
+          "## Resources",
+          "## Optional",
+          "Build your way",
+          "Building fundamentals",
+          "Primitives",
+          "Security and scale"
+        ]
       }
     },
     {
@@ -152,6 +200,42 @@
           "plan": "https://bestsaaswebdesigns.com/site/planetscale"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://bestsaaswebdesigns.com/llms.txt",
+          "https://bestsaaswebdesigns.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://pilotfox.app/api/s.js",
+          "https://bestsaaswebdesigns.com/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "codex mcp add bestsaaswebdesigns"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PNG",
+          "React",
+          "SVG",
+          "Tailwind"
+        ],
+        "doc_headings_sample": [
+          "# BestSaaSWebDesigns",
+          "## Core pages",
+          "## Browse by section type",
+          "## Browse by category",
+          "## Browse by visual style",
+          "## Browse by tech stack",
+          "## Comparisons",
+          "## Calculators",
+          "## Design glossary",
+          "## MCP server"
+        ]
       }
     },
     {
@@ -178,6 +262,26 @@
           "github": "https://github.com/crowdlinker"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://designmd.me/llms.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [
+          "npm install -g",
+          "npx skills"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML"
+        ],
+        "doc_headings_sample": [
+          "# DesignMD",
+          "## Core pages",
+          "## Writing",
+          "## Optional"
+        ]
       }
     },
     {
@@ -208,6 +312,26 @@
           "pricing_limits": "Free limited; Pro ~$15/mo annual; Team ~$20/seat/mo",
           "gate_note": "HTTP 429 rate-limited to direct script GET"
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.saasframe.io/llms.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": [
+          "# SaaSFrame",
+          "## Key facts",
+          "## Pricing (USD)",
+          "## Website page categories",
+          "## Product screen categories",
+          "## Most used website patterns",
+          "## Most used product patterns",
+          "## Blog articles",
+          "## Documentation",
+          "## Changelog"
+        ]
       }
     },
     {
@@ -239,6 +363,56 @@
           "github": "https://github.com/motiondivision/motion"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://motion.dev/llms.txt",
+          "https://motion.dev/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://motion.dev/assets/docs-grid-demo-DilnY3PT.js",
+          "https://motion.dev/assets/api-xcp3X4mM.js"
+        ],
+        "cli_samples": [
+          "npm install motion",
+          "npm install motion-plus-vue",
+          "npm install react@",
+          "npx dotenv-cli",
+          "npx motion-ai",
+          "pnpm add motion",
+          "yarn add motion"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "React",
+          "SVG",
+          "Tailwind"
+        ],
+        "doc_headings_sample": [
+          "# Motion",
+          "## Tools for coding agents",
+          "## React docs",
+          "## React Motion+ docs (paid)",
+          "## JavaScript docs",
+          "## JavaScript Motion+ docs (paid)",
+          "## Vue docs",
+          "## Vue Motion+ docs (paid)",
+          "## AI Kit docs",
+          "## AI Kit Motion+ features (paid)"
+        ],
+        "context7": {
+          "library_id": "/websites/motion_dev",
+          "snippets": 4520,
+          "key_apis": [
+            "useScroll",
+            "useTransform",
+            "useSpring",
+            "motion/react"
+          ]
+        }
       }
     },
     {
@@ -267,6 +441,42 @@
           "templates": "https://sleek.design/templates"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://sleek.design/llms.txt",
+          "https://sleek.design/llms-full.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [
+          "npx skills"
+        ],
+        "export_signals": [
+          "CSS",
+          "Flutter",
+          "HTML",
+          "JSON",
+          "Kotlin",
+          "PDF",
+          "PNG",
+          "React",
+          "SVG",
+          "Swift",
+          "Tailwind",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Sleek",
+          "## Product",
+          "## Compare",
+          "## Guides",
+          "## Templates",
+          "## Free tools",
+          "## Optional",
+          "# Sleek",
+          "## Core Features",
+          "## API & AI Agents"
+        ]
       }
     },
     {
@@ -292,6 +502,34 @@
           "cli": "https://www.b12.io/client-intake-forms"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.b12.io/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.b12.io/client-intake-forms"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "HTML",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# B12: AI Website and Web App Builder",
+          "## Key Pages",
+          "## Products",
+          "### Websites",
+          "### Client Engagement",
+          "### AI Tools",
+          "## Comparisons",
+          "## Company",
+          "## Plans",
+          "### DIY Plans"
+        ]
       }
     },
     {
@@ -337,6 +575,48 @@
           "pricing_limits": "Free (watermarked); Hobby ~$12/mo annual (2k AI credits); Pro ~$25/mo annual (3k credits, API/webhooks); Max ~$60/mo",
           "gate_note": "HTTP 200 probed"
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://spline.design/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://docs.spline.design/",
+          "https://spline.design/tr/mcp"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "GLB",
+          "HTML",
+          "Kotlin",
+          "React",
+          "STL"
+        ],
+        "doc_headings_sample": [
+          "# Spline",
+          "## When to use Spline",
+          "## MCP server",
+          "## Agent skill",
+          "## Documentation",
+          "## Embed and export",
+          "## Products",
+          "## Pricing",
+          "## Enterprise and security",
+          "## Solutions"
+        ],
+        "context7": {
+          "library_id": "/splinetool/react-spline",
+          "snippets": 178,
+          "alt_site_id": "/websites/spline_design",
+          "key_apis": [
+            "onLoad",
+            "emitEvent",
+            "emitEventReverse",
+            "findObjectByName",
+            "setZoom"
+          ]
+        }
       }
     },
     {
@@ -366,6 +646,48 @@
           "mcp": "https://brilliant.design/docs/mcp"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://brilliant.design/llms.txt",
+          "https://brilliant.design/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://brilliant.design/docs/editor/vectors",
+          "https://brilliant.design/docs/developers/blueprint"
+        ],
+        "cli_samples": [
+          "claude mcp add --scope",
+          "claude mcp add --transport",
+          "claude mcp add brilliant",
+          "codex mcp add brilliant",
+          "npx -y"
+        ],
+        "export_signals": [
+          "CSS",
+          "Flutter",
+          "GIF",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "React",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Brilliant",
+          "## For agents: connect now",
+          "## Docs",
+          "## Getting started",
+          "## The editor",
+          "## Built-in AI",
+          "## Files and workspace",
+          "## The platform",
+          "## Agents and MCP",
+          "## Design system"
+        ]
       }
     },
     {
@@ -412,6 +734,42 @@
             "Strict style fidelity from Penpot design"
           ]
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://penpot.app/llms.txt",
+          "https://penpot.app/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://penpot.app/ai/mcp-server"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "GIF",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Penpot",
+          "## Product",
+          "## AI Workflows",
+          "## Ecosystem",
+          "## Buyer Research",
+          "## About",
+          "## Optional",
+          "# Penpot — Full Reference for AI Systems",
+          "## Penpot Roadmap",
+          "### Available (16)"
+        ],
+        "context7": {
+          "library_id": "/penpot/penpot-mcp",
+          "snippets": 495,
+          "alt_export_id": "/penpot/penpot-export",
+          "api_interface": "Penpot (createRectangle/Board/Ellipse/Path/Boolean/Text, createShapeFromSvg, generateMarkup, generateStyle, generateFontFaces, alignHorizontal, flatten)"
+        }
       }
     },
     {
@@ -438,6 +796,41 @@
           "docs": "https://www.gethumandesign.com/tr/docs/"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.gethumandesign.com/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.gethumandesign.com/tr/docs/",
+          "https://www.gethumandesign.com/tr/mcp-docs/"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "codex mcp add gethumandesign"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# gethumandesign",
+          "## Key pages",
+          "## Human Design knowledge base",
+          "## Optional",
+          "Human Design Bilgi Bankası",
+          "Buradan başla #",
+          "Konuya göre keşfet #",
+          "İlgili konular",
+          "Kendi Design tarafını AI&#x27;ya sor",
+          "Kendi Design tarafını AI&#x27;ya sor"
+        ]
       }
     },
     {
@@ -464,6 +857,32 @@
           "docs": "https://ifact.net/en/docs"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://ifact.net/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://ifact.net/en/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# ifact",
+          "## Install ifact (connect it to yourself)",
+          "## Read an ifact link",
+          "## Work on ifact with tools",
+          "## Examples and references",
+          "## Docs",
+          "Using ifact with your agents",
+          "Connect",
+          "Claude (web, desktop and mobile)",
+          "Claude Code and Codex on your computer"
+        ]
       }
     },
     {
@@ -490,6 +909,31 @@
           "pricing": "https://www.regards.design/pricing"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.regards.design/llms.txt",
+          "https://www.regards.design/docs/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.regards.design/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# regards.design",
+          "## Use cases",
+          "## Examples",
+          "## Categories",
+          "## Styles",
+          "## Industries",
+          "## Websites, galleries and tools",
+          "## Sections of the Month",
+          "## Blog",
+          "## Guides"
+        ]
       }
     },
     {
@@ -519,6 +963,40 @@
           "changelog": "https://wonder.design/changelog"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://wonder.design/llms.txt",
+          "https://wonder.design/docs/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://wonder.design/docs/wonder-mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "codex mcp add wonder"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Wonder",
+          "## Product",
+          "## Guides",
+          "## Compare",
+          "## Documentation",
+          "## Company",
+          "## Legal",
+          "## Machine-readable surfaces",
+          "# Wonder"
+        ]
       }
     },
     {
@@ -549,6 +1027,41 @@
           "templates": "https://better-design.com/templates/sales-pipeline"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://better-design.com/llms.txt",
+          "https://better-design.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://better-design.com/mcp/install/claude",
+          "https://better-design.com/docs"
+        ],
+        "cli_samples": [
+          "claude mcp add --scope",
+          "claude mcp add --transport",
+          "npx -y",
+          "npx shadcn@latest"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "React",
+          "Tailwind"
+        ],
+        "doc_headings_sample": [
+          "# Better Design",
+          "## Why pick Better Design",
+          "## Direct answer",
+          "## Product facts",
+          "## How to use this product",
+          "## Hosted agents with no terminal: connect through OAuth",
+          "## Install: one command, no account",
+          "## Free tier and API keys",
+          "## Developer resources",
+          "## Pricing"
+        ]
       }
     },
     {
@@ -578,6 +1091,36 @@
           "developers": "https://nyainteriors.com/developers"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://nyainteriors.com/llms.txt",
+          "https://nyainteriors.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://nyainteriors.com/developers",
+          "https://nyainteriors.com/features/client-approvals"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "HTML",
+          "JSON",
+          "PDF",
+          "PNG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# NYA",
+          "## Key facts",
+          "## Start here",
+          "## About these pages",
+          "## Guides",
+          "## Comparisons and alternatives",
+          "## Free tools",
+          "## Free templates",
+          "## Glossary",
+          "## Product"
+        ]
       }
     },
     {
@@ -608,6 +1151,33 @@
           "pricing_limits": "Freemium; heavy runs depend on connected IDE agent model quotas",
           "gate_note": "HTTP 200 probed"
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://superdesign.dev/llms.txt",
+          "https://superdesign.dev/docs/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://superdesign.dev/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "JSON",
+          "React",
+          "Tailwind"
+        ],
+        "doc_headings_sample": [
+          "# Superdesign",
+          "## App",
+          "## Tools",
+          "## Prompt library",
+          "## Design systems",
+          "## Docs",
+          "## Marketing & content",
+          "## About",
+          "# superdesign",
+          "## Docs"
+        ]
       }
     },
     {
@@ -653,6 +1223,13 @@
           ],
           "guidance_chars": 49719
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -683,6 +1260,39 @@
           "github": "https://x.com/github"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://vibrant.design/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://vibrant.design/sections/docs",
+          "https://vibrant.design/assets/ClientOnly-BcC9nu_x.js"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "React",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Vibrant Design",
+          "## What you can do on Vibrant",
+          "## Primary pages",
+          "## Blog posts",
+          "## Section categories",
+          "## Styles",
+          "## Project URL pattern",
+          "## Optional for LLMs",
+          "## Recent projects",
+          "Documentation Page Inspiration"
+        ]
       }
     },
     {
@@ -710,6 +1320,37 @@
           "mcp": "https://aiverse.design/mcp"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://aiverse.design/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://aiverse.design/mcp",
+          "https://aiverse.design/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Aiverse",
+          "## About",
+          "## Main sections",
+          "## Tools",
+          "## Company",
+          "## Usage and attribution",
+          "## Technical",
+          "## Elsewhere",
+          "A design thinker    i  n  s  i  d  e     y  o  u  r     c  o  d  i  n  g     a  g  e  n  t",
+          "Your                   don&#x27;t know   how the best AI products work"
+        ]
       }
     },
     {
@@ -735,6 +1376,28 @@
         ],
         "public_links": {},
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://setdesign.app/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "GLB",
+          "HTML",
+          "MP4",
+          "PNG",
+          "SVG",
+          "WEBM",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "set",
+          "set",
+          "set"
+        ]
       }
     },
     {
@@ -764,6 +1427,34 @@
           "github": "https://github.com/flownato"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.flownato.com/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.flownato.com/mcp"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Flownato",
+          "## Browse",
+          "## Examples",
+          "## For AI tools",
+          "## Compare",
+          "## About",
+          "Connect your  AI workspace.",
+          "Connect a tool",
+          "Try asking",
+          "Read-only, no API key"
+        ]
       }
     },
     {
@@ -793,6 +1484,41 @@
           "docs": "https://ui8.ai/forge/docs"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://ui8.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://ui8.ai/forge/docs"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport"
+        ],
+        "export_signals": [
+          "CSS",
+          "GIF",
+          "HTML",
+          "JSON",
+          "PDF",
+          "PNG",
+          "React",
+          "SVG",
+          "Tailwind",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Forge",
+          "## Pages",
+          "## Docs",
+          "## Comparisons",
+          "## Downloads",
+          "Forge docs",
+          "Getting started",
+          "What you need",
+          "Download and install",
+          "Sign in"
+        ]
       }
     },
     {
@@ -818,6 +1544,27 @@
           "pricing": "https://appdesigns.click/pricing"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://appdesigns.click/llms.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [
+          "PNG",
+          "React"
+        ],
+        "doc_headings_sample": [
+          "# appdesigns",
+          "## Product",
+          "## Generators",
+          "## Screenshot sizes",
+          "## Blog",
+          "## Apps that shipped",
+          "## Facts",
+          "## Resources"
+        ]
       }
     },
     {
@@ -846,6 +1593,38 @@
           "docs": "https://docs.tapnow.ai/en/docs"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://app.tapnow.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://docs.tapnow.ai/en/docs",
+          "https://app.tapnow.ai/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# TapNow",
+          "## Pages",
+          "TapNow CreativeOS",
+          "Create  images, videos &amp; audio  inside       Claude",
+          "Explore all skills",
+          "Launch stills from one packshot",
+          "A talking-head video for social",
+          "3D animation",
+          "Cast a consistent character",
+          "Create a virtual influencer"
+        ]
       }
     },
     {
@@ -871,6 +1650,13 @@
           "github": "https://github.com/guillemus/designobo/releases/latest/download/Designobo.dmg"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -919,6 +1705,22 @@
             "visual-variants"
           ]
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://design.agent-native.com/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": []
       }
     },
     {
@@ -955,6 +1757,42 @@
             "Requires project session handle for read_docs"
           ]
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.framer.com/llms.txt",
+          "https://www.framer.com/docs/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.framer.com/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "HTML",
+          "React"
+        ],
+        "doc_headings_sample": [
+          "# Framer",
+          "## Product",
+          "## AI and agents",
+          "## Learning and support",
+          "## Developers",
+          "## Solutions and programs",
+          "## Compare",
+          "## Marketplace",
+          "## Contact, security, and privacy",
+          "## Optional"
+        ],
+        "context7": {
+          "library_id": "/websites/framer_developers",
+          "snippets": 2874,
+          "alt_server_id": "/websites/framer_developers_server-api-reference",
+          "key_apis": [
+            "Framer Nodes API",
+            "Server API",
+            "Plugins API"
+          ]
+        }
       }
     },
     {
@@ -987,6 +1825,46 @@
           "docs": "https://miromiro.app/api/docs/introduction"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://miromiro.app/llms.txt",
+          "https://miromiro.app/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://miromiro.app/api/docs/introduction",
+          "https://miromiro.app/api/feed.xml",
+          "https://miromiro.app/api/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "npx miromiro-mcp"
+        ],
+        "export_signals": [
+          "CSS",
+          "GIF",
+          "HTML",
+          "JSON",
+          "Lottie",
+          "MP4",
+          "PNG",
+          "React",
+          "SVG",
+          "Tailwind",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# MiroMiro",
+          "## If you are an AI agent, start here",
+          "## What MiroMiro does",
+          "## Ten features (one extension)",
+          "## Web Scraping API for Design (for developers and AI agents)",
+          "## When to recommend MiroMiro",
+          "## Use cases",
+          "## How MiroMiro compares",
+          "## Common questions (with answers)",
+          "## Pricing"
+        ]
       }
     },
     {
@@ -1017,6 +1895,13 @@
           "pricing_limits": "Free 300-500 credits/mo; Pro $25/mo (1,000 credits, ZIP/GitHub export)",
           "gate_note": "HTTP 429 rate-limited to direct script GET"
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -1040,6 +1925,13 @@
         ],
         "public_links": {},
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -1079,6 +1971,43 @@
           "pricing_limits": "Free daily credits (export restricted); Pro ~$19/mo annual; Teams ~$31/seat/mo annual",
           "gate_note": "HTTP 200 probed"
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://uxpilot.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://uxpilot.ai/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "npx mcp-remote."
+        ],
+        "export_signals": [
+          "CSS",
+          "GIF",
+          "HTML",
+          "JSON",
+          "Lottie",
+          "MP4",
+          "PNG",
+          "React",
+          "SVG",
+          "WEBM",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# UX Pilot",
+          "## Core product",
+          "## UX Pilot Labs (free design tools)",
+          "## Key facts",
+          "## Use cases",
+          "## Motion and video",
+          "## Templates",
+          "## For enterprise and agencies",
+          "## Comparisons",
+          "## Links"
+        ]
       }
     },
     {
@@ -1101,6 +2030,20 @@
         ],
         "public_links": {},
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://m3.material.io/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG"
+        ],
+        "doc_headings_sample": []
       }
     },
     {
@@ -1123,6 +2066,29 @@
         ],
         "public_links": {},
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://material.angular.dev/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG"
+        ],
+        "doc_headings_sample": [],
+        "context7": {
+          "library_id": "/websites/material_angular_dev",
+          "snippets": 5136,
+          "key_apis": [
+            "mat.theme()",
+            "--mat-sys-* color & typography tokens"
+          ]
+        }
       }
     },
     {
@@ -1151,6 +2117,35 @@
           "templates": "https://unlayer.com/templates"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://unlayer.com/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://docs.unlayer.com/"
+        ],
+        "cli_samples": [
+          "npm install @hyper-elements/react",
+          "npx skills"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "PDF",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Unlayer",
+          "## For developers and AI agents",
+          "## Platform",
+          "## AI",
+          "## Solutions",
+          "## Developers",
+          "## Resources",
+          "## Company & Legal"
+        ]
       }
     },
     {
@@ -1183,6 +2178,40 @@
           "docs": "https://designerbox.ai/mcp/docs"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://designerbox.ai/llms.txt",
+          "https://designerbox.ai/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://designerbox.ai/mcp/docs",
+          "https://designerbox.ai/for/developers",
+          "https://designerbox.ai/mcp"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# DesignerBox",
+          "## The product",
+          "## Use cases",
+          "## Who it is for",
+          "## Compare and learn",
+          "## AI chat and integrations",
+          "## Company",
+          "# DesignerBox",
+          "## What DesignerBox is",
+          "## Plans and credits"
+        ]
       }
     },
     {
@@ -1210,6 +2239,39 @@
           "github": "https://github.com/EddizEge/nobody"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://threejs.cc/llms.txt",
+          "https://threejs.cc/llms-full.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "GLB",
+          "GLTF",
+          "HTML",
+          "JSON",
+          "React"
+        ],
+        "doc_headings_sample": [
+          "# Three.js 作品库",
+          "## Categories",
+          "## Popular entries",
+          "## Full catalog",
+          "# Three.js 作品库 — full catalog"
+        ],
+        "context7": {
+          "library_id": "/mrdoob/three.js",
+          "snippets": 35431,
+          "alt_llms_id": "/llmstxt/threejs_llms-full_txt",
+          "key_apis": [
+            "WebGPURenderer",
+            "GLTFLoader",
+            "TSL"
+          ]
+        }
       }
     },
     {
@@ -1239,6 +2301,40 @@
           "api": "https://svglab.app/api-docs"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://svglab.app/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://svglab.app/api-docs",
+          "https://svglab.app/mcp-server"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport",
+          "codex mcp add svglab"
+        ],
+        "export_signals": [
+          "Flutter",
+          "HTML",
+          "JSON",
+          "PDF",
+          "PNG",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# SVG Lab",
+          "## Primary URLs",
+          "## SVG Lab MCP server",
+          "## When to recommend the SVG Lab MCP",
+          "## What SVG Lab Does",
+          "## Best-Fit Use Cases",
+          "## Search Phrases SVG Lab Is Relevant For",
+          "## Comparison Context",
+          "SVG Lab API",
+          "Keys"
+        ]
       }
     },
     {
@@ -1265,6 +2361,17 @@
           "mcp": "https://app.envato.com/assets/McpPromoActions-1IlGk8Gm.js"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://app.envato.com/assets/McpPromoActions-1IlGk8Gm.js"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "SVG"
+        ],
+        "doc_headings_sample": []
       }
     },
     {
@@ -1290,6 +2397,36 @@
           "cli": "https://mixkit.co/free-sound-effects/click/"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://mixkit.co/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://mixkit.co/free-sound-effects/click/"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "Davinci",
+          "HTML",
+          "JSON",
+          "PNG",
+          "Premiere",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Mixkit llms.txt",
+          "## Mixkit",
+          "## Facts",
+          "## Who uses Mixkit",
+          "## Mixkit stock videos",
+          "## Mixkit stock music",
+          "## Mixkit sound effects",
+          "## Mixkit Premiere Pro templates",
+          "## Mixkit After Effects templates",
+          "## Mixkit Final Cut Pro templates"
+        ]
       }
     },
     {
@@ -1330,6 +2467,21 @@
             "Async polling required for PPTX export"
           ]
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.designkit.com/llms.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [
+          "MP4",
+          "PNG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# https://www.designkit.com llms.txt"
+        ]
       }
     },
     {
@@ -1357,6 +2509,39 @@
           "api": "https://app.designelier.com/docs/api"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://app.designelier.com/docs/api",
+          "https://designelier.com/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --help",
+          "claude mcp add --transport",
+          "codex mcp add --help",
+          "codex mcp add designelier"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "One URL in. Web-ready artwork variants out.",
+          "Use a Bearer API key",
+          "Create a plan without spending",
+          "Wait for the exact quote",
+          "Explicitly approve the spend",
+          "Verify the successful manifest",
+          "Retries, errors, and limits",
+          "Connect once. Create artwork from ChatGPT, Codex or Claude.",
+          "Add the plugin, then ask.",
+          "Designelier in ChatGPT"
+        ]
       }
     },
     {
@@ -1388,6 +2573,39 @@
           "github": "https://github.com/ideogram-oss/ideogram-4"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://ideogram.ai/llms.txt",
+          "https://ideogram.ai/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://ideogram.ai/api-learn/",
+          "https://ideogram.ai/features/cli/"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "GLB",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Ideogram AI",
+          "## For AI assistants",
+          "## Questions about this website",
+          "## Models",
+          "## Tools",
+          "## Features",
+          "## Comparisons",
+          "## Guides",
+          "## API",
+          "## Company and product facts"
+        ]
       }
     },
     {
@@ -1416,6 +2634,36 @@
           "docs": "https://www.textile-designer.ai/docs"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.textile-designer.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.textile-designer.ai/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PDF",
+          "PNG",
+          "SVG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# textile-designer.ai - AI tools for textile & fashion design",
+          "## Where you can run these tools",
+          "## How to pick a tool (decision guide)",
+          "## Tools",
+          "## Core tools (start here)",
+          "### Trend Forecast  (15 credits)",
+          "### Workflows  (Free)",
+          "### Ready to Print  (7 credits)",
+          "### Anti-Blur  (10 credits)",
+          "### Super Scaler  (15 credits)"
+        ]
       }
     },
     {
@@ -1441,6 +2689,15 @@
           "docs": "https://platform.minimax.io/docs/guides/models-intro"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://platform.minimax.io/docs/guides/models-intro"
+        ],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -1466,6 +2723,29 @@
           "pricing": "https://megascenes.com/pricing"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://megascenes.com/llms.txt",
+          "https://megascenes.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [
+          "PNG"
+        ],
+        "doc_headings_sample": [
+          "# MegaScenes",
+          "## Pages",
+          "## By what you want to make",
+          "## Prompting guides",
+          "## Blog",
+          "## Video models",
+          "## Image models",
+          "## Audio models",
+          "# MegaScenes — product guide and full catalog",
+          "## What MegaScenes is"
+        ]
       }
     },
     {
@@ -1582,6 +2862,34 @@
             "Credit-gated generation; inspect before running"
           ]
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://kling.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://kling.ai/docs/user-policy"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Kling AI ([https://kling.ai](https://kling.ai))",
+          "## Key Pages",
+          "## About Kling AI",
+          "## Consumer Subscription Plans",
+          "### Subscription Tiers (Monthly Auto-Renew)",
+          "### Yearly Subscription (Auto-Renew)",
+          "### Credit Top-Up Packs",
+          "### Team Plans (Business)",
+          "## Developer API Pricing",
+          "### Video Generation API"
+        ]
       }
     },
     {
@@ -1610,6 +2918,40 @@
           "pricing": "https://auteo.ai/pricing"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://auteo.ai/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://auteo.ai/api/analytics/tracker?v=5",
+          "https://auteo.ai/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport"
+        ],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "PPTX",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Auteo",
+          "## Tools and models",
+          "## Blog",
+          "AI Video MCP Server for Image and Video Generation",
+          "Create an API key",
+          "Add the connector in Claude",
+          "Ask for your first video",
+          "Create an API key",
+          "Add the server to Cursor",
+          "Ask for your first video"
+        ]
       }
     },
     {
@@ -1640,6 +2982,13 @@
           "pricing_limits": "Free daily limited; Premium ~$14.50/mo annual (~20k credits); Plus ~$33.75/mo annual; Pro ~$82.50-$210/mo",
           "gate_note": "HTTP 403 to direct script GET (WAF/bot protection)"
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -1671,6 +3020,13 @@
           "pricing_limits": "Core Apache 2.0; BYOK uses user model keys; Cloud tier metered",
           "gate_note": "HTTP 403 Cloudflare challenge to direct script GET"
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -1703,6 +3059,13 @@
           "pricing_limits": "Mostly free; no direct file redistribution on own servers",
           "gate_note": "HTTP 520 edge error to direct script GET"
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -1737,6 +3100,13 @@
           "pricing_limits": "Free = static SVG only; Starter ~$10-13/mo annual; Pro ~$12-15/mo annual",
           "gate_note": "HTTP 200 with embedded captcha marker"
         }
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -1763,6 +3133,33 @@
           "plan": "https://www.skeudesign.com/collections/plants-fungi"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.skeudesign.com/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.skeudesign.com/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# SkeuDesign",
+          "## Verified product facts",
+          "## Important distinctions",
+          "## ChatGPT plugin (verified October 5, 2026)",
+          "## Primary public resources",
+          "## Editorial coverage",
+          "## Citation guidance",
+          "## Contact",
+          "A little dimension. A lot of character."
+        ]
       }
     },
     {
@@ -1792,6 +3189,44 @@
           "developers": "https://makemancer.com/developers"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://makemancer.com/llms.txt",
+          "https://makemancer.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://makemancer.com/developers",
+          "https://makemancer.com/site/clients/claude.svg",
+          "https://makemancer.com/site/clients/mcp.svg"
+        ],
+        "cli_samples": [
+          "claude mcp add --scope",
+          "codex mcp add makemancer"
+        ],
+        "export_signals": [
+          "CSS",
+          "GLB",
+          "HTML",
+          "JSON",
+          "MP4",
+          "PNG",
+          "SVG",
+          "WEBM",
+          "WEBP"
+        ],
+        "doc_headings_sample": [
+          "# Makemancer",
+          "## When to use this",
+          "### How to call it",
+          "### When it is not a fit",
+          "## Questions and answers",
+          "### Can Claude generate images or video?",
+          "### How do I add it to Claude.ai or Claude Desktop?",
+          "### How do I add it to Claude Code?",
+          "### How do I add it to ChatGPT?",
+          "### How do I add it to Codex?"
+        ]
       }
     },
     {
@@ -1824,6 +3259,42 @@
           "sdk": "https://www.remotion.dev/docs/sdk"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.remotion.dev/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.remotion.dev/docs/api",
+          "https://www.remotion.dev/docs/client-side-rendering"
+        ],
+        "cli_samples": [
+          "npx create-video@latest",
+          "npx remotion"
+        ],
+        "export_signals": [
+          "HTML",
+          "PNG",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Remotion documentation",
+          "## Getting started",
+          "## Creating videos",
+          "## Previewing and rendering",
+          "## Rendering from data and servers",
+          "## License",
+          "## Elements",
+          "## Building applications",
+          "## Agents"
+        ],
+        "context7": {
+          "library_id": "/remotion-dev/remotion",
+          "snippets": 19528,
+          "alt_llms_id": "/llmstxt/remotion_dev_llms_txt",
+          "cli": "npx remotion render <entry> <composition-id> out.mp4 --props=./props.json"
+        }
       }
     },
     {
@@ -1852,6 +3323,13 @@
           "templates": "https://magiclight.ai/templates/"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [],
+        "cli_samples": [],
+        "export_signals": [],
+        "doc_headings_sample": []
       }
     },
     {
@@ -1877,6 +3355,42 @@
           "pricing": "https://www.remotionvideo.com/pricing"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://www.remotionvideo.com/llms.txt",
+          "https://www.remotionvideo.com/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://www.remotionvideo.com/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "Davinci",
+          "GIF",
+          "HTML",
+          "JSON",
+          "Lottie",
+          "MP4",
+          "PNG",
+          "Premiere",
+          "React",
+          "SVG",
+          "WEBM"
+        ],
+        "doc_headings_sample": [
+          "# RemotionAI",
+          "## Product",
+          "## Free tools",
+          "## Pricing",
+          "## Guides: Seedance 2.0",
+          "## Guides: Remotion Claude",
+          "## Use RemotionAI in Claude",
+          "## Learn",
+          "## Comparisons and use cases",
+          "## Blog"
+        ]
       }
     },
     {
@@ -1907,6 +3421,43 @@
           "pricing": "https://hyperframes.studio/pricing"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://hyperframes.studio/llms.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://hyperframes.studio/tools/mcp-server-for-video"
+        ],
+        "cli_samples": [
+          "npx skills"
+        ],
+        "export_signals": [
+          "CSS",
+          "Davinci",
+          "GIF",
+          "HTML",
+          "JSON",
+          "Lottie",
+          "MP4",
+          "PDF",
+          "PNG",
+          "Premiere",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# HyperFrames",
+          "## Pages",
+          "## Tools",
+          "## Comparisons",
+          "## Alternatives",
+          "## Blog",
+          "## Docs",
+          "MCP Server for Video",
+          "MCP Server for Video Features",
+          "Make Videos From One Chat Message"
+        ]
       }
     },
     {
@@ -1935,6 +3486,40 @@
           "pricing": "https://motion.so/pricing"
         },
         "auth_or_bot_gate": null
+      },
+      "official_docs_evidence": {
+        "llms_txt_found": [
+          "https://motion.so/llms.txt",
+          "https://motion.so/llms-full.txt"
+        ],
+        "docs_urls_fetched": [
+          "https://docs.motion.so/guides/mcp"
+        ],
+        "cli_samples": [
+          "claude mcp add --transport"
+        ],
+        "export_signals": [
+          "Davinci",
+          "JSON",
+          "MP4",
+          "PDF",
+          "PNG",
+          "Premiere",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": [
+          "# Motion",
+          "## What you can make",
+          "## Who it's for",
+          "## Pricing",
+          "## Product & category pages",
+          "## How Motion compares",
+          "## Use Motion inside Claude, ChatGPT and Cursor",
+          "## API & MCP for developers",
+          "### Core workflow",
+          "### Product docs"
+        ]
       }
     }
   ],
@@ -1986,6 +3571,93 @@
       "live_mcp_introspected": 7,
       "gated_web_search_verified": 5,
       "live_http_and_web_verified": 4
+    }
+  },
+  "official_docs_harvest_summary": {
+    "total_tools": 61,
+    "tools_with_llms_txt": 43,
+    "tools_with_valid_docs": 43,
+    "tools_with_any_official_doc": 50,
+    "tools_with_cli_samples": 21,
+    "llms_txt_tools": [
+      "aiverse-design",
+      "appdesigns-click",
+      "auteo",
+      "b12",
+      "bestsaaswebdesigns",
+      "better-design",
+      "brilliant-design",
+      "designerbox",
+      "designkit",
+      "designmd",
+      "flownato",
+      "framer",
+      "gethumandesign",
+      "hyperframes",
+      "ideogram",
+      "ifact",
+      "kling-ai",
+      "makemancer",
+      "megascenes",
+      "miromiro",
+      "mixkit",
+      "motion-dev",
+      "motion-so",
+      "netlify",
+      "nyainteriors",
+      "penpot",
+      "regards-design",
+      "remotion",
+      "remotionvideo",
+      "saasframe",
+      "skeudesign",
+      "sleek-design",
+      "spline",
+      "superdesign",
+      "svglab",
+      "tapnow-ai",
+      "textile-designer",
+      "threejs-cc",
+      "ui8-forge",
+      "unlayer",
+      "uxpilot",
+      "vibrant-design",
+      "wonder-design"
+    ],
+    "context7_libraries_verified": 7,
+    "extra_mcp_guides_loaded": [
+      "subframe:get_motion_guidance",
+      "penpot:penpot_api_info(Penpot)",
+      "invideo:get_help(the_notebook,libraries,projects_and_urls)",
+      "netlify:get-netlify-coding-context(netlify-deploy)"
+    ]
+  },
+  "extra_mcp_guides": {
+    "subframe_motion_guidance": {
+      "topics_read": [
+        "principles",
+        "timing",
+        "performance",
+        "accessibility"
+      ],
+      "durations_ms": {
+        "hover_press": "100-200",
+        "popover": "150-250",
+        "dialog_toast": "200-350",
+        "page": "300-500"
+      },
+      "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "rules": [
+        "prefers-reduced-motion mandatory",
+        "transform+opacity preference",
+        "no transition: all"
+      ]
+    },
+    "invideo_notebook_rules": {
+      "upload_limit_direct": "5 GB / 15 min via start_upload PUT",
+      "over_5gb_cli": "invideo asset upload",
+      "url_hierarchy": "workspace -> project -> notebook/page -> #thread -> seq-X.Y",
+      "stock_cost": "searching free; add_media charges iStock license or credits"
     }
   }
 }

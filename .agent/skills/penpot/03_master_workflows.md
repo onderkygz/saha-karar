@@ -44,3 +44,16 @@ Penpot MCP Plugin ile doğru projeyi bağlat. high_level_overview ile sayfayı, 
 ## [ÖĞRENİM SETİ GÜNCELLEMESİ (SELF-TRAINING LOG)]
 
 Bu pakette 1 URL kaydı işlendi. Yeniden ölçümde tarih ve sürümle birlikte penpot için şu kontrolün sonucunu kaydet — SVG viewBox sınırında dış konturu ve 16 px ölçekte iç boşluğu iki zeminde karşılaştır. HTTP değişimini 01’e, yöntem ve plan değişimini 02’ye, sınanmış akışı 03’e, engel ve yeniden deneme sonucunu 04’e işle. Oturum değerlerini saklama.
+
+<!-- OFFICIAL_DOCS_SYNC_2026_12_31 -->
+## Resmi Doküman Havuzu (`llms.txt` / `/docs` / `context7`)
+
+| Araç | Resmi `llms.txt` | Doğrulanan Doküman | Context7 Kütüphane | CLI / Komut Örnekleri |
+|---|---|---|---|---|
+| `penpot` | https://penpot.app/llms.txt | https://penpot.app/ai/mcp-server | `/penpot/penpot-mcp` (495 snippet) | yok |
+
+### Resmi Penpot Global Arayüz Metodları (`penpot_api_info(Penpot)`)
+- **Şekil ve SVG üretimi:** `createRectangle()`, `createBoard()`, `createEllipse()`, `createPath()`, `createBoolean(type, shapes)`, `createText(text)`, `createShapeFromSvg(svgString)`, `createShapeFromSvgWithImages(svgString)`.
+- **Kod ve stil dışa aktarım:** `generateMarkup(shapes, { type: "html" | "svg" })`, `generateStyle(shapes, { type: "css", withPrelude, includeChildren })`, `generateFontFaces(shapes)`.
+- **Düzen ve hizalama:** `alignHorizontal`, `alignVertical`, `distributeHorizontal`, `distributeVertical`, `flatten(shapes)`.
+- **Context7 referansları:** `/penpot/penpot-mcp` (495 snippet) ve `/penpot/penpot-export` (263 snippet).

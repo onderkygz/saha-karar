@@ -132,7 +132,23 @@
         "rename-screen",
         "update-design",
         "update-screen-source"
-      ]
+      ],
+      "official_docs_evidence": {
+        "llms_txt_found": [],
+        "docs_urls_fetched": [
+          "https://design.agent-native.com/docs"
+        ],
+        "cli_samples": [],
+        "export_signals": [
+          "CSS",
+          "HTML",
+          "JSON",
+          "PNG",
+          "React",
+          "SVG"
+        ],
+        "doc_headings_sample": []
+      }
     }
   ],
   "site_roles": [
@@ -145,5 +161,6 @@
       "evidence_status": "live_mcp_introspected",
       "design_master_role": "Çok ekranlı kanvas, varyant sunumu, token ve kod handoff"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

@@ -61,6 +61,23 @@
       "check": "Döngü dikişinde sıçramayı, saydam kenarı ve statik yedeği karşılaştır.",
       "fix": "Yinelenen kapanış karesini ve geçiş eğrisini denetle.",
       "evidence_status": "recommended"
+    },
+    {
+      "slug": "motion-dev",
+      "risk": "useTransform input/output aralık uyumsuzluğu",
+      "check": "input ve output dizileri aynı uzunlukta ve monoton olmalı.",
+      "fix": "clamp ayarını açık belirt, renk/birim türlerini eşleştir.",
+      "evidence_status": "verified_doc",
+      "source": "context7:/websites/motion_dev"
+    },
+    {
+      "slug": "spline",
+      "risk": "onLoad öncesi emitEvent çağrısı",
+      "check": "spline.current referansı null kontrolünden geçmeli.",
+      "fix": "emitEvent çağrılarını onLoad callback sonrasına bağla.",
+      "evidence_status": "verified_doc",
+      "source": "context7:/splinetool/react-spline"
     }
-  ]
+  ],
+  "official_docs_synced_at": "2026-12-31"
 }

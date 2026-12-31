@@ -46,3 +46,10 @@ list-designs ile mevcut 1 tasarımı ayır. list-design-templates envanterinde 1
 ## [ÖĞRENİM SETİ GÜNCELLEMESİ (SELF-TRAINING LOG)]
 
 Bu pakette 1 URL kaydı işlendi. Yeniden ölçümde tarih ve sürümle birlikte agent-native-design için şu kontrolün sonucunu kaydet — Geri dönüş oku ve hata sonrası korunan alanları localhost görüntüsüyle yan yana denetle. PNG ile teslimdeki ekran adlarını say. HTTP değişimini 01’e, yöntem ve plan değişimini 02’ye, sınanmış akışı 03’e, engel ve yeniden deneme sonucunu 04’e işle. Oturum değerlerini saklama.
+
+<!-- OFFICIAL_DOCS_SYNC_2026_12_31 -->
+## Resmi Doküman Havuzu (`llms.txt` / `/docs` / `context7`)
+
+| Araç | Resmi `llms.txt` | Doğrulanan Doküman | Context7 Kütüphane | CLI / Komut Örnekleri |
+|---|---|---|---|---|
+| `agent-native-design` | yok | https://design.agent-native.com/docs | yok | yok |
