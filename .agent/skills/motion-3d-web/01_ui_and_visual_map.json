@@ -1,15 +1,171 @@
 {
   "pack": "motion-3d-web",
   "evidence_status": "pending_live_dom_capture",
-  "dom_selectors": [],
   "dom_evidence_status": "pending_live_dom_capture",
-  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "dom_selectors": [],
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
+  "live_probe_summary": [
+    {
+      "slug": "motion-dev",
+      "url": "https://motion.dev/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://motion.dev/",
+      "title": "Motion (prev Framer Motion): JavaScript &amp; React animation library",
+      "meta_description": "Motion (prev Framer Motion) is a fast, production-grade animation library for React, JavaScript and Vue. Build smooth UI animations at a tiny footprint.",
+      "detected_stack": [
+        "react",
+        "threejs_webgl",
+        "canvas",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "changelog": "https://motion.dev/changelog/rss.xml",
+        "api": "https://motion.dev/assets/api-xcp3X4mM.js",
+        "docs": "https://motion.dev/assets/docs-grid-demo-DilnY3PT.js",
+        "github": "https://github.com/motiondivision/motion"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "spline",
+      "url": "https://spline.design/tr",
+      "evidence_status": "live_http_and_web_verified",
+      "http_status": 200,
+      "final_url": "https://spline.design/tr",
+      "title": "Spline - Tarayıcında ücretsiz 3D tasarım aracı",
+      "meta_description": "Spline, tarayıcında çalışan ücretsiz bir 3D tasarım ve 3D modelleme yazılımı. Etkileşimli web deneyimleri için animasyon, dokular ve yapay zeka ajanlarıyla gerçek zamanlı iş birliği.",
+      "detected_stack": [
+        "nextjs",
+        "threejs_webgl",
+        "canvas",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://spline.design/tr/pricing",
+        "mcp": "https://spline.design/tr/mcp",
+        "download": "https://spline.design/tr/download",
+        "docs": "https://docs.spline.design/",
+        "changelog": "https://spline.design/tr/changelog"
+      },
+      "auth_or_bot_gate": null,
+      "verified_specs": {
+        "service": "Browser-based interactive 3D design and web/mobile embed engine",
+        "exports": [
+          "GLTF",
+          "GLB",
+          "USDZ",
+          "STL",
+          "React/Next.js/Swift/Kotlin",
+          "PNG/JPG/MP4/WebM"
+        ],
+        "api_cli_mcp": "Spline MCP (external) + Pro API/Webhooks",
+        "pricing_limits": "Free (watermarked); Hobby ~$12/mo annual (2k AI credits); Pro ~$25/mo annual (3k credits, API/webhooks); Max ~$60/mo",
+        "gate_note": "HTTP 200 probed"
+      }
+    },
+    {
+      "slug": "threejs-cc",
+      "url": "https://threejs.cc/en/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://threejs.cc/en/",
+      "title": "Three.js Examples — 1,485 Demos, Games &amp; Open Source",
+      "meta_description": "Try 1,485 Three.js examples, from browser games to interactive WebGL scenes. Build a 3D globe with AI coding skills or explore 278 open-source projects.",
+      "detected_stack": [
+        "threejs_webgl",
+        "wasm",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "github": "https://github.com/EddizEge/nobody"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "svglab",
+      "url": "https://svglab.app/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://svglab.app/",
+      "title": "SVG Lab: AI Design Tool and Free Online SVG Editor",
+      "meta_description": "AI design tool and online SVG editor. Design logos, posters, social posts and app screens as editable vector graphics, by hand or with the SVG Lab Agent.",
+      "detected_stack": [
+        "wasm",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "mcp": "https://svglab.app/mcp-server",
+        "changelog": "https://svglab.app/changelog",
+        "plan": "https://svglab.app/plans",
+        "api": "https://svglab.app/api-docs"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "svgator",
+      "url": "https://www.svgator.com/",
+      "evidence_status": "live_http_and_web_verified",
+      "http_status": 200,
+      "final_url": "https://www.svgator.com/",
+      "title": "",
+      "meta_description": "Create impressive SVG animations and more. Add them easily to your website or app. Get started for free!",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": "captcha",
+      "verified_specs": {
+        "service": "Browser-based SVG animation and interactive vector motion studio",
+        "exports": [
+          "Static SVG",
+          "Animated SVG (CSS/JS)",
+          "Lottie JSON (optimized)",
+          "React Native JS",
+          "Flutter Dart",
+          "GIF/WebP/MP4 (Pro)"
+        ],
+        "api_cli_mcp": "SVG Player JS API (paid tiers)",
+        "pricing_limits": "Free = static SVG only; Starter ~$10-13/mo annual; Pro ~$12-15/mo annual",
+        "gate_note": "HTTP 200 with embedded captcha marker"
+      }
+    }
+  ],
   "visual_anchors": [
-    "Başlangıç, tepe ve bitiş karelerinde nesne sınırını ölç",
-    "Kamera dönüşünde odak noktasını takip et"
+    {
+      "slug": "motion-dev",
+      "check": "Kapanan panelde klavye odağı kalmamalı. İlk ve son karede düzen atlamasını ölç.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "spline",
+      "check": "Kamerayı döndür. Silueti, malzeme yansımalarını ve Free filigranının ürünle çakışmasını incele.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "threejs-cc",
+      "check": "Pencere boyutu değişince en boy oranı ve kamera hedefi sabit kalmalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "svglab",
+      "check": "16 ve 32 px boyutta iç deliklerin kapanmasını ve çizgi kalınlığını kontrol et.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "svgator",
+      "check": "Döngü dikişinde sıçramayı, saydam kenarı ve statik yedeği karşılaştır.",
+      "evidence_status": "recommended"
+    }
   ],
   "design_master_audit_points": [
-    "Kadrajda yüzde 15 güvenlik payı var mı?",
-    "Azaltılmış harekette mesaj korunuyor mu?"
+    "Hareket süresini, dönüş merkezini ve son kareyi ölç.",
+    "Hareketin hangi durum değişimini anlattığını belirle.",
+    "Hareket durunca sonuç okunabilir kalmalı.",
+    "Ürün siluetini koruyan statik yedeği aynı ölçüde üret."
   ]
 }

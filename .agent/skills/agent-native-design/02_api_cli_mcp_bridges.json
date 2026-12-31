@@ -1,7 +1,11 @@
 {
   "pack": "agent-native-design",
   "access_level": "level_1_mcp",
-  "evidence_status": "verified_mcp_schema",
+  "evidence_status": "live_mcp_introspected",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "urls": [
     "https://design.agent-native.com/home"
   ],
@@ -38,14 +42,108 @@
     "level_3_local_os"
   ],
   "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
-  "site_roles": [
+  "bonus_mcp_bridges": [
     {
+      "name": "stitch_StitchMCP",
+      "mastery_pack": "agent-native-design",
+      "evidence_status": "connected_account_denktablo",
+      "workflow": "Stitch için stitch_StitchMCP bağlantısı denktablo hesabında kaydedildi. Hedef hesabı yeniden doğrula. Seçilen tek ekranı alternatif düzen için kullan ve dönüşte token rollerini karşılaştır.",
+      "account": "denktablo"
+    }
+  ],
+  "technical_profiles": [
+    {
+      "slug": "agent-native-design",
       "url": "https://design.agent-native.com/home",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Çok ekranlı kanvas, varyant sunumu, token ve kod handoff",
       "access_level": "level_1_mcp",
       "local_bridge": "agent-native-design",
-      "evidence_status": "verified_mcp_schema"
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "Çok ekranlı kanvas, varyant sunumu, token ve kod handoff",
+      "http_status": 200,
+      "final_url": "https://design.agent-native.com/home",
+      "title": "Design - Open Source AI design tool for agent-built prototypes",
+      "meta_description": "Open Source AI design tool for creating, remixing, and sharing responsive prototypes and coding handoffs.",
+      "detected_stack": [
+        "react",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "templates": "https://design.agent-native.com/templates"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "existing_designs": 1,
+        "starter_templates": 19,
+        "template_categories": [
+          "landing-page",
+          "ad",
+          "one-pager",
+          "social",
+          "presentation",
+          "other"
+        ],
+        "capabilities": [
+          "canvas",
+          "tokens",
+          "journey-canvas",
+          "localhost-screen-capture",
+          "export-png",
+          "export-coding-handoff",
+          "visual-variants"
+        ]
+      },
+      "service": "Çok ekranlı yolculuk ve kod devri",
+      "inputs": "Yerel rota, ekran durumu",
+      "workflow_output": "PNG ve kod teslim paketi",
+      "exports": [
+        "PNG",
+        "coding handoff"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "agent-native-design",
+      "pricing_limits": "Şablon sayısı kota değildir. Dışa aktarım iznini sınayarak başla.",
+      "limit_check": "Şablon sayısı kota değildir. Dışa aktarım iznini sınayarak başla.",
+      "mcp_tools": [
+        "create-design",
+        "create-design-from-template",
+        "edit-design",
+        "generate-design",
+        "generate-screens",
+        "get-design",
+        "get-design-snapshot",
+        "get-design-style",
+        "index-design-tokens",
+        "create-journey-canvas",
+        "stage-journey-canvas-frames",
+        "capture-design-screen",
+        "take-design-screenshot",
+        "export-png",
+        "export-coding-handoff",
+        "connect-localhost",
+        "add-localhost-screens",
+        "open-visual-edit",
+        "apply-tweaks",
+        "present-design-variants",
+        "list-designs",
+        "list-design-templates",
+        "rename-screen",
+        "update-design",
+        "update-screen-source"
+      ]
+    }
+  ],
+  "site_roles": [
+    {
+      "slug": "agent-native-design",
+      "url": "https://design.agent-native.com/home",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_1_mcp",
+      "local_bridge": "agent-native-design",
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "Çok ekranlı kanvas, varyant sunumu, token ve kod handoff"
     }
   ]
 }

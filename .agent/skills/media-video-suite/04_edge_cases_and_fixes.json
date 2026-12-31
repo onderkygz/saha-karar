@@ -1,40 +1,182 @@
 {
   "pack": "media-video-suite",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "edge_cases": [
     {
-      "risk": "Ses giderek kayıyor",
-      "fix": "Kaynak kare hızlarını ve ses süresini karşılaştır, aynı zaman tabanında kısa bir kesiti yeniden sına.",
-      "status": "recommended"
+      "slug": "envato",
+      "risk": "Kırpım özneyi kesiyor",
+      "check": "Dikey kırpımda özne güvenli alanda kalmalı.",
+      "fix": "Alternatif kadrajı seç ve lisans ilişkisini yenile.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "OAuth veya 403",
-      "fix": "Hedef hesap ve izin kapsamını doğrula. Yetki sağlanana kadar işlemi durdur.",
-      "status": "recommended"
+      "slug": "mixkit",
+      "risk": "Hareket yönü ters",
+      "check": "Kesim öncesi ve sonrası hareket yönünü karşılaştır.",
+      "fix": "Aynı yönde biten başka bir kesim noktası seç.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "Kota veya 429",
-      "fix": "Kuyruğu durdur. Bildirilen bekleme süresinden sonra tek okuma ile kontrol et.",
-      "status": "recommended"
+      "slug": "designelier",
+      "risk": "Saydam kenar beyaz",
+      "check": "Dama zemininde beyaz saçakları ve optik merkezi denetle.",
+      "fix": "Mat rengini ve alfa kanalını iki zeminde denetle.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "Zaman aşımı",
-      "fix": "Son işlemin sonucunu kimlik üzerinden denetle. Belirsiz yazmayı tekrarlama.",
-      "status": "recommended"
+      "slug": "ideogram",
+      "risk": "Türkçe harf yanlış",
+      "check": "İ, ı, Ş ve Ğ harflerini kaynakla tek tek karşılaştır.",
+      "fix": "Başlığı ayrı bir dizgi katmanında yeniden kur.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "Boyut sınırı",
-      "fix": "Bildirilen sınırı kontrol et. Aslı koruyup küçük bir örnekle başla.",
-      "status": "recommended"
+      "slug": "textile-designer",
+      "risk": "Karo kenarı çizgi bırakıyor",
+      "check": "Köşe birleşiminde çizgi veya ton sıçraması olmamalı.",
+      "fix": "Karşılıklı kenarları yarım karo kaydırarak düzelt.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "CORS veya CSP engeli",
-      "fix": "Engellenen kaynağı belirle. Politikayı gevşetmeden izinli yerel örnekle karşılaştır.",
-      "status": "recommended"
+      "slug": "minimax-design",
+      "risk": "Vurgu görüntüden önce geliyor",
+      "check": "Vurgulu sözcük ile görsel değişimin zamanını eşleştir.",
+      "fix": "Görüntü girişini konuşma işaretine taşı.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "DOM değişimi",
-      "fix": "Otomasyonu durdur. Canlı DOM ve görüntüyü yeniden eşleştir, doğrulanmamış seçici kullanma.",
-      "status": "recommended"
+      "slug": "megascenes",
+      "risk": "Fiyat denemeden sonra değişti",
+      "check": "Son karede nesne biçimini başlangıçla kıyasla.",
+      "fix": "Süreyi ve modeli sabitleyip yeniden teklif al.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "kling-ai",
+      "risk": "NORMAL üyelikte 66.0 kredi ölçüldü",
+      "fix": "query_membership_and_credits ile yenile. Maliyet bilinmiyorsa üretme. Zaman aşımında query_tasks kullan.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile.mcp_audit",
+      "fix_status": "recommended"
+    },
+    {
+      "slug": "invideo_invideo",
+      "risk": "AI üretiminden önce dry_run: true zorunlu",
+      "fix": "Fiyatı aynı parametrelerle doğrula. Değişiklikte tekrar fiyat al. Export iznini kontrol et ve eşzamanlı yazmayı önle.",
+      "evidence_status": "live_observed",
+      "source": "bonus_live_mcps",
+      "fix_status": "recommended"
+    },
+    {
+      "slug": "kling-ai",
+      "risk": "Referans kimliği kayıyor",
+      "check": "İlk, orta ve son karede el, ürün etiketi ve kamera eksenini karşılaştır.",
+      "fix": "Daha kısa planı ve referans kategorisini bütçe kontrolünden sonra sına.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "auteo",
+      "risk": "Kesimde hece kayboluyor",
+      "check": "Kesim sınırında hece kaybı ve siyah kare olmamalı.",
+      "fix": "Ses kesimini bir sonraki doğal sessizliğe al.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "magnific",
+      "risk": "HTTP 403 güvenlik filtresi",
+      "fix": "Otomatik GET tekrarını kes. İzinli API erişimini bağımsız denetle.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile",
+      "fix_status": "recommended"
+    },
+    {
+      "slug": "magnific",
+      "risk": "Büyütme yazıyı değiştiriyor",
+      "check": "Yüzey yazısında eklenen sahte ayrıntı ve keskinlik halesini ara.",
+      "fix": "İyileştirme şiddetini düşür ve yazıyı kaynak katmandan koru.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "open-design",
+      "risk": "HTTP 403 Cloudflare challenge",
+      "fix": "Tarayıcı doğrulamasını kullanıcıya bırak. Yetkili yerel girdiye geç.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile",
+      "fix_status": "recommended"
+    },
+    {
+      "slug": "open-design",
+      "risk": "Video fontu farklı",
+      "check": "Karttaki yazı ve çıktı videosunun ilk karesindeki satır kırılımını karşılaştır.",
+      "fix": "Yerel font yüklenmeden kare üretimini başlatma.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "unblast",
+      "risk": "HTTP 520 kenar sunucu hatası",
+      "fix": "Hata gövdesini arşiv olarak açma. Sonraki başarılı yanıtta dosya türünü ve lisansı doğrula.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile",
+      "fix_status": "recommended"
+    },
+    {
+      "slug": "unblast",
+      "risk": "Mockup perspektifi bozuk",
+      "check": "Perspektif köşeleri ve Türkçe glifleri yakınlaştır.",
+      "fix": "Kaynak yüzeyin oranını koruyarak yerleştir.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "skeudesign",
+      "risk": "Küçük ikonda kabartma kayboluyor",
+      "check": "Gölge yönü tutarlı ve simge 24 px ölçekte seçilebilir olmalı.",
+      "fix": "Gölge katmanlarını azalt ve silueti genişlet.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "makemancer",
+      "risk": "Zaman aşımında çift üretim riski",
+      "check": "Model değişiminde kadraj kaymasını ve renk sıcaklığını karşılaştır.",
+      "fix": "Yeni iş açmadan mevcut görev durumunu kontrol et.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "remotion",
+      "risk": "Sonda siyah kare",
+      "check": "Son karenin indeksi toplam kare sayısından bir eksik olmalı.",
+      "fix": "Kompozisyon süresiyle son sekansın bitişini eşleştir.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "magiclight",
+      "risk": "Karakter sürekliliği kopuyor",
+      "check": "Sahne geçişinde kıyafet ve bakış yönünü karşılaştır.",
+      "fix": "Sahne tarifinde sabit özellikleri aynı sırayla kullan.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "remotionvideo",
+      "risk": "Revizyonda süre değişiyor",
+      "check": "Revizyon sonunda metin ve toplam süreyi ilk sürümle eşleştir.",
+      "fix": "Önceki süreyi sabitle ve yalnız giriş aralığını düzenle.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "hyperframes",
+      "risk": "Kesimden sonra altyazı kayıyor",
+      "check": "Son sözcük, altyazı ve son kare aynı zaman tabanında bitmeli.",
+      "fix": "Kaldırılan süreleri izleyen işaretlerden düş.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "motion-so",
+      "risk": "Kapanış kısa",
+      "check": "Kapanış mesajının ekranda okunabildiği süreyi ölç.",
+      "fix": "Son mesaj için sabit okuma payı ayır.",
+      "evidence_status": "recommended"
     }
   ]
 }

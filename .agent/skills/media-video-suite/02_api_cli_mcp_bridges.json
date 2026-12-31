@@ -1,7 +1,11 @@
 {
   "pack": "media-video-suite",
-  "access_level": "level_1_skill_cli",
-  "evidence_status": "pending_live_dom_capture",
+  "access_level": "level_1_mcp",
+  "evidence_status": "live_mcp_introspected",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "urls": [
     "https://app.envato.com/",
     "https://mixkit.co/",
@@ -23,7 +27,29 @@
     "https://hyperframes.studio/",
     "https://motion.so/agent"
   ],
-  "mcp_tools": [],
+  "mcp_tools": [
+    "draft_to_final_video",
+    "element_create",
+    "element_delete",
+    "element_get",
+    "element_list",
+    "element_update",
+    "feedback",
+    "file_upload",
+    "image_to_image",
+    "image_to_video",
+    "list_teams",
+    "logout",
+    "motion_control",
+    "motion_library_list",
+    "omni_ref_video",
+    "query_membership_and_credits",
+    "query_tasks",
+    "skill_catalog",
+    "text_to_image",
+    "text_to_video",
+    "who_am_i"
+  ],
   "local_skills": [
     "hyperframes",
     "hyperframes-cli",
@@ -32,167 +58,947 @@
     "magnific-to-invideo",
     "minimax-mcp"
   ],
-  "marketplace_plugins": [
-    "antigravity-plugins-partners/plugin/kling-ai"
-  ],
-  "marketplace_note": "İsteğe bağlı, kurulu değil. Etkin köprü olarak çağırma.",
   "fallback_channels": [
     "level_2_hybrid_browser_codex",
     "level_3_local_os"
   ],
   "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
-  "site_roles": [
+  "bonus_mcp_bridges": [
     {
+      "name": "invideo_invideo",
+      "mastery_pack": "media-video-suite",
+      "evidence_status": "live_mcp_introspected",
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "studios": [
+          "Edit (NLE timeline, Premiere/FCP/DaVinci export)",
+          "Design (stills, PSD/AI/IDML/SVG/Lottie import, PDF/MP4/ZIP export)",
+          "Motion (kinetic type, MP4/PNG export)"
+        ],
+        "scripting_sdk": [
+          "@iv/edit",
+          "@iv/design",
+          "@iv/motion",
+          "GLSL custom shaders",
+          "dry_run: true price check"
+        ],
+        "limits": [
+          "Exports free (require export permission)",
+          "AI generation spends credits; always dry_run first",
+          "Last-write-wins multi-agent edits"
+        ]
+      },
+      "workflow": "invideo_invideo stüdyosunu teslim biçimine göre seç. Edit (@iv/edit) zaman çizelgesini Premiere, FCP veya DaVinci için hazırlar. Design (@iv/design) PSD, AI, IDML, SVG veya Lottie girdisinden PDF, MP4 veya ZIP çıkarır. Motion (@iv/motion) kinetik yazı için MP4 veya PNG üretir. TypeScript SDK ve GLSL shader ile tek kareyi sına. AI üretimi öncesinde `dry_run: true` ile fiyat al. İzinli export ücretsiz olarak kaydedildi. Son yazan kazandığı için düzenlemeleri sırala.",
+      "dry_run": true,
+      "sdk_language": "TypeScript"
+    }
+  ],
+  "technical_profiles": [
+    {
+      "slug": "envato",
       "url": "https://app.envato.com/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Lisanslı stok video, görsel, font ve şablon kaynağı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Lisanslı stok video, görsel, font ve şablon kaynağı",
+      "http_status": 200,
+      "final_url": "https://app.envato.com/",
+      "title": "Envato App",
+      "meta_description": "Creatively obsessed? Let&#x27;s go!",
+      "detected_stack": [
+        "react",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "mcp": "https://app.envato.com/assets/McpPromoActions-1IlGk8Gm.js"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Stok ve şablon seçimi",
+      "inputs": "Çekim listesi",
+      "workflow_output": "lisanslı klip seçkisi",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Varlık ve proje kullanım hakkını ayrı doğrula.",
+      "limit_check": "Varlık ve proje kullanım hakkını ayrı doğrula."
     },
     {
+      "slug": "mixkit",
       "url": "https://mixkit.co/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Ücretsiz stok video, ses efekti ve müzik varlıkları",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Ücretsiz stok video, ses efekti ve müzik varlıkları",
+      "http_status": 200,
+      "final_url": "https://mixkit.co/",
+      "title": "Mixkit - Awesome free assets for your next video project",
+      "meta_description": "Download Free Stock Video Footage, Stock Music &amp; Premiere Pro Templates for your next video editing project. All assets can be downloaded for free!",
+      "detected_stack": [
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "cli": "https://mixkit.co/free-sound-effects/click/"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Stok görüntü ve kurgu şablonu",
+      "inputs": "Kurgu boşluğu",
+      "workflow_output": "kısa stok plan",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Ücretsiz seçkide öğe lisansını kontrol et.",
+      "limit_check": "Ücretsiz seçkide öğe lisansını kontrol et."
     },
     {
+      "slug": "designelier",
       "url": "https://designelier.com/#top",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Marka görsel kimliği ve sanat yönelimi ilhamı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Marka görsel kimliği ve sanat yönelimi ilhamı",
+      "http_status": 200,
+      "final_url": "https://designelier.com/#top",
+      "title": "AI icons and design assets — Designelier",
+      "meta_description": "Generate coordinated icons, spot illustrations, and transparent design assets for websites and apps. Ask for a set in ChatGPT, Codex or Claude, or start from your page.",
+      "detected_stack": [
+        "nextjs",
+        "cloudflare"
+      ],
+      "public_links": {
+        "mcp": "https://designelier.com/mcp",
+        "docs": "https://app.designelier.com/docs/api",
+        "api": "https://app.designelier.com/docs/api"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Uyumlu ikon ailesi",
+      "inputs": "Sembol listesi",
+      "workflow_output": "saydam ikon seti",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, docs, api",
+      "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
     },
     {
+      "slug": "ideogram",
       "url": "https://ideogram.ai/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Tipografi doğruluğu yüksek AI afiş ve kapak görseli üretimi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Tipografi doğruluğu yüksek AI afiş ve kapak görseli üretimi",
+      "http_status": 200,
+      "final_url": "https://ideogram.ai/",
+      "title": "Ideogram | AI image generator, editing apps and video models",
+      "meta_description": "Ideogram is a generative media platform for AI image generation and editing. Use its AI image generator, editing apps and video models in the app or through one API.",
+      "detected_stack": [
+        "tailwind",
+        "canvas",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "mcp": "https://ideogram.ai/agents/mcp/public",
+        "api": "https://ideogram.ai/api-learn/",
+        "cli": "https://ideogram.ai/features/cli/",
+        "pricing": "https://ideogram.ai/pricing/api/",
+        "github": "https://github.com/ideogram-oss/ideogram-4"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Yazılı afiş üretimi",
+      "inputs": "Kesin başlık ve oran",
+      "workflow_output": "kapak görseli",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, api, cli",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://ideogram.ai/pricing/api/ üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://ideogram.ai/pricing/api/ üzerinden incele."
     },
     {
+      "slug": "textile-designer",
       "url": "https://www.textile-designer.ai/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Tekrarlı doku ve yüzey deseni üretimi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Tekrarlı doku ve yüzey deseni üretimi",
+      "http_status": 200,
+      "final_url": "https://www.textile-designer.ai/",
+      "title": "Textile Designer AI: AI Textile Design Software and Tools",
+      "meta_description": "AI textile design software for print designers, studios and mills. Create seamless repeats, separate colors for screen printing and upscale to print size.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "api": "https://api.textile-designer.ai",
+        "pricing": "https://www.textile-designer.ai/pricing",
+        "docs": "https://www.textile-designer.ai/docs"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Tekrarlı yüzey deseni",
+      "inputs": "Motif ve renk sayısı",
+      "workflow_output": "karo ve renk ayrımı",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — api, docs",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://www.textile-designer.ai/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://www.textile-designer.ai/pricing üzerinden incele."
     },
     {
+      "slug": "minimax-design",
       "url": "https://design.minimax.io/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Multimodal görsel, tasarım ve ses üretimi",
       "access_level": "level_1_skill_cli",
       "local_bridge": "minimax-mcp",
-      "evidence_status": "verified_local_skill"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Multimodal görsel, tasarım ve ses üretimi",
+      "http_status": 200,
+      "final_url": "https://design.minimax.io/",
+      "title": "MiniMax Design: Multimodal AI Creative Studio",
+      "meta_description": "A multimodal AI creative studio that turns ideas into finished images, videos, voiceovers and edits. Keep local files private and reuse workflows with Skills.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "docs": "https://platform.minimax.io/docs/guides/models-intro"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Çoklu ortam stüdyosu",
+      "inputs": "Sahne metni",
+      "workflow_output": "görsel ve anlatım denemesi",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "minimax-mcp",
+      "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
     },
     {
+      "slug": "megascenes",
       "url": "https://megascenes.com/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Büyük sahne, mockup ve ortam görseli kütüphanesi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Büyük sahne, mockup ve ortam görseli kütüphanesi",
+      "http_status": 200,
+      "final_url": "https://megascenes.com/",
+      "title": "MegaScenes: every AI video and image model, priced per take",
+      "meta_description": "Generate video, images and audio with Veo, Kling, Seedance, Nano Banana and more. See the exact price before you generate. Unused credits roll over.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://megascenes.com/pricing"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Çekim başına model karşılaştırma",
+      "inputs": "Sabit istem ve süre",
+      "workflow_output": "örnek çekim",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Çekim öncesi gösterilen fiyatı süre ve modelle birlikte kaydet.",
+      "limit_check": "Çekim öncesi gösterilen fiyatı süre ve modelle birlikte kaydet."
     },
     {
+      "slug": "kling-ai",
       "url": "https://kling.ai/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_1_mcp",
+      "local_bridge": "kling-ai_kling-ai",
+      "evidence_status": "live_mcp_introspected",
       "design_master_role": "AI görsel ve HDR video üretimi (marketplace eklentisi mevcut)",
-      "access_level": "level_1_marketplace_plugin",
-      "local_bridge": "antigravity-plugins-partners/plugin/kling-ai",
-      "evidence_status": "marketplace_available_not_installed"
+      "http_status": 200,
+      "final_url": "https://kling.ai/",
+      "title": "Kling AI: Next-Gen AI Video &amp; Image Generator",
+      "meta_description": "Create high-quality AI videos and images with Kling AI. Turn text, images, and references into multimodal creative content in one studio.",
+      "detected_stack": [
+        "vue",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://kling.ai/dev/pricing",
+        "docs": "https://kling.ai/docs/user-policy"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "mcp_version": "1.3.7",
+        "membership": "NORMAL",
+        "available_credits": 66.0,
+        "model_categories": {
+          "motion_control": [
+            "kling-video-v2_6",
+            "kling-video-v3_0"
+          ],
+          "image_to_video": [
+            "kling-video-v2_5",
+            "kling-video-v2_6",
+            "kling-video-o1",
+            "kling-video-v3_0_omni",
+            "kling-video-v3_0",
+            "kling-video-v3_0_turbo",
+            "kling-video-v4_5_preview",
+            "kling-video-v4_0",
+            "kling-video-v4_0_flash"
+          ],
+          "text_to_video": [
+            "kling-video-v2_5",
+            "kling-video-v2_6",
+            "kling-video-o1",
+            "kling-video-v3_0_omni",
+            "kling-video-v3_0",
+            "kling-video-v3_0_turbo",
+            "kling-video-v4_5_preview",
+            "kling-video-v4_0",
+            "kling-video-v4_0_flash"
+          ],
+          "image_to_image": [
+            "gemini-3.1-flash-image",
+            "gpt-image2",
+            "gemini-3-pro-image",
+            "kling-image-v4_0",
+            "kling-image-v3_0_omni",
+            "kling-image-o1",
+            "kling-image-v3_0",
+            "kling-image-v2_1",
+            "gpt-image-2.5"
+          ],
+          "text_to_image": [
+            "gemini-3.1-flash-image",
+            "gpt-image-2",
+            "gemini-3-pro-image",
+            "kling-image-v4_0",
+            "kling-image-v3_0_omni",
+            "kling-image-o1",
+            "kling-image-v3_0",
+            "kling-image-v2_1",
+            "gpt-image-2.5"
+          ],
+          "omni_ref_video": [
+            "kling-video-v4_0",
+            "kling-video-v4_0_flash",
+            "kling-video-o1",
+            "kling-video-v3_0_omni"
+          ],
+          "draft_to_final_video": [
+            "kling-video-v4_5_preview"
+          ]
+        },
+        "workflow_skills_count": 18,
+        "workflow_skill_ids": [
+          "film-short-drama-production-m-kling",
+          "marketing-brand-film-m-kling",
+          "marketing-performance-ad-m-kling",
+          "visual-product-content-m-kling",
+          "visual-poster-m-kling",
+          "film-shot-recreation-m-kling",
+          "marketing-ugc-ad-m-kling",
+          "general-motion-design-m-kling",
+          "general-social-content-m-kling",
+          "general-animal-dialogue-m-kling",
+          "general-anime-game-fanpromo-m-kling",
+          "general-guofeng-action-m-kling",
+          "animation-studio-01-m-kling",
+          "film-anime-series-m-kling",
+          "general-comic-to-motion-m-kling",
+          "marketing-game-trailer-m-kling",
+          "general-animated-mv-m-kling",
+          "kling-45-preview-multi-image-ref-video-m-kling"
+        ],
+        "limits": [
+          "66.0 remaining credits (NORMAL tier)",
+          "Credit-gated generation; inspect before running"
+        ]
+      },
+      "service": "Model ve iş akışı seçerek üretim",
+      "inputs": "Metin, görsel veya hareket referansı",
+      "workflow_output": "görsel/video görevi",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "kling-ai_kling-ai",
+      "pricing_limits": "NORMAL üyelikte ölçülen bakiye 66.0 kredi. Teklif bakiyeyi aşarsa dur. Bakiye kalıcı kota değildir.",
+      "limit_check": "NORMAL üyelikte ölçülen bakiye 66.0 kredi. Teklif bakiyeyi aşarsa dur. Bakiye kalıcı kota değildir.",
+      "mcp_tools": [
+        "draft_to_final_video",
+        "element_create",
+        "element_delete",
+        "element_get",
+        "element_list",
+        "element_update",
+        "feedback",
+        "file_upload",
+        "image_to_image",
+        "image_to_video",
+        "list_teams",
+        "logout",
+        "motion_control",
+        "motion_library_list",
+        "omni_ref_video",
+        "query_membership_and_credits",
+        "query_tasks",
+        "skill_catalog",
+        "text_to_image",
+        "text_to_video",
+        "who_am_i"
+      ]
     },
     {
+      "slug": "auteo",
       "url": "https://auteo.ai/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Otomatik medya/içerik üretim hattı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Otomatik medya/içerik üretim hattı",
+      "http_status": 200,
+      "final_url": "https://auteo.ai/",
+      "title": "Auteo: The AI-Native Creative Suite",
+      "meta_description": "Auteo is an AI-native creative suite for video, image, audio, and music. Create, edit, and finish production-ready work in one place. Start free.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "api": "https://auteo.ai/api/analytics/tracker?v=5",
+        "mcp": "https://auteo.ai/mcp",
+        "pricing": "https://auteo.ai/pricing"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Görüntü ve ses kurgusu",
+      "inputs": "Klip ve konuşma",
+      "workflow_output": "kurgu taslağı",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://auteo.ai/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://auteo.ai/pricing üzerinden incele."
     },
     {
+      "slug": "magnific",
       "url": "https://www.magnific.com/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Yüksek çözünürlüklü görsel büyütme ve stil transferi",
       "access_level": "level_1_skill_cli",
       "local_bridge": "magnific-to-invideo",
-      "evidence_status": "verified_local_skill"
+      "evidence_status": "gated_web_search_verified",
+      "design_master_role": "Yüksek çözünürlüklü görsel büyütme ve stil transferi",
+      "http_status": 403,
+      "final_url": "https://www.magnific.com/",
+      "title": "that request didn't go through. our security filter flagged something. you don't have permission to access this page.",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": "http_403",
+      "verified_specs": {
+        "service": "AI image/video upscaling and creative texture enhancement",
+        "exports": [
+          "PNG/JPG up to 10K-16K (2x-16x)",
+          "Video 2K/4K"
+        ],
+        "api_cli_mcp": "REST API (1-3 API keys on paid plans)",
+        "pricing_limits": "Free daily limited; Premium ~$14.50/mo annual (~20k credits); Plus ~$33.75/mo annual; Pro ~$82.50-$210/mo",
+        "gate_note": "HTTP 403 to direct script GET (WAF/bot protection)"
+      },
+      "service": "Doku ve çözünürlük iyileştirme",
+      "inputs": "Kaynak kırpım",
+      "workflow_output": "PNG/JPG veya 2K/4K video",
+      "exports": [
+        "PNG/JPG up to 10K-16K (2x-16x)",
+        "Video 2K/4K"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "REST API (1-3 API keys on paid plans)",
+      "pricing_limits": "Free daily limited; Premium ~$14.50/mo annual (~20k credits); Plus ~$33.75/mo annual; Pro ~$82.50-$210/mo",
+      "limit_check": "Günlük ücretsiz sınır ve ücretli API anahtarı koşulunu doğrula."
     },
     {
+      "slug": "open-design",
       "url": "https://open-design.ai/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Açık AI tasarım varlıkları ve topluluk şablonları",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "gated_web_search_verified",
+      "design_master_role": "Açık AI tasarım varlıkları ve topluluk şablonları",
+      "http_status": 403,
+      "final_url": "https://open-design.ai/",
+      "title": "just a moment...",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": "cloudflare_challenge",
+      "verified_specs": {
+        "service": "Open-source local-first AI design reference & token extraction workflow",
+        "exports": [
+          "Design tokens",
+          "Code artifacts",
+          "Local MP4 via HyperFrames"
+        ],
+        "api_cli_mcp": "BYOK multi-model + local-first CLI/app (Apache 2.0 core)",
+        "pricing_limits": "Core Apache 2.0; BYOK uses user model keys; Cloud tier metered",
+        "gate_note": "HTTP 403 Cloudflare challenge to direct script GET"
+      },
+      "service": "Yerel tasarım sistemi çıkarımı",
+      "inputs": "İzinli referans",
+      "workflow_output": "token, kod veya yerel MP4",
+      "exports": [
+        "Design tokens",
+        "Code artifacts",
+        "Local MP4 via HyperFrames"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "BYOK multi-model + local-first CLI/app (Apache 2.0 core)",
+      "pricing_limits": "Core Apache 2.0; BYOK uses user model keys; Cloud tier metered",
+      "limit_check": "Apache 2.0 çekirdek, BYOK model maliyeti ve ölçümlü bulut kullanımı ayrı."
     },
     {
+      "slug": "unblast",
       "url": "https://unblast.com/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Ücretsiz mockup, ikon, font ve doku kaynakları",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "gated_web_search_verified",
+      "design_master_role": "Ücretsiz mockup, ikon, font ve doku kaynakları",
+      "http_status": 520,
+      "final_url": "https://unblast.com/",
+      "title": "unblast.com | 520: web server is returning an unknown error",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "verified_specs": {
+        "service": "Curated free/premium mockups, fonts, icons and templates",
+        "exports": [
+          "PSD",
+          "AI/EPS",
+          "OTF/TTF",
+          "UI kits"
+        ],
+        "api_cli_mcp": "None (web download only; check per-asset license)",
+        "pricing_limits": "Mostly free; no direct file redistribution on own servers",
+        "gate_note": "HTTP 520 edge error to direct script GET"
+      },
+      "service": "Mockup ve font seçimi",
+      "inputs": "Boyut ve lisans filtresi",
+      "workflow_output": "PSD, AI/EPS veya OTF/TTF",
+      "exports": [
+        "PSD",
+        "AI/EPS",
+        "OTF/TTF",
+        "UI kits"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "None (web download only; check per-asset license)",
+      "pricing_limits": "Mostly free; no direct file redistribution on own servers",
+      "limit_check": "Öğe lisansı geçerli. Kaynak dosyayı yeniden dağıtma."
     },
     {
+      "slug": "skeudesign",
       "url": "https://www.skeudesign.com/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Dokunsal/skeuomorfik ikon ve UI varlık ilhamı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Dokunsal/skeuomorfik ikon ve UI varlık ilhamı",
+      "http_status": 200,
+      "final_url": "https://www.skeudesign.com/",
+      "title": "SkeuDesign - AI-Powered Skeuomorphic Icon Generator",
+      "meta_description": "Explore 12,000+ icons for apps and websites. Create a free account to download selected icons, or use the AI studio to design your own.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://www.skeudesign.com/pricing",
+        "plan": "https://www.skeudesign.com/collections/plants-fungi"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Dokunsal ikon üretimi",
+      "inputs": "Malzeme ve ışık yönü",
+      "workflow_output": "ikon taslağı",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Seçili indirmeler için ücretsiz hesap bilgisi var. Stüdyo kotasını denetle.",
+      "limit_check": "Seçili indirmeler için ücretsiz hesap bilgisi var. Stüdyo kotasını denetle."
     },
     {
+      "slug": "makemancer",
       "url": "https://makemancer.com/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Yaratıcı AI medya ve sahne üretim aracı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Yaratıcı AI medya ve sahne üretim aracı",
+      "http_status": 200,
+      "final_url": "https://makemancer.com/",
+      "title": "AI Image &amp; Video Generation Plugin for Claude, ChatGPT, Codex &amp; Agents | Makemancer",
+      "meta_description": "Generate images, video, voiceovers and music inside Claude, ChatGPT, Claude Code, Codex and other AI agents. 88 image, video and audio models including Nano Banana, Seedance and Kling. Start with 80 free credits.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "cli": "https://makemancer.com/site/clients/claude.svg",
+        "mcp": "https://makemancer.com/site/clients/mcp.svg",
+        "pricing": "https://makemancer.com/pricing",
+        "developers": "https://makemancer.com/developers"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Ajan üzerinden medya üretimi",
+      "inputs": "İstem ve çıktı türü",
+      "workflow_output": "görsel veya video",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — developers",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://makemancer.com/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://makemancer.com/pricing üzerinden incele."
     },
     {
+      "slug": "remotion",
       "url": "https://www.remotion.dev/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "React koduyla programatik video ve hareketli grafik",
       "access_level": "level_1_skill_cli",
       "local_bridge": "remotion-to-hyperframes",
-      "evidence_status": "verified_local_skill"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "React koduyla programatik video ve hareketli grafik",
+      "http_status": 200,
+      "final_url": "https://www.remotion.dev/",
+      "title": "Remotion | Make videos programmatically",
+      "meta_description": "",
+      "detected_stack": [
+        "canvas",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "docs": "https://www.remotion.dev/docs/",
+        "api": "https://www.remotion.dev/docs/api",
+        "templates": "https://www.remotion.dev/templates",
+        "pricing": "https://www.remotion.dev/pricing",
+        "github": "https://github.com/remotion-dev/remotion",
+        "cli": "https://www.remotion.dev/docs/client-side-rendering",
+        "sdk": "https://www.remotion.dev/docs/sdk"
+      },
+      "auth_or_bot_gate": null,
+      "service": "React ile programatik video",
+      "inputs": "React kompozisyonu ve fps",
+      "workflow_output": "video",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "remotion-to-hyperframes",
+      "pricing_limits": "Ekip lisansı ile render altyapısı maliyetini ayır.",
+      "limit_check": "Ekip lisansı ile render altyapısı maliyetini ayır."
     },
     {
+      "slug": "magiclight",
       "url": "https://magiclight.ai/tr/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Hikaye odaklı AI video ve sahneleştirme",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Hikaye odaklı AI video ve sahneleştirme",
+      "http_status": 200,
+      "final_url": "https://magiclight.ai/tr/",
+      "title": "Uzun videolar için yapay zekâ video oluşturucu — MagicLight.AI",
+      "meta_description": "MagicLight ile fikirlerinizi, senaryolarınızı veya hikâyelerinizi 50 dakikaya varan videolara dönüştürün. Ücretsiz deneyin.",
+      "detected_stack": [
+        "nuxt",
+        "vue",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://magiclight.ai/tr/pricing/",
+        "download": "https://magiclight.ai/tr/download/android/",
+        "templates": "https://magiclight.ai/templates/"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Uzun anlatı oluşturma",
+      "inputs": "Senaryo",
+      "workflow_output": "sahne dizisi",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Tanıtımda 50 dakikaya kadar video belirtiliyor. Ücretsiz süre hakkı doğrulanmadı.",
+      "limit_check": "Tanıtımda 50 dakikaya kadar video belirtiliyor. Ücretsiz süre hakkı doğrulanmadı."
     },
     {
+      "slug": "remotionvideo",
       "url": "https://www.remotionvideo.com/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Remotion video şablon ve otomasyon ekosistemi",
       "access_level": "level_1_skill_cli",
       "local_bridge": "remotion-to-hyperframes",
-      "evidence_status": "verified_local_skill"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Remotion video şablon ve otomasyon ekosistemi",
+      "http_status": 200,
+      "final_url": "https://www.remotionvideo.com/",
+      "title": "RemotionAI: AI video generator for motion graphics &amp; footage",
+      "meta_description": "An AI video app built on Remotion: type a sentence, get motion graphics you edit by chatting or realistic AI footage. Free to start, no credit card.",
+      "detected_stack": [
+        "tailwind",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://www.remotionvideo.com/pricing"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Sohbetle hareketli grafik",
+      "inputs": "Cümle",
+      "workflow_output": "düzenlenebilir video taslağı",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "remotion-to-hyperframes",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://www.remotionvideo.com/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://www.remotionvideo.com/pricing üzerinden incele."
     },
     {
+      "slug": "hyperframes",
       "url": "https://hyperframes.studio/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "HTML/CSS tabanlı yüksek hassasiyetli video kompozisyonu",
       "access_level": "level_1_skill_cli",
       "local_bridge": "hyperframes",
-      "evidence_status": "verified_local_skill"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "HTML/CSS tabanlı yüksek hassasiyetli video kompozisyonu",
+      "http_status": 200,
+      "final_url": "https://hyperframes.studio/",
+      "title": "Free AI Video Editor – Edit &amp; Create Videos | HyperFrames",
+      "meta_description": "Turn raw footage into a finished video by asking. Cut the pauses, add captions, titles and motion graphics, or start from a prompt. Free to start.",
+      "detected_stack": [
+        "vue",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "github": "https://hyperframes.studio/home/icons/github.svg",
+        "mcp": "https://hyperframes.studio/tools/mcp-server-for-video",
+        "download": "https://hyperframes.studio/download",
+        "changelog": "https://hyperframes.studio/changelog",
+        "pricing": "https://hyperframes.studio/pricing"
+      },
+      "auth_or_bot_gate": null,
+      "service": "HTML/CSS video düzeni",
+      "inputs": "Ham klip ve altyazı",
+      "workflow_output": "zamanlanmış kompozisyon",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "hyperframes",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://hyperframes.studio/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://hyperframes.studio/pricing üzerinden incele."
     },
     {
+      "slug": "motion-so",
       "url": "https://motion.so/agent",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Ajan güdümlü hareketli grafik ve ürün tanıtım videosu",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Ajan güdümlü hareketli grafik ve ürün tanıtım videosu",
+      "http_status": 200,
+      "final_url": "https://motion.so/",
+      "title": "Motion — The general video agent",
+      "meta_description": "Motion is the general AI video agent from Mosaic. Create and edit videos from a brief, your footage, or a reference.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "changelog": "https://motion.so/changelog",
+        "docs": "https://docs.motion.so/guides/mcp",
+        "pricing": "https://motion.so/pricing"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Ajanla video düzenleme",
+      "inputs": "Brief ve yetkili çekimler",
+      "workflow_output": "ürün videosu",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — docs, mcp",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://motion.so/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://motion.so/pricing üzerinden incele."
+    }
+  ],
+  "site_roles": [
+    {
+      "slug": "envato",
+      "url": "https://app.envato.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Lisanslı stok video, görsel, font ve şablon kaynağı"
+    },
+    {
+      "slug": "mixkit",
+      "url": "https://mixkit.co/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Ücretsiz stok video, ses efekti ve müzik varlıkları"
+    },
+    {
+      "slug": "designelier",
+      "url": "https://designelier.com/#top",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Marka görsel kimliği ve sanat yönelimi ilhamı"
+    },
+    {
+      "slug": "ideogram",
+      "url": "https://ideogram.ai/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Tipografi doğruluğu yüksek AI afiş ve kapak görseli üretimi"
+    },
+    {
+      "slug": "textile-designer",
+      "url": "https://www.textile-designer.ai/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Tekrarlı doku ve yüzey deseni üretimi"
+    },
+    {
+      "slug": "minimax-design",
+      "url": "https://design.minimax.io/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "minimax-mcp",
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Multimodal görsel, tasarım ve ses üretimi"
+    },
+    {
+      "slug": "megascenes",
+      "url": "https://megascenes.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Büyük sahne, mockup ve ortam görseli kütüphanesi"
+    },
+    {
+      "slug": "kling-ai",
+      "url": "https://kling.ai/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_1_mcp",
+      "local_bridge": "kling-ai_kling-ai",
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "AI görsel ve HDR video üretimi (marketplace eklentisi mevcut)"
+    },
+    {
+      "slug": "auteo",
+      "url": "https://auteo.ai/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Otomatik medya/içerik üretim hattı"
+    },
+    {
+      "slug": "magnific",
+      "url": "https://www.magnific.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "magnific-to-invideo",
+      "evidence_status": "gated_web_search_verified",
+      "design_master_role": "Yüksek çözünürlüklü görsel büyütme ve stil transferi"
+    },
+    {
+      "slug": "open-design",
+      "url": "https://open-design.ai/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "gated_web_search_verified",
+      "design_master_role": "Açık AI tasarım varlıkları ve topluluk şablonları"
+    },
+    {
+      "slug": "unblast",
+      "url": "https://unblast.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "gated_web_search_verified",
+      "design_master_role": "Ücretsiz mockup, ikon, font ve doku kaynakları"
+    },
+    {
+      "slug": "skeudesign",
+      "url": "https://www.skeudesign.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Dokunsal/skeuomorfik ikon ve UI varlık ilhamı"
+    },
+    {
+      "slug": "makemancer",
+      "url": "https://makemancer.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Yaratıcı AI medya ve sahne üretim aracı"
+    },
+    {
+      "slug": "remotion",
+      "url": "https://www.remotion.dev/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "remotion-to-hyperframes",
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "React koduyla programatik video ve hareketli grafik"
+    },
+    {
+      "slug": "magiclight",
+      "url": "https://magiclight.ai/tr/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Hikaye odaklı AI video ve sahneleştirme"
+    },
+    {
+      "slug": "remotionvideo",
+      "url": "https://www.remotionvideo.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "remotion-to-hyperframes",
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Remotion video şablon ve otomasyon ekosistemi"
+    },
+    {
+      "slug": "hyperframes",
+      "url": "https://hyperframes.studio/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "hyperframes",
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "HTML/CSS tabanlı yüksek hassasiyetli video kompozisyonu"
+    },
+    {
+      "slug": "motion-so",
+      "url": "https://motion.so/agent",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Ajan güdümlü hareketli grafik ve ürün tanıtım videosu"
     }
   ]
 }

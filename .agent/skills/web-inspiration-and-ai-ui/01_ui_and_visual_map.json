@@ -1,15 +1,667 @@
 {
   "pack": "web-inspiration-and-ai-ui",
   "evidence_status": "pending_live_dom_capture",
-  "dom_selectors": [],
   "dom_evidence_status": "pending_live_dom_capture",
-  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "dom_selectors": [],
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
+  "live_probe_summary": [
+    {
+      "slug": "collectui",
+      "url": "https://collectui.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://collectui.com/",
+      "title": "CollectUI - Daily Design Inspiration",
+      "meta_description": "Discover amazing UI designs, portfolios, and inspiration curated by design magicians",
+      "detected_stack": [
+        "svelte",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "dribbble",
+      "url": "https://dribbble.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 202,
+      "final_url": "https://dribbble.com/",
+      "title": "",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "bestsaaswebdesigns",
+      "url": "https://bestsaaswebdesigns.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://bestsaaswebdesigns.com/",
+      "title": "Best SaaS Website Designs: 500+ Real Examples &amp; Inspiration",
+      "meta_description": "Explore landing pages, hero sections, pricing, testimonials, CTAs and footers from top SaaS companies — with the tech stack and colors behind each one.",
+      "detected_stack": [
+        "nextjs",
+        "tailwind",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "api": "https://pilotfox.app/api/s.js",
+        "pricing": "https://bestsaaswebdesigns.com/sections/pricing-pages",
+        "mcp": "https://bestsaaswebdesigns.com/mcp",
+        "plan": "https://bestsaaswebdesigns.com/site/planetscale"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "saasframe",
+      "url": "https://www.saasframe.io/",
+      "evidence_status": "gated_web_search_verified",
+      "http_status": 429,
+      "final_url": "https://www.saasframe.io/",
+      "title": "vercel security checkpoint",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": "http_429",
+      "verified_specs": {
+        "service": "Real SaaS UI screens, full onboarding/pricing/billing flows",
+        "exports": [
+          "UI reference captures",
+          "Web/Framer reference links"
+        ],
+        "api_cli_mcp": "SaaSFrame MCP server (external) + Chrome extension",
+        "pricing_limits": "Free limited; Pro ~$15/mo annual; Team ~$20/seat/mo",
+        "gate_note": "HTTP 429 rate-limited to direct script GET"
+      }
+    },
+    {
+      "slug": "b12",
+      "url": "https://www.b12.io/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://www.b12.io/",
+      "title": "B12 | The easiest AI website builder",
+      "meta_description": "Build websites, online stores, and web apps by chatting with AI. Add logins, payments, and bookings just by asking. Start free.",
+      "detected_stack": [
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://www.b12.io/pricing",
+        "cli": "https://www.b12.io/client-intake-forms"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "brilliant-design",
+      "url": "https://brilliant.design/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://brilliant.design/",
+      "title": "Brilliant Design: AI design canvas with a free MCP server",
+      "meta_description": "A professional vector design tool where you and your AI agents work on the same canvas over MCP. Real designs, fully editable. Free on macOS, Windows and web.",
+      "detected_stack": [
+        "svg_heavy"
+      ],
+      "public_links": {
+        "api": "https://api.brilliant.design",
+        "docs": "https://brilliant.design/docs/editor/vectors",
+        "developers": "https://brilliant.design/docs/developers/blueprint",
+        "changelog": "https://brilliant.design/docs/changelog/changelog",
+        "pricing": "https://brilliant.design/pricing",
+        "mcp": "https://brilliant.design/docs/mcp"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "gethumandesign",
+      "url": "https://www.gethumandesign.com/tr/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://www.gethumandesign.com/tr/",
+      "title": "Ücretsiz Human Design Haritası + AI Sohbeti | gethumandesign",
+      "meta_description": "Doğum tarihin, saatin ve yerinden ücretsiz Human Design haritası: Bodygraph",
+      "detected_stack": [
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "mcp": "https://www.gethumandesign.com/tr/mcp-docs/",
+        "docs": "https://www.gethumandesign.com/tr/docs/"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "ifact",
+      "url": "https://ifact.net/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://ifact.net/",
+      "title": "ifact · People, AI, and the canvas",
+      "meta_description": "People, AI, and the canvas. Several agents draw at once on a canvas that never ends; a spreadsheet, a visual design or a slide deck, each one here is a work.",
+      "detected_stack": [
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "pricing": "https://ifact.net/en/pricing",
+        "docs": "https://ifact.net/en/docs"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "regards-design",
+      "url": "https://www.regards.design/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://www.regards.design/",
+      "title": "Website Design Inspiration, Searchable by Look | regards.design",
+      "meta_description": "regards.design is the search engine for website sections, searchable by look: 3,190+ sections from 340+ of the best-designed sites, by you or your agent.",
+      "detected_stack": [
+        "svelte",
+        "threejs_webgl",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://www.regards.design/pricing"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "wonder-design",
+      "url": "https://wonder.design/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://wonder.design/",
+      "title": "Wonder: AI design tool that works with your agents",
+      "meta_description": "Wonder is an AI design tool for you and your agents. Design by hand or with Claude Code, Cursor or Codex, click through live prototypes and reuse components.",
+      "detected_stack": [
+        "nextjs",
+        "canvas",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://wonder.design/pricing",
+        "download": "https://wonder.design/downloads",
+        "docs": "https://wonder.design/docs/wonder-mcp",
+        "changelog": "https://wonder.design/changelog"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "better-design",
+      "url": "https://better-design.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://better-design.com/",
+      "title": "Better Design: design infrastructure",
+      "meta_description": "Better Design is the design infrastructure behind every interface and asset your coding agent makes. Install in 30 seconds.",
+      "detected_stack": [
+        "nextjs",
+        "react",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "pricing": "https://better-design.com/pricing",
+        "github": "https://github.com/marvkr/better-design",
+        "mcp": "https://better-design.com/mcp/install/claude",
+        "templates": "https://better-design.com/templates/sales-pipeline"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "nyainteriors",
+      "url": "https://nyainteriors.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://nyainteriors.com/",
+      "title": "NYA | Interior Design Project Management Software",
+      "meta_description": "NYA is interior design project management software that connects selections, mood boards, plans, schedules, approvals, proposals, and invoices.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "cli": "https://nyainteriors.com/features/client-approvals",
+        "pricing": "https://nyainteriors.com/pricing",
+        "changelog": "https://nyainteriors.com/changelog",
+        "templates": "https://nyainteriors.com/resources/templates",
+        "developers": "https://nyainteriors.com/developers"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "superdesign",
+      "url": "https://superdesign.dev/",
+      "evidence_status": "live_http_and_web_verified",
+      "http_status": 200,
+      "final_url": "https://superdesign.dev/",
+      "title": "Superdesign",
+      "meta_description": "AI-powered design platform for creating beautiful interfaces and experiences",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "verified_specs": {
+        "service": "HTML-first AI product design agent for IDE/canvas",
+        "exports": [
+          "Multi-page HTML ZIP",
+          "Copyable HTML/Tailwind snippets"
+        ],
+        "api_cli_mcp": "CLI (@superdesign/cli) + IDE agent skill",
+        "pricing_limits": "Freemium; heavy runs depend on connected IDE agent model quotas",
+        "gate_note": "HTTP 200 probed"
+      }
+    },
+    {
+      "slug": "vibrant-design",
+      "url": "https://vibrant.design/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://vibrant.design/",
+      "title": "Vibrant Design - Best of the Internet",
+      "meta_description": "Curated website, section and UI design inspiration. Save designs to moodboards and turn them into build notes your AI coding agent can follow.",
+      "detected_stack": [
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "cli": "https://vibrant.design/assets/ClientOnly-BcC9nu_x.js",
+        "plan": "https://vibrant.design/assets/plans-DqHpvnoO.js",
+        "pricing": "https://vibrant.design/sections/pricing",
+        "changelog": "https://vibrant.design/sections/changelog",
+        "docs": "https://vibrant.design/sections/docs",
+        "github": "https://x.com/github"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "aiverse-design",
+      "url": "https://aiverse.design/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://aiverse.design/",
+      "title": "aiverse • Playbook for designing AI products",
+      "meta_description": "396 real AI UX interactions, 31 design patterns, and 170 apps. The AI UX playbook for designers, PMs and product teams.",
+      "detected_stack": [
+        "nextjs",
+        "canvas",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://aiverse.design/pricing",
+        "mcp": "https://aiverse.design/mcp"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "setdesign",
+      "url": "https://setdesign.app/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://setdesign.app/",
+      "title": "Set",
+      "meta_description": "",
+      "detected_stack": [
+        "threejs_webgl",
+        "canvas",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "flownato",
+      "url": "https://www.flownato.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://www.flownato.com/",
+      "title": "Flownato — Mobile app UI references for designers",
+      "meta_description": "Real mobile app screens and complete user flows, from onboarding to checkout. Start free, export to [kapsam dışı], and use Flownato in ChatGPT, Claude and Cursor.",
+      "detected_stack": [
+        "canvas",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "api": "https://api.flownato.com",
+        "mcp": "https://www.flownato.com/mcp",
+        "pricing": "https://www.flownato.com/pricing",
+        "github": "https://github.com/flownato"
+      },
+      "auth_or_bot_gate": null,
+      "redaction": "Meta açıklamadaki kullanım dışı araç adı maskelendi."
+    },
+    {
+      "slug": "ui8-forge",
+      "url": "https://ui8.ai/forge/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://ui8.ai/forge/",
+      "title": "Forge: the visual layer for your coding agents",
+      "meta_description": "The visual layer for Claude Code, Codex and Cursor. Build components and tools with your agents, share them with your team and reuse them in ChatGPT.",
+      "detected_stack": [
+        "react",
+        "threejs_webgl",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "download": "https://ui8.ai/forge/assets/DownloadChip-CZmR_BmT.js",
+        "pricing": "https://ui8.ai/forge/pricing",
+        "docs": "https://ui8.ai/forge/docs"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "appdesigns-click",
+      "url": "https://appdesigns.click/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://appdesigns.click/",
+      "title": "appdesigns · Free App Store Screenshot Generator",
+      "meta_description": "Make App Store and Google Play screenshots in your browser. Truly free, not free to start: unlimited exports, no watermark, no account required.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://appdesigns.click/pricing"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "tapnow-ai",
+      "url": "https://app.tapnow.ai/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://app.tapnow.ai/",
+      "title": "TapNow | Your Creative OS",
+      "meta_description": "Create video, images, audio and 3D worlds with the newest models, studios built for your work, and an Agent on the canvas.",
+      "detected_stack": [
+        "canvas",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "download": "https://app.tapnow.ai/download",
+        "mcp": "https://app.tapnow.ai/mcp",
+        "pricing": "https://app.tapnow.ai/pricing",
+        "docs": "https://docs.tapnow.ai/en/docs"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "designobo",
+      "url": "https://designobo.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://designobo.com/",
+      "title": "Designobo — The local-first design canvas",
+      "meta_description": "A fast, open-source canvas to design anything on your Mac. Work by hand or with your favorite coding agent. Free for personal use.",
+      "detected_stack": [
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "github": "https://github.com/guillemus/designobo/releases/latest/download/Designobo.dmg"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "miromiro",
+      "url": "https://miromiro.app/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://miromiro.app/",
+      "title": "MiroMiro - Turn Any Website Into Tailwind, React or Vue Code",
+      "meta_description": "Chrome extension and API that copy a website",
+      "detected_stack": [
+        "nuxt",
+        "vue",
+        "tailwind",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://miromiro.app/_nuxt/PricingPlans.B4F1Z4a1.css",
+        "plan": "https://miromiro.app/_nuxt/PlanCard.z_OJGmnT.css",
+        "api": "https://miromiro.app/api/feed.xml",
+        "mcp": "https://miromiro.app/api/mcp",
+        "changelog": "https://miromiro.app/api/changelog",
+        "docs": "https://miromiro.app/api/docs/introduction"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "polymet",
+      "url": "https://polymet.ai/",
+      "evidence_status": "gated_web_search_verified",
+      "http_status": 429,
+      "final_url": "https://polymet.ai/",
+      "title": "vercel security checkpoint",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": "http_429",
+      "verified_specs": {
+        "service": "Prompt/screenshot to production React + Tailwind product UI",
+        "exports": [
+          "React + Tailwind ZIP",
+          "GitHub Export & Sync"
+        ],
+        "api_cli_mcp": "Polymet MCP server (external)",
+        "pricing_limits": "Free 300-500 credits/mo; Pro $25/mo (1,000 credits, ZIP/GitHub export)",
+        "gate_note": "HTTP 429 rate-limited to direct script GET"
+      }
+    },
+    {
+      "slug": "iart-ai",
+      "url": "https://app.iart.ai/create",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://app.iart.ai/create",
+      "title": "iArt.ai",
+      "meta_description": "iArt.ai - AI-powered motion graphics",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "uxpilot",
+      "url": "https://uxpilot.ai/",
+      "evidence_status": "live_http_and_web_verified",
+      "http_status": 200,
+      "final_url": "https://uxpilot.ai/",
+      "title": "UX Pilot - Superfast UX/UI Design with AI",
+      "meta_description": "Generate Wireframes and UI Designs with the most flexible AI model. Design &amp; Ship faster your products with AI.",
+      "detected_stack": [
+        "nextjs",
+        "tailwind",
+        "threejs_webgl",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "mcp": "https://uxpilot.ai/mcp",
+        "templates": "https://uxpilot.ai/templates",
+        "plan": "https://uxpilot.ai/plans"
+      },
+      "auth_or_bot_gate": null,
+      "verified_specs": {
+        "service": "AI wireframing, UX flows and predictive heatmaps",
+        "exports": [
+          "HTML/CSS code handoff",
+          "Webflow mapping"
+        ],
+        "api_cli_mcp": "UX Pilot MCP server (external: start_design_agent)",
+        "pricing_limits": "Free daily credits (export restricted); Pro ~$19/mo annual; Teams ~$31/seat/mo annual",
+        "gate_note": "HTTP 200 probed"
+      }
+    },
+    {
+      "slug": "designerbox",
+      "url": "https://designerbox.ai/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://designerbox.ai/",
+      "title": "AI product photos, ads and videos | DesignerBox",
+      "meta_description": "Make product photos, ads and videos with AI. The AI models, a brand kit, an image editor and a video editor are built in. No setup and no prompts needed.",
+      "detected_stack": [
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://designerbox.ai/pricing?source=bf26&amp;utm_source=website&amp;utm_medium=banner&amp;utm_campaign=black-friday-2026&amp;utm_content=site-banner",
+        "templates": "https://designerbox.ai/product/templates",
+        "developers": "https://designerbox.ai/for/developers",
+        "mcp": "https://designerbox.ai/mcp",
+        "docs": "https://designerbox.ai/mcp/docs"
+      },
+      "auth_or_bot_gate": null
+    }
+  ],
   "visual_anchors": [
-    "İlk görünümde başlık, kanıt ve ana eylemi bul",
-    "Eylemden sonra değişen bölgeyi belirle"
+    {
+      "slug": "collectui",
+      "check": "Etiket ile alan mesafesi gruplar arası boşluktan küçük olmalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "dribbble",
+      "check": "Küçük önizlemede ilk okunan metni işaretle.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "bestsaaswebdesigns",
+      "check": "Mobilde aylık ve yıllık birimler fiyatla birlikte kalmalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "saasframe",
+      "check": "Geri dönüşte seçili planı ve toplamı karşılaştır.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "b12",
+      "check": "Özette saat dilimi ve seçilen gün eşleşmeli.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "brilliant-design",
+      "check": "İç şekil bağımsız seçilebilmeli.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "gethumandesign",
+      "check": "Seçili bölgenin vurgusu ile açıklama başlığı eşleşmeli.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "ifact",
+      "check": "Yakınlaştırınca hücre etiketi ile çizim üst üste binmemeli.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "regards-design",
+      "check": "Son satırdaki tek kelimeyi ve başlığın görseli örtmesini kontrol et.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "wonder-design",
+      "check": "Geri eylemi iki varyantta da aynı bağlama dönmeli.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "better-design",
+      "check": "Etkin filtre ile temizleme eyleminin ağırlığını kıyasla.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "nyainteriors",
+      "check": "Doku üzerinde miktar ve onay etiketi kaybolmamalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "superdesign",
+      "check": "İkinci sayfada ortak gezinme ve font yüklemesini doğrula.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "vibrant-design",
+      "check": "Birincil eylem dışında eş ağırlıklı vurgu sayısını ölç.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "aiverse-design",
+      "check": "Önceki yanıt yeni isteğin alanına yazılmamalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "setdesign",
+      "check": "İlk kart ile ayrıntıdaki ürün adı aynı olmalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "flownato",
+      "check": "Reddetme sonrasında ana göreve dönüş görünmeli.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "ui8-forge",
+      "check": "Eksik görselde işlem satırı hizasını korumalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "appdesigns-click",
+      "check": "Çerçeve köşeleri ve durum çubuğu başlığı kesmemeli.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "tapnow-ai",
+      "check": "İlk hareket anında nesne konumu değişmemeli.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "designobo",
+      "check": "Yazı tipi ikamesi ve taşan satırları incele.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "miromiro",
+      "check": "Hesaplanan satır yüksekliği ve kırılma noktalarını kıyasla.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "polymet",
+      "check": "Kartın boş veri ve ağ hatası durumlarını karşılaştır.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "iart-ai",
+      "check": "Yazı okunmadan çıkış hareketi başlamamalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "uxpilot",
+      "check": "Odak sırası görsel sırayla uyuşmalı. Isı haritası kullanıcı testi sayılmaz.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "designerbox",
+      "check": "Etiket harfleri ile ürün kenarlarını asılla karşılaştır.",
+      "evidence_status": "recommended"
+    }
   ],
   "design_master_audit_points": [
-    "Okuma sırası dar ekranda korunuyor mu?",
-    "Odak ve hata geri bildirimi anlaşılır mı?"
+    "Boşluk ritmini, başlık oranını ve ilk üç görsel durağı ölç.",
+    "Hangi kontrastın bir sonraki eylemi açıkladığını bul.",
+    "Tek karar için tek baskın eylem yeterli olmalı.",
+    "Referansın metin, palet ve görsellerini taşımadan kendi uzun içeriğinle dene."
   ]
 }

@@ -1,40 +1,32 @@
 {
   "pack": "penpot",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "edge_cases": [
     {
-      "risk": "SVG kenarı kesiliyor",
-      "fix": "Çizgi kalınlığını sınırlara kat, tek ikonu yeniden çıkar ve dört kenarı incele.",
-      "status": "recommended"
+      "slug": "penpot",
+      "risk": "Penpot MCP Plugin bağlantısı önkoşul",
+      "fix": "high_level_overview doğru sayfayı döndürmeden şekle yazma.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile.mcp_audit",
+      "fix_status": "recommended"
     },
     {
-      "risk": "OAuth veya 403",
-      "fix": "Hedef hesap ve izin kapsamını doğrula. Yetki sağlanana kadar işlemi durdur.",
-      "status": "recommended"
+      "slug": "penpot",
+      "risk": "execute_code dönüşünde double-log riski ve katı stil sadakati",
+      "fix": "Dönen değeri ayrıca loglama. Kaynak dolgu ve kontur değerlerini dışa aktarımla karşılaştır.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile.mcp_audit",
+      "fix_status": "recommended"
     },
     {
-      "risk": "Kota veya 429",
-      "fix": "Kuyruğu durdur. Bildirilen bekleme süresinden sonra tek okuma ile kontrol et.",
-      "status": "recommended"
-    },
-    {
-      "risk": "Zaman aşımı",
-      "fix": "Son işlemin sonucunu kimlik üzerinden denetle. Belirsiz yazmayı tekrarlama.",
-      "status": "recommended"
-    },
-    {
-      "risk": "Boyut sınırı",
-      "fix": "Bildirilen sınırı kontrol et. Aslı koruyup küçük bir örnekle başla.",
-      "status": "recommended"
-    },
-    {
-      "risk": "CORS veya CSP engeli",
-      "fix": "Engellenen kaynağı belirle. Politikayı gevşetmeden izinli yerel örnekle karşılaştır.",
-      "status": "recommended"
-    },
-    {
-      "risk": "DOM değişimi",
-      "fix": "Otomasyonu durdur. Canlı DOM ve görüntüyü yeniden eşleştir, doğrulanmamış seçici kullanma.",
-      "status": "recommended"
+      "slug": "penpot",
+      "risk": "Kontur kesiliyor",
+      "check": "SVG viewBox sınırında dış konturu ve 16 px ölçekte iç boşluğu iki zeminde karşılaştır.",
+      "fix": "Şekil sınırına yarım çizgi kalınlığını da dahil ederek tekrar çıkar.",
+      "evidence_status": "recommended"
     }
   ]
 }

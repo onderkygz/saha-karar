@@ -1,7 +1,11 @@
 {
   "pack": "web-inspiration-and-ai-ui",
   "access_level": "level_2_hybrid_browser_codex",
-  "evidence_status": "pending_live_dom_capture",
+  "evidence_status": "live_http_profiled",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "urls": [
     "https://collectui.com/",
     "https://dribbble.com/",
@@ -36,240 +40,1088 @@
     "level_3_local_os"
   ],
   "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
-  "site_roles": [
+  "bonus_mcp_bridges": [],
+  "technical_profiles": [
     {
+      "slug": "collectui",
       "url": "https://collectui.com/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "Bileşen bazlı UI kalıp araştırması ve Estetik Tercüme referansı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Alanları görevlerine göre grupla"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Bileşen bazlı UI kalıp araştırması ve Estetik Tercüme referansı",
+      "http_status": 200,
+      "final_url": "https://collectui.com/",
+      "title": "CollectUI - Daily Design Inspiration",
+      "meta_description": "Discover amazing UI designs, portfolios, and inspiration curated by design magicians",
+      "detected_stack": [
+        "svelte",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "service": "Bileşen kalıpları",
+      "inputs": "Form görevi",
+      "workflow_output": "alan gruplama notu",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
     },
     {
+      "slug": "dribbble",
       "url": "https://dribbble.com/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "Görsel ritim, tipografi ve kompozisyon ilhamı (yüzey kopyalanmaz)",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Başlık ile gövdenin ölçek oranını ölç"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Görsel ritim, tipografi ve kompozisyon ilhamı (yüzey kopyalanmaz)",
+      "http_status": 202,
+      "final_url": "https://dribbble.com/",
+      "title": "",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "service": "Görsel hiyerarşi araştırması",
+      "inputs": "İzinli görsel",
+      "workflow_output": "oran eskizi",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
     },
     {
+      "slug": "bestsaaswebdesigns",
       "url": "https://bestsaaswebdesigns.com/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "SaaS landing ve dönüşüm hiyerarşisi analizi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Fayda, kanıt ve eylem sırasını çıkar"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "SaaS landing ve dönüşüm hiyerarşisi analizi",
+      "http_status": 200,
+      "final_url": "https://bestsaaswebdesigns.com/",
+      "title": "Best SaaS Website Designs: 500+ Real Examples &amp; Inspiration",
+      "meta_description": "Explore landing pages, hero sections, pricing, testimonials, CTAs and footers from top SaaS companies — with the tech stack and colors behind each one.",
+      "detected_stack": [
+        "nextjs",
+        "tailwind",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "api": "https://pilotfox.app/api/s.js",
+        "pricing": "https://bestsaaswebdesigns.com/sections/pricing-pages",
+        "mcp": "https://bestsaaswebdesigns.com/mcp",
+        "plan": "https://bestsaaswebdesigns.com/site/planetscale"
+      },
+      "auth_or_bot_gate": null,
+      "service": "SaaS sayfa bölümleri",
+      "inputs": "Ürün vaadi",
+      "workflow_output": "bölüm planı",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp",
+      "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
     },
     {
+      "slug": "saasframe",
       "url": "https://www.saasframe.io/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "SaaS ekran akışları, onboarding ve e-posta düzen referansı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "İlk başarıya kadar adımları say"
+      "evidence_status": "gated_web_search_verified",
+      "design_master_role": "SaaS ekran akışları, onboarding ve e-posta düzen referansı",
+      "http_status": 429,
+      "final_url": "https://www.saasframe.io/",
+      "title": "vercel security checkpoint",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": "http_429",
+      "verified_specs": {
+        "service": "Real SaaS UI screens, full onboarding/pricing/billing flows",
+        "exports": [
+          "UI reference captures",
+          "Web/Framer reference links"
+        ],
+        "api_cli_mcp": "SaaSFrame MCP server (external) + Chrome extension",
+        "pricing_limits": "Free limited; Pro ~$15/mo annual; Team ~$20/seat/mo",
+        "gate_note": "HTTP 429 rate-limited to direct script GET"
+      },
+      "service": "SaaS kayıt ve ödeme akışları",
+      "inputs": "Görev",
+      "workflow_output": "adım haritası",
+      "exports": [
+        "UI reference captures",
+        "Web/Framer reference links"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "SaaSFrame MCP server (external) + Chrome extension",
+      "pricing_limits": "Free limited; Pro ~$15/mo annual; Team ~$20/seat/mo",
+      "limit_check": "Free erişim sınırlı. Takım koltuğu ayrı fiyatlanır."
     },
     {
+      "slug": "b12",
       "url": "https://www.b12.io/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Hizmet/KOBİ sitesi hızlı iskelet referansı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Hizmetten talebe giden yolu çiz"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Hizmet/KOBİ sitesi hızlı iskelet referansı",
+      "http_status": 200,
+      "final_url": "https://www.b12.io/",
+      "title": "B12 | The easiest AI website builder",
+      "meta_description": "Build websites, online stores, and web apps by chatting with AI. Add logins, payments, and bookings just by asking. Start free.",
+      "detected_stack": [
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://www.b12.io/pricing",
+        "cli": "https://www.b12.io/client-intake-forms"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Sohbetle hizmet sitesi taslağı",
+      "inputs": "Hizmet ve müsaitlik",
+      "workflow_output": "rezervasyon prototipi",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Başlangıç ücretsiz olarak tanıtılıyor. Yayın hakkını kontrol et.",
+      "limit_check": "Başlangıç ücretsiz olarak tanıtılıyor. Yayın hakkını kontrol et."
     },
     {
+      "slug": "brilliant-design",
       "url": "https://brilliant.design/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "Yüksek estetikli dijital ürün ve landing referansı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "İlk bakışta odaklanan alanı belirle"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Yüksek estetikli dijital ürün ve landing referansı",
+      "http_status": 200,
+      "final_url": "https://brilliant.design/",
+      "title": "Brilliant Design: AI design canvas with a free MCP server",
+      "meta_description": "A professional vector design tool where you and your AI agents work on the same canvas over MCP. Real designs, fully editable. Free on macOS, Windows and web.",
+      "detected_stack": [
+        "svg_heavy"
+      ],
+      "public_links": {
+        "api": "https://api.brilliant.design",
+        "docs": "https://brilliant.design/docs/editor/vectors",
+        "developers": "https://brilliant.design/docs/developers/blueprint",
+        "changelog": "https://brilliant.design/docs/changelog/changelog",
+        "pricing": "https://brilliant.design/pricing",
+        "mcp": "https://brilliant.design/docs/mcp"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Ortak vektör kanvası",
+      "inputs": "İkon taslağı",
+      "workflow_output": "düzenlenebilir katmanlar",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — api, docs, developers, mcp",
+      "pricing_limits": "Sayfa ücretsiz MCP sunucusu tanıtıyor. Üretim kotası belirsiz.",
+      "limit_check": "Sayfa ücretsiz MCP sunucusu tanıtıyor. Üretim kotası belirsiz."
     },
     {
+      "slug": "gethumandesign",
       "url": "https://www.gethumandesign.com/tr/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "İnsan merkezli etkileşim ve görsel hikaye anlatımı ilhamı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Anlatı ile geri bildirim arasındaki bağı kur"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "İnsan merkezli etkileşim ve görsel hikaye anlatımı ilhamı",
+      "http_status": 200,
+      "final_url": "https://www.gethumandesign.com/tr/",
+      "title": "Ücretsiz Human Design Haritası + AI Sohbeti | gethumandesign",
+      "meta_description": "Doğum tarihin, saatin ve yerinden ücretsiz Human Design haritası: Bodygraph",
+      "detected_stack": [
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "mcp": "https://www.gethumandesign.com/tr/mcp-docs/",
+        "docs": "https://www.gethumandesign.com/tr/docs/"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Kişisel harita ve açıklama akışı",
+      "inputs": "Sentetik tarih ve yer",
+      "workflow_output": "anlatı şeması",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, docs",
+      "pricing_limits": "Harita ücretsiz olarak tanıtılıyor. Sohbet kotası ayrı.",
+      "limit_check": "Harita ücretsiz olarak tanıtılıyor. Sohbet kotası ayrı."
     },
     {
+      "slug": "ifact",
       "url": "https://ifact.net/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "Tasarım/ürün keşif ve kürasyon referansı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Seçkiyi daraltan ölçütü çıkar"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Tasarım/ürün keşif ve kürasyon referansı",
+      "http_status": 200,
+      "final_url": "https://ifact.net/",
+      "title": "ifact · People, AI, and the canvas",
+      "meta_description": "People, AI, and the canvas. Several agents draw at once on a canvas that never ends; a spreadsheet, a visual design or a slide deck, each one here is a work.",
+      "detected_stack": [
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "pricing": "https://ifact.net/en/pricing",
+        "docs": "https://ifact.net/en/docs"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Çok katılımcılı kanvas",
+      "inputs": "Örnek tablo",
+      "workflow_output": "görsel sunum taslağı",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — docs",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://ifact.net/en/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://ifact.net/en/pricing üzerinden incele."
     },
     {
+      "slug": "regards-design",
       "url": "https://www.regards.design/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "Editöryal tipografi ve portfolyo düzen referansı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Satır uzunluğu ve görsel oranını karşılaştır"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Editöryal tipografi ve portfolyo düzen referansı",
+      "http_status": 200,
+      "final_url": "https://www.regards.design/",
+      "title": "Website Design Inspiration, Searchable by Look | regards.design",
+      "meta_description": "regards.design is the search engine for website sections, searchable by look: 3,190+ sections from 340+ of the best-designed sites, by you or your agent.",
+      "detected_stack": [
+        "svelte",
+        "threejs_webgl",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://www.regards.design/pricing"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Görünüme göre bölüm arama",
+      "inputs": "Görsel ölçüt",
+      "workflow_output": "karşılaştırma notu",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://www.regards.design/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://www.regards.design/pricing üzerinden incele."
     },
     {
+      "slug": "wonder-design",
       "url": "https://wonder.design/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "AI destekli arayüz üretim ve konsept keşfi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Aynı içerikle iki yerleşim sına"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "AI destekli arayüz üretim ve konsept keşfi",
+      "http_status": 200,
+      "final_url": "https://wonder.design/",
+      "title": "Wonder: AI design tool that works with your agents",
+      "meta_description": "Wonder is an AI design tool for you and your agents. Design by hand or with Claude Code, Cursor or Codex, click through live prototypes and reuse components.",
+      "detected_stack": [
+        "nextjs",
+        "canvas",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://wonder.design/pricing",
+        "download": "https://wonder.design/downloads",
+        "docs": "https://wonder.design/docs/wonder-mcp",
+        "changelog": "https://wonder.design/changelog"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Ajanla etkileşimli prototip",
+      "inputs": "Kullanıcı görevi",
+      "workflow_output": "iki gezilebilir varyant",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — docs, mcp",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://wonder.design/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://wonder.design/pricing üzerinden incele."
     },
     {
+      "slug": "better-design",
       "url": "https://better-design.com/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "UI/UX zanaat, boşluk ve hiyerarşi ilhamı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Grup içi ve gruplar arası boşluğu ölç"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "UI/UX zanaat, boşluk ve hiyerarşi ilhamı",
+      "http_status": 200,
+      "final_url": "https://better-design.com/",
+      "title": "Better Design: design infrastructure",
+      "meta_description": "Better Design is the design infrastructure behind every interface and asset your coding agent makes. Install in 30 seconds.",
+      "detected_stack": [
+        "nextjs",
+        "react",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "pricing": "https://better-design.com/pricing",
+        "github": "https://github.com/marvkr/better-design",
+        "mcp": "https://better-design.com/mcp/install/claude",
+        "templates": "https://better-design.com/templates/sales-pipeline"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Ajan için tasarım kaynakları",
+      "inputs": "Bileşen tarifi",
+      "workflow_output": "yerel stil kuralları",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://better-design.com/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://better-design.com/pricing üzerinden incele."
     },
     {
+      "slug": "nyainteriors",
       "url": "https://nyainteriors.com/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "Mekansal estetik, doku ve editoryal renk dengesi referansı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Dokunun metin kontrastına etkisini incele"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Mekansal estetik, doku ve editoryal renk dengesi referansı",
+      "http_status": 200,
+      "final_url": "https://nyainteriors.com/",
+      "title": "NYA | Interior Design Project Management Software",
+      "meta_description": "NYA is interior design project management software that connects selections, mood boards, plans, schedules, approvals, proposals, and invoices.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "cli": "https://nyainteriors.com/features/client-approvals",
+        "pricing": "https://nyainteriors.com/pricing",
+        "changelog": "https://nyainteriors.com/changelog",
+        "templates": "https://nyainteriors.com/resources/templates",
+        "developers": "https://nyainteriors.com/developers"
+      },
+      "auth_or_bot_gate": null,
+      "service": "İç mimari proje onay akışı",
+      "inputs": "Örnek malzeme",
+      "workflow_output": "seçim ve onay tablosu",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — developers",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://nyainteriors.com/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://nyainteriors.com/pricing üzerinden incele."
     },
     {
+      "slug": "superdesign",
       "url": "https://superdesign.dev/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "IDE/ajan uyumlu UI taslaklama ve bileşen iterasyonu",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Tek bileşenin durumlarını karşılaştır"
+      "evidence_status": "live_http_and_web_verified",
+      "design_master_role": "IDE/ajan uyumlu UI taslaklama ve bileşen iterasyonu",
+      "http_status": 200,
+      "final_url": "https://superdesign.dev/",
+      "title": "Superdesign",
+      "meta_description": "AI-powered design platform for creating beautiful interfaces and experiences",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "verified_specs": {
+        "service": "HTML-first AI product design agent for IDE/canvas",
+        "exports": [
+          "Multi-page HTML ZIP",
+          "Copyable HTML/Tailwind snippets"
+        ],
+        "api_cli_mcp": "CLI (@superdesign/cli) + IDE agent skill",
+        "pricing_limits": "Freemium; heavy runs depend on connected IDE agent model quotas",
+        "gate_note": "HTTP 200 probed"
+      },
+      "service": "IDE içinde HTML prototipi",
+      "inputs": "Ekran tanımı",
+      "workflow_output": "HTML ZIP ve Tailwind parçaları",
+      "exports": [
+        "Multi-page HTML ZIP",
+        "Copyable HTML/Tailwind snippets"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "CLI (@superdesign/cli) + IDE agent skill",
+      "pricing_limits": "Freemium; heavy runs depend on connected IDE agent model quotas",
+      "limit_check": "Freemium. Yoğun üretim bağlı IDE model kotasına da bağlı."
     },
     {
+      "slug": "vibrant-design",
       "url": "https://vibrant.design/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Yüksek enerjili UI palet ve düzen denemeleri",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Vurgu renginin kapladığı alanı ölç"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Yüksek enerjili UI palet ve düzen denemeleri",
+      "http_status": 200,
+      "final_url": "https://vibrant.design/",
+      "title": "Vibrant Design - Best of the Internet",
+      "meta_description": "Curated website, section and UI design inspiration. Save designs to moodboards and turn them into build notes your AI coding agent can follow.",
+      "detected_stack": [
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "cli": "https://vibrant.design/assets/ClientOnly-BcC9nu_x.js",
+        "plan": "https://vibrant.design/assets/plans-DqHpvnoO.js",
+        "pricing": "https://vibrant.design/sections/pricing",
+        "changelog": "https://vibrant.design/sections/changelog",
+        "docs": "https://vibrant.design/sections/docs",
+        "github": "https://x.com/github"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Pano ve uygulama notları",
+      "inputs": "Bölüm seçkisi",
+      "workflow_output": "uygulama notu",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
     },
     {
+      "slug": "aiverse-design",
       "url": "https://aiverse.design/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "AI ürün arayüzleri ve etkileşim kalıpları arşivi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Bekleme ve sonuç durumlarını ayır"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "AI ürün arayüzleri ve etkileşim kalıpları arşivi",
+      "http_status": 200,
+      "final_url": "https://aiverse.design/",
+      "title": "aiverse • Playbook for designing AI products",
+      "meta_description": "396 real AI UX interactions, 31 design patterns, and 170 apps. The AI UX playbook for designers, PMs and product teams.",
+      "detected_stack": [
+        "nextjs",
+        "canvas",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://aiverse.design/pricing",
+        "mcp": "https://aiverse.design/mcp"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Yapay zekâ etkileşim kalıpları",
+      "inputs": "Uzun süren istek",
+      "workflow_output": "durum diyagramı",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://aiverse.design/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://aiverse.design/pricing üzerinden incele."
     },
     {
+      "slug": "setdesign",
       "url": "https://setdesign.app/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Web vitrin ve bileşen düzen kurgulama aracı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Vitrinden ayrıntıya geçişi çiz"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Web vitrin ve bileşen düzen kurgulama aracı",
+      "http_status": 200,
+      "final_url": "https://setdesign.app/",
+      "title": "Set",
+      "meta_description": "",
+      "detected_stack": [
+        "threejs_webgl",
+        "canvas",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "service": "Vitrin düzeni araştırması",
+      "inputs": "Ürün listesi",
+      "workflow_output": "yerel vitrin eskizi",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
     },
     {
+      "slug": "flownato",
       "url": "https://www.flownato.com/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Kullanıcı akış diyagramı ve ekran zinciri kurgulama",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Karar noktalarını ve geri dönüşleri işaretle"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Kullanıcı akış diyagramı ve ekran zinciri kurgulama",
+      "http_status": 200,
+      "final_url": "https://www.flownato.com/",
+      "title": "Flownato — Mobile app UI references for designers",
+      "meta_description": "Real mobile app screens and complete user flows, from onboarding to checkout. Start free, export to [kapsam dışı], and use Flownato in ChatGPT, Claude and Cursor.",
+      "detected_stack": [
+        "canvas",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "api": "https://api.flownato.com",
+        "mcp": "https://www.flownato.com/mcp",
+        "pricing": "https://www.flownato.com/pricing",
+        "github": "https://github.com/flownato"
+      },
+      "auth_or_bot_gate": null,
+      "redaction": "Meta açıklamadaki kullanım dışı araç adı maskelendi.",
+      "service": "Mobil ekran zincirleri",
+      "inputs": "Kayıt görevi",
+      "workflow_output": "karar ağacı",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — api, mcp",
+      "pricing_limits": "Ücretsiz başlangıç bilgisi var. Tam akış erişimini denetle.",
+      "limit_check": "Ücretsiz başlangıç bilgisi var. Tam akış erişimini denetle."
     },
     {
+      "slug": "ui8-forge",
       "url": "https://ui8.ai/forge/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "AI destekli UI kiti ve bileşen üretimi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Ortak bileşen ölçülerini çıkar"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "AI destekli UI kiti ve bileşen üretimi",
+      "http_status": 200,
+      "final_url": "https://ui8.ai/forge/",
+      "title": "Forge: the visual layer for your coding agents",
+      "meta_description": "The visual layer for Claude Code, Codex and Cursor. Build components and tools with your agents, share them with your team and reuse them in ChatGPT.",
+      "detected_stack": [
+        "react",
+        "threejs_webgl",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "download": "https://ui8.ai/forge/assets/DownloadChip-CZmR_BmT.js",
+        "pricing": "https://ui8.ai/forge/pricing",
+        "docs": "https://ui8.ai/forge/docs"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Ajanla bileşen geliştirme",
+      "inputs": "Özellik listesi",
+      "workflow_output": "bileşen taslağı",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — docs",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://ui8.ai/forge/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://ui8.ai/forge/pricing üzerinden incele."
     },
     {
+      "slug": "appdesigns-click",
       "url": "https://appdesigns.click/",
       "cdnm_layer": "L1_DISCOVERY",
-      "design_master_role": "Mobil/uygulama ekran referansı ve UX karşılaştırma",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Başparmak erişimi ile eylem konumunu karşılaştır"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Mobil/uygulama ekran referansı ve UX karşılaştırma",
+      "http_status": 200,
+      "final_url": "https://appdesigns.click/",
+      "title": "appdesigns · Free App Store Screenshot Generator",
+      "meta_description": "Make App Store and Google Play screenshots in your browser. Truly free, not free to start: unlimited exports, no watermark, no account required.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://appdesigns.click/pricing"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Mağaza ekran görselleri",
+      "inputs": "Mobil görüntü ve başlık",
+      "workflow_output": "mağaza görsel dizisi",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Meta açıklama sınırsız, filigransız ücretsiz ihracı bildiriyor. Hesapta sınanmadı.",
+      "limit_check": "Meta açıklama sınırsız, filigransız ücretsiz ihracı bildiriyor. Hesapta sınanmadı."
     },
     {
+      "slug": "tapnow-ai",
       "url": "https://app.tapnow.ai/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Hızlı ürün prototipleme ve etkileşimli akış üretimi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "İlk dokunuştan sonuca kadar adımları say"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Hızlı ürün prototipleme ve etkileşimli akış üretimi",
+      "http_status": 200,
+      "final_url": "https://app.tapnow.ai/",
+      "title": "TapNow | Your Creative OS",
+      "meta_description": "Create video, images, audio and 3D worlds with the newest models, studios built for your work, and an Agent on the canvas.",
+      "detected_stack": [
+        "canvas",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "download": "https://app.tapnow.ai/download",
+        "mcp": "https://app.tapnow.ai/mcp",
+        "pricing": "https://app.tapnow.ai/pricing",
+        "docs": "https://docs.tapnow.ai/en/docs"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Çoklu ortam kanvası",
+      "inputs": "Sahne tanımı",
+      "workflow_output": "görsel ve video denemesi",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, docs",
+      "pricing_limits": "Sayısal kota ölçülmedi. Planı https://app.tapnow.ai/pricing üzerinden incele.",
+      "limit_check": "Sayısal kota ölçülmedi. Planı https://app.tapnow.ai/pricing üzerinden incele."
     },
     {
+      "slug": "designobo",
       "url": "https://designobo.com/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Tasarım varlığı ve ekran şablon üretimi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Şablonu uzun içerikle sına"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Tasarım varlığı ve ekran şablon üretimi",
+      "http_status": 200,
+      "final_url": "https://designobo.com/",
+      "title": "Designobo — The local-first design canvas",
+      "meta_description": "A fast, open-source canvas to design anything on your Mac. Work by hand or with your favorite coding agent. Free for personal use.",
+      "detected_stack": [
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "github": "https://github.com/guillemus/designobo/releases/latest/download/Designobo.dmg"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Mac üzerinde yerel kanvas",
+      "inputs": "Yerel çizim",
+      "workflow_output": "düzenlenebilir ekran",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Kişisel kullanım ücretsiz olarak tanıtılıyor. Ticari kapsamı doğrula.",
+      "limit_check": "Kişisel kullanım ücretsiz olarak tanıtılıyor. Ticari kapsamı doğrula."
     },
     {
+      "slug": "miromiro",
       "url": "https://miromiro.app/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Tasarım inceleme, görsel geri bildirim ve iterasyon",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Her bulguyu önce ve sonra görüntüsüyle eşleştir"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Tasarım inceleme, görsel geri bildirim ve iterasyon",
+      "http_status": 200,
+      "final_url": "https://miromiro.app/",
+      "title": "MiroMiro - Turn Any Website Into Tailwind, React or Vue Code",
+      "meta_description": "Chrome extension and API that copy a website",
+      "detected_stack": [
+        "nuxt",
+        "vue",
+        "tailwind",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://miromiro.app/_nuxt/PricingPlans.B4F1Z4a1.css",
+        "plan": "https://miromiro.app/_nuxt/PlanCard.z_OJGmnT.css",
+        "api": "https://miromiro.app/api/feed.xml",
+        "mcp": "https://miromiro.app/api/mcp",
+        "changelog": "https://miromiro.app/api/changelog",
+        "docs": "https://miromiro.app/api/docs/introduction"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Yetkili sayfadan kod çıkarma",
+      "inputs": "Kendi URL’n",
+      "workflow_output": "Tailwind, React veya Vue örneği",
+      "exports": [
+        "Tailwind",
+        "React",
+        "Vue"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, docs",
+      "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
     },
     {
+      "slug": "polymet",
       "url": "https://polymet.ai/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Prompt ile ürün UI ekranları ve prototip üretimi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Tek değişkeni değiştirerek ekranları kıyasla"
+      "evidence_status": "gated_web_search_verified",
+      "design_master_role": "Prompt ile ürün UI ekranları ve prototip üretimi",
+      "http_status": 429,
+      "final_url": "https://polymet.ai/",
+      "title": "vercel security checkpoint",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": "http_429",
+      "verified_specs": {
+        "service": "Prompt/screenshot to production React + Tailwind product UI",
+        "exports": [
+          "React + Tailwind ZIP",
+          "GitHub Export & Sync"
+        ],
+        "api_cli_mcp": "Polymet MCP server (external)",
+        "pricing_limits": "Free 300-500 credits/mo; Pro $25/mo (1,000 credits, ZIP/GitHub export)",
+        "gate_note": "HTTP 429 rate-limited to direct script GET"
+      },
+      "service": "Ürün ekranından React üretimi",
+      "inputs": "İstem veya ekran",
+      "workflow_output": "React/Tailwind ZIP",
+      "exports": [
+        "React + Tailwind ZIP",
+        "GitHub Export & Sync"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Polymet MCP server (external)",
+      "pricing_limits": "Free 300-500 credits/mo; Pro $25/mo (1,000 credits, ZIP/GitHub export)",
+      "limit_check": "Katalogda Free 300–500 kredi/ay ve Pro 1.000 kredi. ZIP ve GitHub hakkını tekrar doğrula."
     },
     {
+      "slug": "iart-ai",
       "url": "https://app.iart.ai/create",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "AI görsel arayüz ve sahne oluşturma",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Sahne odağı ile yazı alanını ayır"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "AI görsel arayüz ve sahne oluşturma",
+      "http_status": 200,
+      "final_url": "https://app.iart.ai/create",
+      "title": "iArt.ai",
+      "meta_description": "iArt.ai - AI-powered motion graphics",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "service": "Hareketli grafik denemesi",
+      "inputs": "Başlık ve sahne",
+      "workflow_output": "hareket eskizi",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
     },
     {
+      "slug": "uxpilot",
       "url": "https://uxpilot.ai/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Wireframe, UX akışı ve kullanılabilirlik öngörüsü",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Ana görevi engelleyen adımı belirle"
+      "evidence_status": "live_http_and_web_verified",
+      "design_master_role": "Wireframe, UX akışı ve kullanılabilirlik öngörüsü",
+      "http_status": 200,
+      "final_url": "https://uxpilot.ai/",
+      "title": "UX Pilot - Superfast UX/UI Design with AI",
+      "meta_description": "Generate Wireframes and UI Designs with the most flexible AI model. Design &amp; Ship faster your products with AI.",
+      "detected_stack": [
+        "nextjs",
+        "tailwind",
+        "threejs_webgl",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "mcp": "https://uxpilot.ai/mcp",
+        "templates": "https://uxpilot.ai/templates",
+        "plan": "https://uxpilot.ai/plans"
+      },
+      "auth_or_bot_gate": null,
+      "verified_specs": {
+        "service": "AI wireframing, UX flows and predictive heatmaps",
+        "exports": [
+          "HTML/CSS code handoff",
+          "Webflow mapping"
+        ],
+        "api_cli_mcp": "UX Pilot MCP server (external: start_design_agent)",
+        "pricing_limits": "Free daily credits (export restricted); Pro ~$19/mo annual; Teams ~$31/seat/mo annual",
+        "gate_note": "HTTP 200 probed"
+      },
+      "service": "Wireframe ve öngörülen dikkat haritası",
+      "inputs": "Görev metni",
+      "workflow_output": "HTML/CSS ve akış",
+      "exports": [
+        "HTML/CSS code handoff",
+        "Webflow mapping"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "UX Pilot MCP server (external: start_design_agent)",
+      "pricing_limits": "Free daily credits (export restricted); Pro ~$19/mo annual; Teams ~$31/seat/mo annual",
+      "limit_check": "Günlük ücretsiz kredide dışa aktarım kısıtlı."
     },
     {
+      "slug": "designerbox",
       "url": "https://designerbox.ai/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Birleşik web tasarım ve medya/varlık üretim kutusu",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture",
-      "aesthetic_translation": "Görsel oranı değişirken düzeni sına"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Birleşik web tasarım ve medya/varlık üretim kutusu",
+      "http_status": 200,
+      "final_url": "https://designerbox.ai/",
+      "title": "AI product photos, ads and videos | DesignerBox",
+      "meta_description": "Make product photos, ads and videos with AI. The AI models, a brand kit, an image editor and a video editor are built in. No setup and no prompts needed.",
+      "detected_stack": [
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://designerbox.ai/pricing?source=bf26&amp;utm_source=website&amp;utm_medium=banner&amp;utm_campaign=black-friday-2026&amp;utm_content=site-banner",
+        "templates": "https://designerbox.ai/product/templates",
+        "developers": "https://designerbox.ai/for/developers",
+        "mcp": "https://designerbox.ai/mcp",
+        "docs": "https://designerbox.ai/mcp/docs"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Ürün fotoğrafı ve reklam uyarlama",
+      "inputs": "Ürün görseli ve marka seti",
+      "workflow_output": "reklam varyantları",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — developers, mcp, docs",
+      "pricing_limits": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.",
+      "limit_check": "Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula."
+    }
+  ],
+  "site_roles": [
+    {
+      "slug": "collectui",
+      "url": "https://collectui.com/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Bileşen bazlı UI kalıp araştırması ve Estetik Tercüme referansı"
+    },
+    {
+      "slug": "dribbble",
+      "url": "https://dribbble.com/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Görsel ritim, tipografi ve kompozisyon ilhamı (yüzey kopyalanmaz)"
+    },
+    {
+      "slug": "bestsaaswebdesigns",
+      "url": "https://bestsaaswebdesigns.com/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "SaaS landing ve dönüşüm hiyerarşisi analizi"
+    },
+    {
+      "slug": "saasframe",
+      "url": "https://www.saasframe.io/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "gated_web_search_verified",
+      "design_master_role": "SaaS ekran akışları, onboarding ve e-posta düzen referansı"
+    },
+    {
+      "slug": "b12",
+      "url": "https://www.b12.io/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Hizmet/KOBİ sitesi hızlı iskelet referansı"
+    },
+    {
+      "slug": "brilliant-design",
+      "url": "https://brilliant.design/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Yüksek estetikli dijital ürün ve landing referansı"
+    },
+    {
+      "slug": "gethumandesign",
+      "url": "https://www.gethumandesign.com/tr/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "İnsan merkezli etkileşim ve görsel hikaye anlatımı ilhamı"
+    },
+    {
+      "slug": "ifact",
+      "url": "https://ifact.net/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Tasarım/ürün keşif ve kürasyon referansı"
+    },
+    {
+      "slug": "regards-design",
+      "url": "https://www.regards.design/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Editöryal tipografi ve portfolyo düzen referansı"
+    },
+    {
+      "slug": "wonder-design",
+      "url": "https://wonder.design/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "AI destekli arayüz üretim ve konsept keşfi"
+    },
+    {
+      "slug": "better-design",
+      "url": "https://better-design.com/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "UI/UX zanaat, boşluk ve hiyerarşi ilhamı"
+    },
+    {
+      "slug": "nyainteriors",
+      "url": "https://nyainteriors.com/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Mekansal estetik, doku ve editoryal renk dengesi referansı"
+    },
+    {
+      "slug": "superdesign",
+      "url": "https://superdesign.dev/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_and_web_verified",
+      "design_master_role": "IDE/ajan uyumlu UI taslaklama ve bileşen iterasyonu"
+    },
+    {
+      "slug": "vibrant-design",
+      "url": "https://vibrant.design/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Yüksek enerjili UI palet ve düzen denemeleri"
+    },
+    {
+      "slug": "aiverse-design",
+      "url": "https://aiverse.design/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "AI ürün arayüzleri ve etkileşim kalıpları arşivi"
+    },
+    {
+      "slug": "setdesign",
+      "url": "https://setdesign.app/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Web vitrin ve bileşen düzen kurgulama aracı"
+    },
+    {
+      "slug": "flownato",
+      "url": "https://www.flownato.com/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Kullanıcı akış diyagramı ve ekran zinciri kurgulama"
+    },
+    {
+      "slug": "ui8-forge",
+      "url": "https://ui8.ai/forge/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "AI destekli UI kiti ve bileşen üretimi"
+    },
+    {
+      "slug": "appdesigns-click",
+      "url": "https://appdesigns.click/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Mobil/uygulama ekran referansı ve UX karşılaştırma"
+    },
+    {
+      "slug": "tapnow-ai",
+      "url": "https://app.tapnow.ai/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Hızlı ürün prototipleme ve etkileşimli akış üretimi"
+    },
+    {
+      "slug": "designobo",
+      "url": "https://designobo.com/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Tasarım varlığı ve ekran şablon üretimi"
+    },
+    {
+      "slug": "miromiro",
+      "url": "https://miromiro.app/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Tasarım inceleme, görsel geri bildirim ve iterasyon"
+    },
+    {
+      "slug": "polymet",
+      "url": "https://polymet.ai/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "gated_web_search_verified",
+      "design_master_role": "Prompt ile ürün UI ekranları ve prototip üretimi"
+    },
+    {
+      "slug": "iart-ai",
+      "url": "https://app.iart.ai/create",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "AI görsel arayüz ve sahne oluşturma"
+    },
+    {
+      "slug": "uxpilot",
+      "url": "https://uxpilot.ai/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_and_web_verified",
+      "design_master_role": "Wireframe, UX akışı ve kullanılabilirlik öngörüsü"
+    },
+    {
+      "slug": "designerbox",
+      "url": "https://designerbox.ai/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Birleşik web tasarım ve medya/varlık üretim kutusu"
     }
   ]
 }

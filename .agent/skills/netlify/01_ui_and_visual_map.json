@@ -1,15 +1,64 @@
 {
   "pack": "netlify",
-  "evidence_status": "verified_mcp_schema",
-  "dom_selectors": [],
+  "evidence_status": "pending_live_dom_capture",
   "dom_evidence_status": "pending_live_dom_capture",
-  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "dom_selectors": [],
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
+  "live_probe_summary": [
+    {
+      "slug": "netlify",
+      "url": "https://www.netlify.com/",
+      "evidence_status": "live_mcp_introspected",
+      "http_status": 200,
+      "final_url": "https://www.netlify.com/",
+      "title": "Where apps come to life | Netlify",
+      "meta_description": "Start with a prompt, agent, or code. Netlify gives you everything you need to create, share, and run your app at any scale.",
+      "detected_stack": [
+        "astro",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "changelog": "https://www.netlify.com/changelog/feed.xml",
+        "docs": "https://docs.netlify.com/",
+        "templates": "https://www.netlify.com/templates/",
+        "pricing": "https://www.netlify.com/pricing/",
+        "github": "https://github.com/netlify"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "site_count": 1,
+        "experience": "studio",
+        "mfa_enabled": false,
+        "graphql_enabled": false,
+        "capabilities": [
+          "deploy",
+          "edge_functions",
+          "serverless_functions",
+          "blobs",
+          "database",
+          "forms",
+          "image_cdn",
+          "caching",
+          "observability"
+        ]
+      }
+    }
+  ],
   "visual_anchors": [
-    "Önizleme adresini hedef sürümle eşleştir",
-    "İlk ekran ve derin bağlantıda ana içeriği bul"
+    {
+      "slug": "netlify",
+      "check": "Derin bağlantıyı yenile. Ana sayfa yerine beklenen başlık geldiğini ve görsel CDN’den gelen resmin mobilde kırpılmadığını denetle.",
+      "evidence_status": "recommended"
+    }
   ],
   "design_master_audit_points": [
-    "Mobilde ana eylem görünür mü?",
-    "Yazı yüklenince düzen kayıyor mu?"
+    "Yerel ve önizleme sayfasında başlık satırlarını, görsel boyunu ve yükleme sırasını kaydet.",
+    "Geciken fontun ana eylemi nasıl ittiğini incele.",
+    "Yükleme boyunca eylemin yeri öngörülebilir kalmalı.",
+    "Kendi fontun ve gerçek CDN oranlarınla soğuk yüklemeyi sına."
   ]
 }

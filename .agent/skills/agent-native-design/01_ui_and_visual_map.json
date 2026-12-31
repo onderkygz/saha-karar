@@ -1,15 +1,65 @@
 {
   "pack": "agent-native-design",
-  "evidence_status": "verified_mcp_schema",
-  "dom_selectors": [],
+  "evidence_status": "pending_live_dom_capture",
   "dom_evidence_status": "pending_live_dom_capture",
-  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "dom_selectors": [],
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
+  "live_probe_summary": [
+    {
+      "slug": "agent-native-design",
+      "url": "https://design.agent-native.com/home",
+      "evidence_status": "live_mcp_introspected",
+      "http_status": 200,
+      "final_url": "https://design.agent-native.com/home",
+      "title": "Design - Open Source AI design tool for agent-built prototypes",
+      "meta_description": "Open Source AI design tool for creating, remixing, and sharing responsive prototypes and coding handoffs.",
+      "detected_stack": [
+        "react",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "templates": "https://design.agent-native.com/templates"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "existing_designs": 1,
+        "starter_templates": 19,
+        "template_categories": [
+          "landing-page",
+          "ad",
+          "one-pager",
+          "social",
+          "presentation",
+          "other"
+        ],
+        "capabilities": [
+          "canvas",
+          "tokens",
+          "journey-canvas",
+          "localhost-screen-capture",
+          "export-png",
+          "export-coding-handoff",
+          "visual-variants"
+        ]
+      }
+    }
+  ],
   "visual_anchors": [
-    "Başlangıç ekranından ilk karar noktasına ilerle",
-    "Hata ekranından dönüş yolunu izle"
+    {
+      "slug": "agent-native-design",
+      "check": "Geri dönüş oku ve hata sonrası korunan alanları localhost görüntüsüyle yan yana denetle. PNG ile teslimdeki ekran adlarını say.",
+      "evidence_status": "recommended"
+    }
   ],
   "design_master_audit_points": [
-    "Birincil eylem ekranlar boyunca tutarlı mı?",
-    "Geri dönüşte girişler korunuyor mu?"
+    "Girişten başarıya dokunuş ve geri dönüşleri say.",
+    "Kullanıcının hangi kararda bağlam kaybettiğini bul.",
+    "Her geri dönüş son geçerli seçimi korumalı.",
+    "Yerel rotalardaki örnek veriyi iki varyantta aynı tut."
   ]
 }

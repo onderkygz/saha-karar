@@ -1,15 +1,585 @@
 {
   "pack": "media-video-suite",
   "evidence_status": "pending_live_dom_capture",
-  "dom_selectors": [],
   "dom_evidence_status": "pending_live_dom_capture",
-  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "dom_selectors": [],
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
+  "live_probe_summary": [
+    {
+      "slug": "envato",
+      "url": "https://app.envato.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://app.envato.com/",
+      "title": "Envato App",
+      "meta_description": "Creatively obsessed? Let&#x27;s go!",
+      "detected_stack": [
+        "react",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "mcp": "https://app.envato.com/assets/McpPromoActions-1IlGk8Gm.js"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "mixkit",
+      "url": "https://mixkit.co/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://mixkit.co/",
+      "title": "Mixkit - Awesome free assets for your next video project",
+      "meta_description": "Download Free Stock Video Footage, Stock Music &amp; Premiere Pro Templates for your next video editing project. All assets can be downloaded for free!",
+      "detected_stack": [
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "cli": "https://mixkit.co/free-sound-effects/click/"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "designelier",
+      "url": "https://designelier.com/#top",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://designelier.com/#top",
+      "title": "AI icons and design assets — Designelier",
+      "meta_description": "Generate coordinated icons, spot illustrations, and transparent design assets for websites and apps. Ask for a set in ChatGPT, Codex or Claude, or start from your page.",
+      "detected_stack": [
+        "nextjs",
+        "cloudflare"
+      ],
+      "public_links": {
+        "mcp": "https://designelier.com/mcp",
+        "docs": "https://app.designelier.com/docs/api",
+        "api": "https://app.designelier.com/docs/api"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "ideogram",
+      "url": "https://ideogram.ai/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://ideogram.ai/",
+      "title": "Ideogram | AI image generator, editing apps and video models",
+      "meta_description": "Ideogram is a generative media platform for AI image generation and editing. Use its AI image generator, editing apps and video models in the app or through one API.",
+      "detected_stack": [
+        "tailwind",
+        "canvas",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "mcp": "https://ideogram.ai/agents/mcp/public",
+        "api": "https://ideogram.ai/api-learn/",
+        "cli": "https://ideogram.ai/features/cli/",
+        "pricing": "https://ideogram.ai/pricing/api/",
+        "github": "https://github.com/ideogram-oss/ideogram-4"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "textile-designer",
+      "url": "https://www.textile-designer.ai/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://www.textile-designer.ai/",
+      "title": "Textile Designer AI: AI Textile Design Software and Tools",
+      "meta_description": "AI textile design software for print designers, studios and mills. Create seamless repeats, separate colors for screen printing and upscale to print size.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "api": "https://api.textile-designer.ai",
+        "pricing": "https://www.textile-designer.ai/pricing",
+        "docs": "https://www.textile-designer.ai/docs"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "minimax-design",
+      "url": "https://design.minimax.io/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://design.minimax.io/",
+      "title": "MiniMax Design: Multimodal AI Creative Studio",
+      "meta_description": "A multimodal AI creative studio that turns ideas into finished images, videos, voiceovers and edits. Keep local files private and reuse workflows with Skills.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "docs": "https://platform.minimax.io/docs/guides/models-intro"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "megascenes",
+      "url": "https://megascenes.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://megascenes.com/",
+      "title": "MegaScenes: every AI video and image model, priced per take",
+      "meta_description": "Generate video, images and audio with Veo, Kling, Seedance, Nano Banana and more. See the exact price before you generate. Unused credits roll over.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://megascenes.com/pricing"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "kling-ai",
+      "url": "https://kling.ai/",
+      "evidence_status": "live_mcp_introspected",
+      "http_status": 200,
+      "final_url": "https://kling.ai/",
+      "title": "Kling AI: Next-Gen AI Video &amp; Image Generator",
+      "meta_description": "Create high-quality AI videos and images with Kling AI. Turn text, images, and references into multimodal creative content in one studio.",
+      "detected_stack": [
+        "vue",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://kling.ai/dev/pricing",
+        "docs": "https://kling.ai/docs/user-policy"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "mcp_version": "1.3.7",
+        "membership": "NORMAL",
+        "available_credits": 66.0,
+        "model_categories": {
+          "motion_control": [
+            "kling-video-v2_6",
+            "kling-video-v3_0"
+          ],
+          "image_to_video": [
+            "kling-video-v2_5",
+            "kling-video-v2_6",
+            "kling-video-o1",
+            "kling-video-v3_0_omni",
+            "kling-video-v3_0",
+            "kling-video-v3_0_turbo",
+            "kling-video-v4_5_preview",
+            "kling-video-v4_0",
+            "kling-video-v4_0_flash"
+          ],
+          "text_to_video": [
+            "kling-video-v2_5",
+            "kling-video-v2_6",
+            "kling-video-o1",
+            "kling-video-v3_0_omni",
+            "kling-video-v3_0",
+            "kling-video-v3_0_turbo",
+            "kling-video-v4_5_preview",
+            "kling-video-v4_0",
+            "kling-video-v4_0_flash"
+          ],
+          "image_to_image": [
+            "gemini-3.1-flash-image",
+            "gpt-image2",
+            "gemini-3-pro-image",
+            "kling-image-v4_0",
+            "kling-image-v3_0_omni",
+            "kling-image-o1",
+            "kling-image-v3_0",
+            "kling-image-v2_1",
+            "gpt-image-2.5"
+          ],
+          "text_to_image": [
+            "gemini-3.1-flash-image",
+            "gpt-image-2",
+            "gemini-3-pro-image",
+            "kling-image-v4_0",
+            "kling-image-v3_0_omni",
+            "kling-image-o1",
+            "kling-image-v3_0",
+            "kling-image-v2_1",
+            "gpt-image-2.5"
+          ],
+          "omni_ref_video": [
+            "kling-video-v4_0",
+            "kling-video-v4_0_flash",
+            "kling-video-o1",
+            "kling-video-v3_0_omni"
+          ],
+          "draft_to_final_video": [
+            "kling-video-v4_5_preview"
+          ]
+        },
+        "workflow_skills_count": 18,
+        "workflow_skill_ids": [
+          "film-short-drama-production-m-kling",
+          "marketing-brand-film-m-kling",
+          "marketing-performance-ad-m-kling",
+          "visual-product-content-m-kling",
+          "visual-poster-m-kling",
+          "film-shot-recreation-m-kling",
+          "marketing-ugc-ad-m-kling",
+          "general-motion-design-m-kling",
+          "general-social-content-m-kling",
+          "general-animal-dialogue-m-kling",
+          "general-anime-game-fanpromo-m-kling",
+          "general-guofeng-action-m-kling",
+          "animation-studio-01-m-kling",
+          "film-anime-series-m-kling",
+          "general-comic-to-motion-m-kling",
+          "marketing-game-trailer-m-kling",
+          "general-animated-mv-m-kling",
+          "kling-45-preview-multi-image-ref-video-m-kling"
+        ],
+        "limits": [
+          "66.0 remaining credits (NORMAL tier)",
+          "Credit-gated generation; inspect before running"
+        ]
+      }
+    },
+    {
+      "slug": "auteo",
+      "url": "https://auteo.ai/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://auteo.ai/",
+      "title": "Auteo: The AI-Native Creative Suite",
+      "meta_description": "Auteo is an AI-native creative suite for video, image, audio, and music. Create, edit, and finish production-ready work in one place. Start free.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "api": "https://auteo.ai/api/analytics/tracker?v=5",
+        "mcp": "https://auteo.ai/mcp",
+        "pricing": "https://auteo.ai/pricing"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "magnific",
+      "url": "https://www.magnific.com/",
+      "evidence_status": "gated_web_search_verified",
+      "http_status": 403,
+      "final_url": "https://www.magnific.com/",
+      "title": "that request didn't go through. our security filter flagged something. you don't have permission to access this page.",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": "http_403",
+      "verified_specs": {
+        "service": "AI image/video upscaling and creative texture enhancement",
+        "exports": [
+          "PNG/JPG up to 10K-16K (2x-16x)",
+          "Video 2K/4K"
+        ],
+        "api_cli_mcp": "REST API (1-3 API keys on paid plans)",
+        "pricing_limits": "Free daily limited; Premium ~$14.50/mo annual (~20k credits); Plus ~$33.75/mo annual; Pro ~$82.50-$210/mo",
+        "gate_note": "HTTP 403 to direct script GET (WAF/bot protection)"
+      }
+    },
+    {
+      "slug": "open-design",
+      "url": "https://open-design.ai/",
+      "evidence_status": "gated_web_search_verified",
+      "http_status": 403,
+      "final_url": "https://open-design.ai/",
+      "title": "just a moment...",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": "cloudflare_challenge",
+      "verified_specs": {
+        "service": "Open-source local-first AI design reference & token extraction workflow",
+        "exports": [
+          "Design tokens",
+          "Code artifacts",
+          "Local MP4 via HyperFrames"
+        ],
+        "api_cli_mcp": "BYOK multi-model + local-first CLI/app (Apache 2.0 core)",
+        "pricing_limits": "Core Apache 2.0; BYOK uses user model keys; Cloud tier metered",
+        "gate_note": "HTTP 403 Cloudflare challenge to direct script GET"
+      }
+    },
+    {
+      "slug": "unblast",
+      "url": "https://unblast.com/",
+      "evidence_status": "gated_web_search_verified",
+      "http_status": 520,
+      "final_url": "https://unblast.com/",
+      "title": "unblast.com | 520: web server is returning an unknown error",
+      "meta_description": "",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "verified_specs": {
+        "service": "Curated free/premium mockups, fonts, icons and templates",
+        "exports": [
+          "PSD",
+          "AI/EPS",
+          "OTF/TTF",
+          "UI kits"
+        ],
+        "api_cli_mcp": "None (web download only; check per-asset license)",
+        "pricing_limits": "Mostly free; no direct file redistribution on own servers",
+        "gate_note": "HTTP 520 edge error to direct script GET"
+      }
+    },
+    {
+      "slug": "skeudesign",
+      "url": "https://www.skeudesign.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://www.skeudesign.com/",
+      "title": "SkeuDesign - AI-Powered Skeuomorphic Icon Generator",
+      "meta_description": "Explore 12,000+ icons for apps and websites. Create a free account to download selected icons, or use the AI studio to design your own.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://www.skeudesign.com/pricing",
+        "plan": "https://www.skeudesign.com/collections/plants-fungi"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "makemancer",
+      "url": "https://makemancer.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://makemancer.com/",
+      "title": "AI Image &amp; Video Generation Plugin for Claude, ChatGPT, Codex &amp; Agents | Makemancer",
+      "meta_description": "Generate images, video, voiceovers and music inside Claude, ChatGPT, Claude Code, Codex and other AI agents. 88 image, video and audio models including Nano Banana, Seedance and Kling. Start with 80 free credits.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "cli": "https://makemancer.com/site/clients/claude.svg",
+        "mcp": "https://makemancer.com/site/clients/mcp.svg",
+        "pricing": "https://makemancer.com/pricing",
+        "developers": "https://makemancer.com/developers"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "remotion",
+      "url": "https://www.remotion.dev/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://www.remotion.dev/",
+      "title": "Remotion | Make videos programmatically",
+      "meta_description": "",
+      "detected_stack": [
+        "canvas",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "docs": "https://www.remotion.dev/docs/",
+        "api": "https://www.remotion.dev/docs/api",
+        "templates": "https://www.remotion.dev/templates",
+        "pricing": "https://www.remotion.dev/pricing",
+        "github": "https://github.com/remotion-dev/remotion",
+        "cli": "https://www.remotion.dev/docs/client-side-rendering",
+        "sdk": "https://www.remotion.dev/docs/sdk"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "magiclight",
+      "url": "https://magiclight.ai/tr/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://magiclight.ai/tr/",
+      "title": "Uzun videolar için yapay zekâ video oluşturucu — MagicLight.AI",
+      "meta_description": "MagicLight ile fikirlerinizi, senaryolarınızı veya hikâyelerinizi 50 dakikaya varan videolara dönüştürün. Ücretsiz deneyin.",
+      "detected_stack": [
+        "nuxt",
+        "vue",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://magiclight.ai/tr/pricing/",
+        "download": "https://magiclight.ai/tr/download/android/",
+        "templates": "https://magiclight.ai/templates/"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "remotionvideo",
+      "url": "https://www.remotionvideo.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://www.remotionvideo.com/",
+      "title": "RemotionAI: AI video generator for motion graphics &amp; footage",
+      "meta_description": "An AI video app built on Remotion: type a sentence, get motion graphics you edit by chatting or realistic AI footage. Free to start, no credit card.",
+      "detected_stack": [
+        "tailwind",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://www.remotionvideo.com/pricing"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "hyperframes",
+      "url": "https://hyperframes.studio/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://hyperframes.studio/",
+      "title": "Free AI Video Editor – Edit &amp; Create Videos | HyperFrames",
+      "meta_description": "Turn raw footage into a finished video by asking. Cut the pauses, add captions, titles and motion graphics, or start from a prompt. Free to start.",
+      "detected_stack": [
+        "vue",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "github": "https://hyperframes.studio/home/icons/github.svg",
+        "mcp": "https://hyperframes.studio/tools/mcp-server-for-video",
+        "download": "https://hyperframes.studio/download",
+        "changelog": "https://hyperframes.studio/changelog",
+        "pricing": "https://hyperframes.studio/pricing"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "motion-so",
+      "url": "https://motion.so/agent",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://motion.so/",
+      "title": "Motion — The general video agent",
+      "meta_description": "Motion is the general AI video agent from Mosaic. Create and edit videos from a brief, your footage, or a reference.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "changelog": "https://motion.so/changelog",
+        "docs": "https://docs.motion.so/guides/mcp",
+        "pricing": "https://motion.so/pricing"
+      },
+      "auth_or_bot_gate": null
+    }
+  ],
   "visual_anchors": [
-    "Zaman çizgisinde ilk ve son kesmeyi bul",
-    "Dikey kadrajda altyazı sınırlarını izle"
+    {
+      "slug": "envato",
+      "check": "Dikey kırpımda özne güvenli alanda kalmalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "mixkit",
+      "check": "Kesim öncesi ve sonrası hareket yönünü karşılaştır.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "designelier",
+      "check": "Dama zemininde beyaz saçakları ve optik merkezi denetle.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "ideogram",
+      "check": "İ, ı, Ş ve Ğ harflerini kaynakla tek tek karşılaştır.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "textile-designer",
+      "check": "Köşe birleşiminde çizgi veya ton sıçraması olmamalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "minimax-design",
+      "check": "Vurgulu sözcük ile görsel değişimin zamanını eşleştir.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "megascenes",
+      "check": "Son karede nesne biçimini başlangıçla kıyasla.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "kling-ai",
+      "check": "İlk, orta ve son karede el, ürün etiketi ve kamera eksenini karşılaştır.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "auteo",
+      "check": "Kesim sınırında hece kaybı ve siyah kare olmamalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "magnific",
+      "check": "Yüzey yazısında eklenen sahte ayrıntı ve keskinlik halesini ara.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "open-design",
+      "check": "Karttaki yazı ve çıktı videosunun ilk karesindeki satır kırılımını karşılaştır.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "unblast",
+      "check": "Perspektif köşeleri ve Türkçe glifleri yakınlaştır.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "skeudesign",
+      "check": "Gölge yönü tutarlı ve simge 24 px ölçekte seçilebilir olmalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "makemancer",
+      "check": "Model değişiminde kadraj kaymasını ve renk sıcaklığını karşılaştır.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "remotion",
+      "check": "Son karenin indeksi toplam kare sayısından bir eksik olmalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "magiclight",
+      "check": "Sahne geçişinde kıyafet ve bakış yönünü karşılaştır.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "remotionvideo",
+      "check": "Revizyon sonunda metin ve toplam süreyi ilk sürümle eşleştir.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "hyperframes",
+      "check": "Son sözcük, altyazı ve son kare aynı zaman tabanında bitmeli.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "motion-so",
+      "check": "Kapanış mesajının ekranda okunabildiği süreyi ölç.",
+      "evidence_status": "recommended"
+    }
   ],
   "design_master_audit_points": [
-    "Kesme ritmi anlatımla uyumlu mu?",
-    "Altyazı ana özneyi örtüyor mu?"
+    "Plan sürelerini, yazı oranlarını ve ses girişlerini işaretle.",
+    "Kesimin hangi sözü veya nesneyi öne aldığını çöz.",
+    "Her kesim yeni bilgi taşımalı.",
+    "Kendi çekimin ve anlatımınla sessiz izleme ve görüntüsüz dinleme yap."
   ]
 }

@@ -1,47 +1,354 @@
 # Web keşfi ve arayüz
 
-CDNM · L1_DISCOVERY, L3_LAYOUT_AI_UI  
-En kısa kanal · `level_2_hybrid_browser_codex`
+## [BİLGİ YÜKLEME VE DURUM ANALİZİ]
 
-1. **Bilgi yükleme ve durum analizi.** Bu projeye ait 01–04 kayıtlarını oku, hedefi ve yetkiyi sınırla. Aşağıdaki CDNM tablosundan hedefe uygun tek kaynak seç. Keşifte L1, ekran taslağında L3 kullan.
-2. **Orkestrasyon ve uzman yürütme.** Antigravity ile canlı DOM üzerinde formu doğrula, Codex ile kanvası ölç. Aynı görevi ikinci örnekte tekrarla ve ortak ilkeyi özgün taslağa aktar.
-3. **Çok katmanlı doğrulama.** İki genişlikte görev adımlarını say, odak sırasını ve görsel hiyerarşiyi ekran görüntüsüyle karşılaştır.
-4. **Öğrenim seti güncellemesi.** Yetki varsa tarih, sürüm ve tekrarlanabilir kanıtla ilgili kaydı güncelle. Sınanmayan çözümü öneri olarak tut.
+Önce proje kökünde zsh ile seçilen aracın kaydını oku. Aşağıdaki ilk adı gerektiğinde ilgili bölümün adıyla değiştir.
 
-## Estetik Tercüme · design-master
+```zsh
+arac=collectui
+python3 -B - "$arac" <<'PY'
+import json, sys
+from pathlib import Path
+tools = json.loads(Path('.agent/skills/TOOL_CATALOG_MATRIX.json').read_text())['tools']
+print(json.dumps(next(t for t in tools if t['slug'] == sys.argv[1]), ensure_ascii=False, indent=2))
+PY
+```
 
-Kompozisyonu, ritmi, kontrastı ve tipografiyi ölç. Etkileşimin odağı nasıl yönlendirdiğini açıkla. Bağlama uygun ilkeyi yüzeyi kopyalamadan soyutla. Kendi proje diline uyarla ve şu iki soruyla sına.
+31 Aralık 2026 matrisindeki HTTP izi genel sayfaya aittir. Hesap erişimini, güncel fiyatı ve işlem yetkisini ayrıca doğrula. 01’deki çapalar önerilen kontrollerdir. 02’deki bağlantılar kurulu entegrasyon kanıtı sayılmaz. Biçimi doğrulanmamış çıktılar yerel çalışma hedefidir.
 
-- Okuma sırası dar ekranda korunuyor mu?
-- Odak ve hata geri bildirimi anlaşılır mı?
+## [ORKESTRASYON VE UZMAN YÜRÜTME]
 
-## Kaynak seçimi
+CDNM sırası keşif → token → yerleşim → hareket → medya → teslim kontrolü. Yalnız girdisi gereken katmanı kullan. Tek örnek kabul edilince aynı ayarlarla sırayla ilerle.
 
-| Kaynak | CDNM | Katalog rolü | Estetik Tercüme için inceleme |
-|---|---|---|---|
-| https://collectui.com/ | L1_DISCOVERY | Bileşen bazlı UI kalıp araştırması ve Estetik Tercüme referansı | Alanları görevlerine göre grupla |
-| https://dribbble.com/ | L1_DISCOVERY | Görsel ritim, tipografi ve kompozisyon ilhamı (yüzey kopyalanmaz) | Başlık ile gövdenin ölçek oranını ölç |
-| https://bestsaaswebdesigns.com/ | L1_DISCOVERY | SaaS landing ve dönüşüm hiyerarşisi analizi | Fayda, kanıt ve eylem sırasını çıkar |
-| https://www.saasframe.io/ | L1_DISCOVERY | SaaS ekran akışları, onboarding ve e-posta düzen referansı | İlk başarıya kadar adımları say |
-| https://www.b12.io/ | L3_LAYOUT_AI_UI | Hizmet/KOBİ sitesi hızlı iskelet referansı | Hizmetten talebe giden yolu çiz |
-| https://brilliant.design/ | L1_DISCOVERY | Yüksek estetikli dijital ürün ve landing referansı | İlk bakışta odaklanan alanı belirle |
-| https://www.gethumandesign.com/tr/ | L1_DISCOVERY | İnsan merkezli etkileşim ve görsel hikaye anlatımı ilhamı | Anlatı ile geri bildirim arasındaki bağı kur |
-| https://ifact.net/ | L1_DISCOVERY | Tasarım/ürün keşif ve kürasyon referansı | Seçkiyi daraltan ölçütü çıkar |
-| https://www.regards.design/ | L1_DISCOVERY | Editöryal tipografi ve portfolyo düzen referansı | Satır uzunluğu ve görsel oranını karşılaştır |
-| https://wonder.design/ | L3_LAYOUT_AI_UI | AI destekli arayüz üretim ve konsept keşfi | Aynı içerikle iki yerleşim sına |
-| https://better-design.com/ | L1_DISCOVERY | UI/UX zanaat, boşluk ve hiyerarşi ilhamı | Grup içi ve gruplar arası boşluğu ölç |
-| https://nyainteriors.com/ | L1_DISCOVERY | Mekansal estetik, doku ve editoryal renk dengesi referansı | Dokunun metin kontrastına etkisini incele |
-| https://superdesign.dev/ | L3_LAYOUT_AI_UI | IDE/ajan uyumlu UI taslaklama ve bileşen iterasyonu | Tek bileşenin durumlarını karşılaştır |
-| https://vibrant.design/ | L3_LAYOUT_AI_UI | Yüksek enerjili UI palet ve düzen denemeleri | Vurgu renginin kapladığı alanı ölç |
-| https://aiverse.design/ | L1_DISCOVERY | AI ürün arayüzleri ve etkileşim kalıpları arşivi | Bekleme ve sonuç durumlarını ayır |
-| https://setdesign.app/ | L3_LAYOUT_AI_UI | Web vitrin ve bileşen düzen kurgulama aracı | Vitrinden ayrıntıya geçişi çiz |
-| https://www.flownato.com/ | L3_LAYOUT_AI_UI | Kullanıcı akış diyagramı ve ekran zinciri kurgulama | Karar noktalarını ve geri dönüşleri işaretle |
-| https://ui8.ai/forge/ | L3_LAYOUT_AI_UI | AI destekli UI kiti ve bileşen üretimi | Ortak bileşen ölçülerini çıkar |
-| https://appdesigns.click/ | L1_DISCOVERY | Mobil/uygulama ekran referansı ve UX karşılaştırma | Başparmak erişimi ile eylem konumunu karşılaştır |
-| https://app.tapnow.ai/ | L3_LAYOUT_AI_UI | Hızlı ürün prototipleme ve etkileşimli akış üretimi | İlk dokunuştan sonuca kadar adımları say |
-| https://designobo.com/ | L3_LAYOUT_AI_UI | Tasarım varlığı ve ekran şablon üretimi | Şablonu uzun içerikle sına |
-| https://miromiro.app/ | L3_LAYOUT_AI_UI | Tasarım inceleme, görsel geri bildirim ve iterasyon | Her bulguyu önce ve sonra görüntüsüyle eşleştir |
-| https://polymet.ai/ | L3_LAYOUT_AI_UI | Prompt ile ürün UI ekranları ve prototip üretimi | Tek değişkeni değiştirerek ekranları kıyasla |
-| https://app.iart.ai/create | L3_LAYOUT_AI_UI | AI görsel arayüz ve sahne oluşturma | Sahne odağı ile yazı alanını ayır |
-| https://uxpilot.ai/ | L3_LAYOUT_AI_UI | Wireframe, UX akışı ve kullanılabilirlik öngörüsü | Ana görevi engelleyen adımı belirle |
-| https://designerbox.ai/ | L3_LAYOUT_AI_UI | Birleşik web tasarım ve medya/varlık üretim kutusu | Görsel oranı değişirken düzeni sına |
+### [collectui](https://collectui.com/) · Bileşen kalıpları
+
+L1_DISCOVERY · HTTP 200 · svelte, svg_heavy, cloudflare · level_2_hybrid_browser_codex
+
+Form görevi → alan gruplama notu. Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.
+
+Kanal bilgisi — Web erişimi. API/CLI/MCP doğrulanmadı.
+
+Üç form seç. Zorunlu alanları görev sırasına diz ve kendi verinle tek sütun çiz.
+
+**Kabul ölçütü** — Etiket ile alan mesafesi gruplar arası boşluktan küçük olmalı.
+
+### [dribbble](https://dribbble.com/) · Görsel hiyerarşi araştırması
+
+L1_DISCOVERY · HTTP 202 · yığın belirlenemedi · level_2_hybrid_browser_codex
+
+İzinli görsel → oran eskizi. Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.
+
+Kanal bilgisi — Web erişimi. API/CLI/MCP doğrulanmadı.
+
+202 yanıtında içerik varsayma. Erişilebilir örnekte başlık ve gövde oranını ölç. Başka bir yazı ailesiyle yeniden kur.
+
+**Kabul ölçütü** — Küçük önizlemede ilk okunan metni işaretle.
+
+### [bestsaaswebdesigns](https://bestsaaswebdesigns.com/) · SaaS sayfa bölümleri
+
+L1_DISCOVERY · HTTP 200 · nextjs, tailwind, svg_heavy, cloudflare · level_2_hybrid_browser_codex
+
+Ürün vaadi → bölüm planı. Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — mcp
+
+İki fiyat sayfasında kanıtın konumunu bul. Kendi ürününde kanıtı ana eyleme yakın yerleştir.
+
+**Kabul ölçütü** — Mobilde aylık ve yıllık birimler fiyatla birlikte kalmalı.
+
+### [saasframe](https://www.saasframe.io/) · SaaS kayıt ve ödeme akışları
+
+L1_DISCOVERY · HTTP 429 · yığın belirlenemedi · level_2_hybrid_browser_codex
+
+Görev → adım haritası. Free erişim sınırlı. Takım koltuğu ayrı fiyatlanır.
+
+Kanal bilgisi — SaaSFrame MCP server (external) + Chrome extension
+
+Katalogdaki biçimler — UI reference captures, Web/Framer reference links.
+
+429 sürerse kayıtlı izinli örneği kullan. Plan seçimi ile ilk başarı arasındaki kararları say. İptal dönüşünü ekle.
+
+**Kabul ölçütü** — Geri dönüşte seçili planı ve toplamı karşılaştır.
+
+### [b12](https://www.b12.io/) · Sohbetle hizmet sitesi taslağı
+
+L3_LAYOUT_AI_UI · HTTP 200 · svg_heavy · level_2_hybrid_browser_codex
+
+Hizmet ve müsaitlik → rezervasyon prototipi. Başlangıç ücretsiz olarak tanıtılıyor. Yayın hakkını kontrol et.
+
+Kanal bilgisi — Web erişimi. API/CLI/MCP doğrulanmadı.
+
+Örnek hizmeti tanımla. Tarih seçimi ile özet arasına düzeltme yolu ekle. Gerçek ödeme bağlamadan dene.
+
+**Kabul ölçütü** — Özette saat dilimi ve seçilen gün eşleşmeli.
+
+### [brilliant-design](https://brilliant.design/) · Ortak vektör kanvası
+
+L1_DISCOVERY · HTTP 200 · svg_heavy · level_2_hybrid_browser_codex
+
+İkon taslağı → düzenlenebilir katmanlar. Sayfa ücretsiz MCP sunucusu tanıtıyor. Üretim kotası belirsiz.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — api, docs, developers, mcp
+
+İnsan ve ajan için ayrı çalışma alanı belirle. Bir simgenin yalnız dış çizgisini değiştir. Katmanları yeniden seç.
+
+**Kabul ölçütü** — İç şekil bağımsız seçilebilmeli.
+
+### [gethumandesign](https://www.gethumandesign.com/tr/) · Kişisel harita ve açıklama akışı
+
+L1_DISCOVERY · HTTP 200 · svg_heavy, cloudflare · level_2_hybrid_browser_codex
+
+Sentetik tarih ve yer → anlatı şeması. Harita ücretsiz olarak tanıtılıyor. Sohbet kotası ayrı.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — mcp, docs
+
+Kişisel veri girmeden giriş, harita ve açıklama sırasını incele. Kendi raporunda alanla açıklama arasında bağlantı kur.
+
+**Kabul ölçütü** — Seçili bölgenin vurgusu ile açıklama başlığı eşleşmeli.
+
+### [ifact](https://ifact.net/) · Çok katılımcılı kanvas
+
+L1_DISCOVERY · HTTP 200 · svg_heavy, cloudflare · level_2_hybrid_browser_codex
+
+Örnek tablo → görsel sunum taslağı. Sayısal kota ölçülmedi. Planı https://ifact.net/en/pricing üzerinden incele.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — docs
+
+Tabloyu ve çizimi ayrı bölgelere ayır. Tek satır değiştirip sunuma yansıyan değeri izle.
+
+**Kabul ölçütü** — Yakınlaştırınca hücre etiketi ile çizim üst üste binmemeli.
+
+### [regards-design](https://www.regards.design/) · Görünüme göre bölüm arama
+
+L1_DISCOVERY · HTTP 200 · svelte, threejs_webgl, svg_heavy · level_2_hybrid_browser_codex
+
+Görsel ölçüt → karşılaştırma notu. Sayısal kota ölçülmedi. Planı https://www.regards.design/pricing üzerinden incele.
+
+Kanal bilgisi — Web erişimi. API/CLI/MCP doğrulanmadı.
+
+Benzer yoğunlukta iki açılış bölümü bul. Görsel genişliği sabitken satır uzunluğunu değiştir.
+
+**Kabul ölçütü** — Son satırdaki tek kelimeyi ve başlığın görseli örtmesini kontrol et.
+
+### [wonder-design](https://wonder.design/) · Ajanla etkileşimli prototip
+
+L3_LAYOUT_AI_UI · HTTP 200 · nextjs, canvas, svg_heavy · level_2_hybrid_browser_codex
+
+Kullanıcı görevi → iki gezilebilir varyant. Sayısal kota ölçülmedi. Planı https://wonder.design/pricing üzerinden incele.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — docs, mcp
+
+Aynı içerikle liste ve kart düzeni oluştur. Ayrıntıya erişim adımlarını karşılaştır.
+
+**Kabul ölçütü** — Geri eylemi iki varyantta da aynı bağlama dönmeli.
+
+### [better-design](https://better-design.com/) · Ajan için tasarım kaynakları
+
+L1_DISCOVERY · HTTP 200 · nextjs, react, svg_heavy, cloudflare · level_2_hybrid_browser_codex
+
+Bileşen tarifi → yerel stil kuralları. Sayısal kota ölçülmedi. Planı https://better-design.com/pricing üzerinden incele.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — mcp
+
+Şablondan yalnız aralık ölçeğini çıkar. Aynı ölçekle kendi filtre grubunu kur.
+
+**Kabul ölçütü** — Etkin filtre ile temizleme eyleminin ağırlığını kıyasla.
+
+### [nyainteriors](https://nyainteriors.com/) · İç mimari proje onay akışı
+
+L1_DISCOVERY · HTTP 200 · nextjs, svg_heavy · level_2_hybrid_browser_codex
+
+Örnek malzeme → seçim ve onay tablosu. Sayısal kota ölçülmedi. Planı https://nyainteriors.com/pricing üzerinden incele.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — developers
+
+Malzeme örneğini teklif satırına bağla. Revizyon ve kabul durumlarını ayrı göster.
+
+**Kabul ölçütü** — Doku üzerinde miktar ve onay etiketi kaybolmamalı.
+
+### [superdesign](https://superdesign.dev/) · IDE içinde HTML prototipi
+
+L3_LAYOUT_AI_UI · HTTP 200 · yığın belirlenemedi · level_2_hybrid_browser_codex
+
+Ekran tanımı → HTML ZIP ve Tailwind parçaları. Freemium. Yoğun üretim bağlı IDE model kotasına da bağlı.
+
+Kanal bilgisi — CLI (@superdesign/cli) + IDE agent skill
+
+Katalogdaki biçimler — Multi-page HTML ZIP, Copyable HTML/Tailwind snippets.
+
+@superdesign/cli kurulumunu denetle. İki sayfa üret. ZIP içindeki göreli yolları yerelde açıp tek kartı ayır.
+
+**Kabul ölçütü** — İkinci sayfada ortak gezinme ve font yüklemesini doğrula.
+
+### [vibrant-design](https://vibrant.design/) · Pano ve uygulama notları
+
+L3_LAYOUT_AI_UI · HTTP 200 · svg_heavy, cloudflare · level_2_hybrid_browser_codex
+
+Bölüm seçkisi → uygulama notu. Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.
+
+Kanal bilgisi — Web erişimi. API/CLI/MCP doğrulanmadı.
+
+Örnekleri vurgu alanına göre sırala. Tek vurgu kuralını marka renkleriyle dene.
+
+**Kabul ölçütü** — Birincil eylem dışında eş ağırlıklı vurgu sayısını ölç.
+
+### [aiverse-design](https://aiverse.design/) · Yapay zekâ etkileşim kalıpları
+
+L1_DISCOVERY · HTTP 200 · nextjs, canvas, svg_heavy · level_2_hybrid_browser_codex
+
+Uzun süren istek → durum diyagramı. Sayısal kota ölçülmedi. Planı https://aiverse.design/pricing üzerinden incele.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — mcp
+
+Bekleme, kısmi çıktı, iptal ve yeniden denemeyi çiz. İptalden sonra yeni istek başlat.
+
+**Kabul ölçütü** — Önceki yanıt yeni isteğin alanına yazılmamalı.
+
+### [setdesign](https://setdesign.app/) · Vitrin düzeni araştırması
+
+L3_LAYOUT_AI_UI · HTTP 200 · threejs_webgl, canvas, svg_heavy, cloudflare · level_2_hybrid_browser_codex
+
+Ürün listesi → yerel vitrin eskizi. Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.
+
+Kanal bilgisi — Web erişimi. API/CLI/MCP doğrulanmadı.
+
+Katalog rolünü hipotez olarak al. Ürün işlevini canlıda teyit etmeden otomasyon kurma. Öne çıkan ürün ile ayrıntı arasını çiz.
+
+**Kabul ölçütü** — İlk kart ile ayrıntıdaki ürün adı aynı olmalı.
+
+### [flownato](https://www.flownato.com/) · Mobil ekran zincirleri
+
+L3_LAYOUT_AI_UI · HTTP 200 · canvas, svg_heavy, cloudflare · level_2_hybrid_browser_codex
+
+Kayıt görevi → karar ağacı. Ücretsiz başlangıç bilgisi var. Tam akış erişimini denetle.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — api, mcp
+
+İlk açılıştan izne kadar geçişleri sırala. İzin reddi için ikinci yol çiz.
+
+**Kabul ölçütü** — Reddetme sonrasında ana göreve dönüş görünmeli.
+
+### [ui8-forge](https://ui8.ai/forge/) · Ajanla bileşen geliştirme
+
+L3_LAYOUT_AI_UI · HTTP 200 · react, threejs_webgl, svg_heavy, cloudflare · level_2_hybrid_browser_codex
+
+Özellik listesi → bileşen taslağı. Sayısal kota ölçülmedi. Planı https://ui8.ai/forge/pricing üzerinden incele.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — docs
+
+Tek kartta zorunlu ve isteğe bağlı alanları ayır. Başlıksız ve uzun başlıklı örnekleri dene.
+
+**Kabul ölçütü** — Eksik görselde işlem satırı hizasını korumalı.
+
+### [appdesigns-click](https://appdesigns.click/) · Mağaza ekran görselleri
+
+L1_DISCOVERY · HTTP 200 · nextjs, svg_heavy · level_2_hybrid_browser_codex
+
+Mobil görüntü ve başlık → mağaza görsel dizisi. Meta açıklama sınırsız, filigransız ücretsiz ihracı bildiriyor. Hesapta sınanmadı.
+
+Kanal bilgisi — Web erişimi. API/CLI/MCP doğrulanmadı.
+
+İki cihaz oranına aynı ekranı yerleştir. İlk karede tek faydayı anlat. Önizlemeyi küçük boyutta aç.
+
+**Kabul ölçütü** — Çerçeve köşeleri ve durum çubuğu başlığı kesmemeli.
+
+### [tapnow-ai](https://app.tapnow.ai/) · Çoklu ortam kanvası
+
+L3_LAYOUT_AI_UI · HTTP 200 · canvas, svg_heavy · level_2_hybrid_browser_codex
+
+Sahne tanımı → görsel ve video denemesi. Sayısal kota ölçülmedi. Planı https://app.tapnow.ai/pricing üzerinden incele.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — mcp, docs
+
+Tek ana kare seç. Aynı kadrajı kısa harekete taşı ve giriş karesini sabitle.
+
+**Kabul ölçütü** — İlk hareket anında nesne konumu değişmemeli.
+
+### [designobo](https://designobo.com/) · Mac üzerinde yerel kanvas
+
+L3_LAYOUT_AI_UI · HTTP 200 · svg_heavy, cloudflare · level_2_hybrid_browser_codex
+
+Yerel çizim → düzenlenebilir ekran. Kişisel kullanım ücretsiz olarak tanıtılıyor. Ticari kapsamı doğrula.
+
+Kanal bilgisi — Web erişimi. API/CLI/MCP doğrulanmadı.
+
+Bir çalışma kopyasında katmanları adlandır. Yeniden açıp bir metni değiştir.
+
+**Kabul ölçütü** — Yazı tipi ikamesi ve taşan satırları incele.
+
+### [miromiro](https://miromiro.app/) · Yetkili sayfadan kod çıkarma
+
+L3_LAYOUT_AI_UI · HTTP 200 · nuxt, vue, tailwind, svg_heavy · level_2_hybrid_browser_codex
+
+Kendi URL’n → Tailwind, React veya Vue örneği. Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — mcp, docs
+
+Tek bölümü incele. Özel verileri çıkar. Üretilen bileşeni yalıtılmış önizlemede iki genişlikte çalıştır.
+
+**Kabul ölçütü** — Hesaplanan satır yüksekliği ve kırılma noktalarını kıyasla.
+
+### [polymet](https://polymet.ai/) · Ürün ekranından React üretimi
+
+L3_LAYOUT_AI_UI · HTTP 429 · yığın belirlenemedi · level_2_hybrid_browser_codex
+
+İstem veya ekran → React/Tailwind ZIP. Katalogda Free 300–500 kredi/ay ve Pro 1.000 kredi. ZIP ve GitHub hakkını tekrar doğrula.
+
+Kanal bilgisi — Polymet MCP server (external)
+
+Katalogdaki biçimler — React + Tailwind ZIP, GitHub Export & Sync.
+
+429 kalkınca tek kartı üret. ZIP’i yerelde incele. GitHub eşitlemesini ayrı yetkiye bırak.
+
+**Kabul ölçütü** — Kartın boş veri ve ağ hatası durumlarını karşılaştır.
+
+### [iart-ai](https://app.iart.ai/create) · Hareketli grafik denemesi
+
+L3_LAYOUT_AI_UI · HTTP 200 · nextjs, svg_heavy · level_2_hybrid_browser_codex
+
+Başlık ve sahne → hareket eskizi. Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.
+
+Kanal bilgisi — Web erişimi. API/CLI/MCP doğrulanmadı.
+
+Başlık girişini görüntü sabitlendikten sonra başlat. İki süreyi sessiz kıyasla.
+
+**Kabul ölçütü** — Yazı okunmadan çıkış hareketi başlamamalı.
+
+### [uxpilot](https://uxpilot.ai/) · Wireframe ve öngörülen dikkat haritası
+
+L3_LAYOUT_AI_UI · HTTP 200 · nextjs, tailwind, threejs_webgl, svg_heavy · level_2_hybrid_browser_codex
+
+Görev metni → HTML/CSS ve akış. Günlük ücretsiz kredide dışa aktarım kısıtlı.
+
+Kanal bilgisi — UX Pilot MCP server (external: start_design_agent)
+
+Katalogdaki biçimler — HTML/CSS code handoff, Webflow mapping.
+
+Harici MCP erişimi varsa start_design_agent ile tek görev çiz. Isı haritasındaki varsayımı klavye testiyle karşılaştır. HTML/CSS çıktısını aç.
+
+**Kabul ölçütü** — Odak sırası görsel sırayla uyuşmalı. Isı haritası kullanıcı testi sayılmaz.
+
+### [designerbox](https://designerbox.ai/) · Ürün fotoğrafı ve reklam uyarlama
+
+L3_LAYOUT_AI_UI · HTTP 200 · svg_heavy · level_2_hybrid_browser_codex
+
+Ürün görseli ve marka seti → reklam varyantları. Sayısal kota ölçülmedi. Hesapta işlem bedelini doğrula.
+
+Kanal bilgisi — Kamuya açık bağlantı etiketleri — developers, mcp, docs
+
+Aynı ürünle kare ve dikey kompozisyon dene. Marka alanını sabit tut ve yalnız arka planı değiştir.
+
+**Kabul ölçütü** — Etiket harfleri ile ürün kenarlarını asılla karşılaştır.
+
+## [ÇOK KATMANLI DOĞRULAMA]
+
+### design-master · Dört katmanlı Estetik Tercüme
+
+1. **Gözlem** — Boşluk ritmini, başlık oranını ve ilk üç görsel durağı ölç.
+2. **Yapısal karar** — Hangi kontrastın bir sonraki eylemi açıkladığını bul.
+3. **Soyutlama** — Tek karar için tek baskın eylem yeterli olmalı.
+4. **Özgün uygulama** — Referansın metin, palet ve görsellerini taşımadan kendi uzun içeriğinle dene.
+
+## [ÖĞRENİM SETİ GÜNCELLEMESİ (SELF-TRAINING LOG)]
+
+Bu pakette 26 URL kaydı işlendi. Yeniden ölçümde tarih ve sürümle birlikte collectui için şu kontrolün sonucunu kaydet — Etiket ile alan mesafesi gruplar arası boşluktan küçük olmalı. HTTP değişimini 01’e, yöntem ve plan değişimini 02’ye, sınanmış akışı 03’e, engel ve yeniden deneme sonucunu 04’e işle. Oturum değerlerini saklama.

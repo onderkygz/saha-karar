@@ -1,7 +1,11 @@
 {
   "pack": "designmd-and-m3",
-  "access_level": "level_1_skill_cli",
-  "evidence_status": "verified_local_skill",
+  "access_level": "level_1_mcp",
+  "evidence_status": "live_mcp_introspected",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "urls": [
     "https://designmd.me/",
     "https://sleek.design/",
@@ -10,7 +14,28 @@
     "https://material.angular.dev/",
     "https://unlayer.com/"
   ],
-  "mcp_tools": [],
+  "mcp_tools": [
+    "create_project",
+    "create_upload_url",
+    "exec",
+    "export_analytics",
+    "find_open_editors",
+    "get_export_status",
+    "list_projects",
+    "list_workspaces",
+    "login",
+    "open_analytics",
+    "open_canvas",
+    "open_cms",
+    "open_localization",
+    "open_preview",
+    "open_project",
+    "open_settings",
+    "read_docs",
+    "read_only_exec",
+    "submit_feedback",
+    "view_image"
+  ],
   "local_skills": [
     "design-md",
     "sleek-design-mobile-apps",
@@ -22,54 +47,279 @@
     "level_3_local_os"
   ],
   "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
-  "site_roles": [
+  "bonus_mcp_bridges": [],
+  "technical_profiles": [
     {
+      "slug": "designmd",
       "url": "https://designmd.me/",
       "cdnm_layer": "L2_TOKENS_SYSTEM",
-      "design_master_role": "DESIGN.md token spesifikasyonu ve stil sözleşmesi",
       "access_level": "level_1_skill_cli",
       "local_bridge": "design-md",
-      "evidence_status": "verified_local_skill"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "DESIGN.md token spesifikasyonu ve stil sözleşmesi",
+      "http_status": 200,
+      "final_url": "https://designmd.me/",
+      "title": "DesignMD | Extract any design system, remix it with AI",
+      "meta_description": "Paste a URL and get a complete DESIGN.md in seconds: design tokens, typography and component styles for AI coding agents. Then remix it with AI or by hand.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://designmd.me/pricing",
+        "github": "https://github.com/crowdlinker"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Kaynak sayfadan tasarım sözlüğü çıkarma",
+      "inputs": "İzinli URL",
+      "workflow_output": "DESIGN.md",
+      "exports": [
+        "DESIGN.md"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "design-md",
+      "pricing_limits": "URL çözümleme ve yeniden üretim hakkını kontrol et.",
+      "limit_check": "URL çözümleme ve yeniden üretim hakkını kontrol et."
     },
     {
+      "slug": "sleek-design",
       "url": "https://sleek.design/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
-      "design_master_role": "Mobil uygulama UI konseptleri ve akış tasarımı",
       "access_level": "level_1_skill_cli",
       "local_bridge": "sleek-design-mobile-apps",
-      "evidence_status": "verified_local_skill"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Mobil uygulama UI konseptleri ve akış tasarımı",
+      "http_status": 200,
+      "final_url": "https://sleek.design/",
+      "title": "Sleek: AI App Design Tool for iOS &amp; Android Apps",
+      "meta_description": "AI app designer for iOS and Android. Describe your app and Sleek designs every screen in one style, with React, HTML and [kapsam dışı] export. Free to start.",
+      "detected_stack": [
+        "nextjs",
+        "tailwind",
+        "canvas",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://sleek.design/pricing",
+        "templates": "https://sleek.design/templates"
+      },
+      "auth_or_bot_gate": null,
+      "redaction": "Meta açıklamadaki kullanım dışı araç adı maskelendi.",
+      "service": "Mobil ekran ailesi tasarlama",
+      "inputs": "Platform ve görev tarifi",
+      "workflow_output": "React veya HTML",
+      "exports": [
+        "React",
+        "HTML"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "sleek-design-mobile-apps",
+      "pricing_limits": "Ücretsiz başlangıç açıklaması mevcut. Kod ihracı hakkını ayrıca doğrula.",
+      "limit_check": "Ücretsiz başlangıç açıklaması mevcut. Kod ihracı hakkını ayrıca doğrula."
     },
     {
+      "slug": "framer",
       "url": "https://www.framer.com/",
       "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_1_mcp",
+      "local_bridge": "framer_framer",
+      "evidence_status": "live_mcp_introspected",
       "design_master_role": "Etkileşimli web vitrini, kod bileşeni ve yayınlama",
-      "access_level": "level_1_skill_cli",
-      "local_bridge": "framer",
-      "evidence_status": "verified_local_skill"
+      "http_status": 200,
+      "final_url": "https://www.framer.com/",
+      "title": "Framer: Free website builder and AI design agent",
+      "meta_description": "The free website builder with a design agent that takes you from idea to launch. Changes stay editable, with hosting, CMS, analytics, SEO, and AEO built in.",
+      "detected_stack": [
+        "framer",
+        "threejs_webgl"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "workspace_plan": "free",
+        "role": "admin",
+        "permissions": [
+          "create_project"
+        ],
+        "core_workflow": "open_project/create_project -> read_docs -> exec/read_only_exec -> open_preview -> export_analytics",
+        "limits": [
+          "Free workspace plan",
+          "Requires project session handle for read_docs"
+        ]
+      },
+      "service": "Etkileşimli site ve CMS önizlemesi",
+      "inputs": "Proje kimliği ve session handle",
+      "workflow_output": "önizleme, analitik dışa aktarımı",
+      "exports": [
+        "analytics"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "framer_framer",
+      "pricing_limits": "Free çalışma alanı, admin rolü ve create_project izni kaydedildi. Yayın ve analitik haklarını ayrıca kontrol et.",
+      "limit_check": "Free çalışma alanı, admin rolü ve create_project izni kaydedildi. Yayın ve analitik haklarını ayrıca kontrol et.",
+      "mcp_tools": [
+        "create_project",
+        "create_upload_url",
+        "exec",
+        "export_analytics",
+        "find_open_editors",
+        "get_export_status",
+        "list_projects",
+        "list_workspaces",
+        "login",
+        "open_analytics",
+        "open_canvas",
+        "open_cms",
+        "open_localization",
+        "open_preview",
+        "open_project",
+        "open_settings",
+        "read_docs",
+        "read_only_exec",
+        "submit_feedback",
+        "view_image"
+      ]
     },
     {
+      "slug": "material-3",
       "url": "https://m3.material.io/",
       "cdnm_layer": "L2_TOKENS_SYSTEM",
-      "design_master_role": "Android Compose ve web için Material 3 renk/tipografi/erişilebilirlik standardı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Android Compose ve web için Material 3 renk/tipografi/erişilebilirlik standardı",
+      "http_status": 200,
+      "final_url": "https://m3.material.io/",
+      "title": "Material Design",
+      "meta_description": "Material Design 3 - Google",
+      "detected_stack": [
+        "angular"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "service": "Anlamsal renk ve durum rolleri",
+      "inputs": "Marka paleti",
+      "workflow_output": "yerel rol tablosu",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Başvuru sayfası için üretim kredisi ölçülmedi.",
+      "limit_check": "Başvuru sayfası için üretim kredisi ölçülmedi."
     },
     {
+      "slug": "material-angular",
       "url": "https://material.angular.dev/",
       "cdnm_layer": "L2_TOKENS_SYSTEM",
-      "design_master_role": "Material bileşen davranış ve erişilebilirlik referansı",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Material bileşen davranış ve erişilebilirlik referansı",
+      "http_status": 200,
+      "final_url": "https://material.angular.dev/",
+      "title": "Angular Material UI Component Library",
+      "meta_description": "UI component infrastructure and Material Design components for mobile and desktop Angular web applications.",
+      "detected_stack": [
+        "angular"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "service": "Angular bileşen davranışı",
+      "inputs": "Angular sürümü ve rol tablosu",
+      "workflow_output": "yerel tema örneği",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Web erişimi. API/CLI/MCP doğrulanmadı.",
+      "pricing_limits": "Doküman erişimi uygulama bağımlılıklarının lisansını belirlemez.",
+      "limit_check": "Doküman erişimi uygulama bağımlılıklarının lisansını belirlemez."
     },
     {
+      "slug": "unlayer",
       "url": "https://unlayer.com/",
       "cdnm_layer": "L2_TOKENS_SYSTEM",
-      "design_master_role": "Gömülebilir e-posta ve sayfa düzenleyici mimarisi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Gömülebilir e-posta ve sayfa düzenleyici mimarisi",
+      "http_status": 200,
+      "final_url": "https://unlayer.com/",
+      "title": "Build content creation into your app | Unlayer",
+      "meta_description": "Unlayer is a developer platform for embedding visual builders, AI workflows, templates, code-first Elements, and export APIs into your product.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://unlayer.com/pricing",
+        "docs": "https://docs.unlayer.com/",
+        "github": "https://github.com/unlayer",
+        "templates": "https://unlayer.com/templates"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Gömülü görsel içerik editörü",
+      "inputs": "Şablon ve içerik blokları",
+      "workflow_output": "editör taslağı ve izinli API çıktısı",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — docs",
+      "pricing_limits": "Gömme ve export API planlarını ayrı denetle.",
+      "limit_check": "Gömme ve export API planlarını ayrı denetle."
+    }
+  ],
+  "site_roles": [
+    {
+      "slug": "designmd",
+      "url": "https://designmd.me/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "design-md",
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "DESIGN.md token spesifikasyonu ve stil sözleşmesi"
+    },
+    {
+      "slug": "sleek-design",
+      "url": "https://sleek.design/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "sleek-design-mobile-apps",
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Mobil uygulama UI konseptleri ve akış tasarımı"
+    },
+    {
+      "slug": "framer",
+      "url": "https://www.framer.com/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "access_level": "level_1_mcp",
+      "local_bridge": "framer_framer",
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "Etkileşimli web vitrini, kod bileşeni ve yayınlama"
+    },
+    {
+      "slug": "material-3",
+      "url": "https://m3.material.io/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Android Compose ve web için Material 3 renk/tipografi/erişilebilirlik standardı"
+    },
+    {
+      "slug": "material-angular",
+      "url": "https://material.angular.dev/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Material bileşen davranış ve erişilebilirlik referansı"
+    },
+    {
+      "slug": "unlayer",
+      "url": "https://unlayer.com/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Gömülebilir e-posta ve sayfa düzenleyici mimarisi"
     }
   ]
 }

@@ -1,15 +1,62 @@
 {
   "pack": "subframe",
-  "evidence_status": "verified_mcp_schema",
-  "dom_selectors": [],
+  "evidence_status": "pending_live_dom_capture",
   "dom_evidence_status": "pending_live_dom_capture",
-  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "dom_selectors": [],
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
+  "live_probe_summary": [
+    {
+      "slug": "subframe",
+      "url": "https://www.subframe.com/",
+      "evidence_status": "live_mcp_introspected",
+      "http_status": 200,
+      "final_url": "https://www.subframe.com/",
+      "title": "Subframe — The design agent with taste",
+      "meta_description": "Subframe is a design agent that works on a canvas and in your codebase, personalized to your taste. Connect with Claude, ChatGPT, Cursor, and Antigravity.",
+      "detected_stack": [
+        "nextjs",
+        "tailwind",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "download": "https://www.subframe.com/downloads"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "projects": [
+          {
+            "projectId": "8898df79cd9c",
+            "name": "Dijital Abi",
+            "teamId": 57155
+          }
+        ],
+        "cli": "npx @subframe/cli@latest init|sync",
+        "core_constraints": [
+          "Parses React+Tailwind JSX subset",
+          "No automatic two-way sync canvas<->code",
+          "Wrap custom logic with // @subframe/sync-disable",
+          "Named sync only (never bare sync)"
+        ],
+        "guidance_chars": 49719
+      }
+    }
+  ],
   "visual_anchors": [
-    "get_theme değerleriyle örnek düğmeyi eşleştir",
-    "Dar sayfada gezinme ve içerik sınırlarını bul"
+    {
+      "slug": "subframe",
+      "check": "Yerel JSX ile kanvas görüntüsünde devre dışı düğme, odak halkası ve uzun etiket satırını kıyasla. Git farkında özel dosyayı denetle.",
+      "evidence_status": "recommended"
+    }
   ],
   "design_master_audit_points": [
-    "Odak ve pasif durum ayrışıyor mu?",
-    "Uzun etiket satıra sığıyor mu?"
+    "Etiket, alan ve yardım metni aralıklarını ölç.",
+    "Hata oluşunca hangi satırın yer değiştirdiğini bul.",
+    "Geri bildirim ait olduğu alanın yanında kalmalı.",
+    "Tema tokenlarıyla uzun Türkçe hata durumunu kur."
   ]
 }

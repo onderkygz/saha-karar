@@ -1,7 +1,11 @@
 {
   "pack": "motion-3d-web",
   "access_level": "level_1_skill_cli",
-  "evidence_status": "pending_live_dom_capture",
+  "evidence_status": "live_http_profiled",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "urls": [
     "https://motion.dev/",
     "https://spline.design/tr",
@@ -19,46 +23,277 @@
     "level_3_local_os"
   ],
   "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
-  "site_roles": [
+  "bonus_mcp_bridges": [],
+  "technical_profiles": [
     {
+      "slug": "motion-dev",
       "url": "https://motion.dev/",
       "cdnm_layer": "L4_MOTION_3D_VECTOR",
-      "design_master_role": "Web mikro-etkileşim, yay fiziği ve scroll-driven animasyon",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Web mikro-etkileşim, yay fiziği ve scroll-driven animasyon",
+      "http_status": 200,
+      "final_url": "https://motion.dev/",
+      "title": "Motion (prev Framer Motion): JavaScript &amp; React animation library",
+      "meta_description": "Motion (prev Framer Motion) is a fast, production-grade animation library for React, JavaScript and Vue. Build smooth UI animations at a tiny footprint.",
+      "detected_stack": [
+        "react",
+        "threejs_webgl",
+        "canvas",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "changelog": "https://motion.dev/changelog/rss.xml",
+        "api": "https://motion.dev/assets/api-xcp3X4mM.js",
+        "docs": "https://motion.dev/assets/docs-grid-demo-DilnY3PT.js",
+        "github": "https://github.com/motiondivision/motion"
+      },
+      "auth_or_bot_gate": null,
+      "service": "JS, React ve Vue hareket kütüphanesi",
+      "inputs": "Durum geçişi",
+      "workflow_output": "yerel animasyon kodu",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "JavaScript, React ve Vue animasyon API’leri",
+      "pricing_limits": "Seçilen modülün kullanım koşulunu kontrol et.",
+      "limit_check": "Seçilen modülün kullanım koşulunu kontrol et."
     },
     {
+      "slug": "spline",
       "url": "https://spline.design/tr",
       "cdnm_layer": "L4_MOTION_3D_VECTOR",
-      "design_master_role": "Etkileşimli 3B web sahne ve ürün vitrini",
       "access_level": "level_1_skill_cli",
       "local_bridge": "threejs-master",
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_and_web_verified",
+      "design_master_role": "Etkileşimli 3B web sahne ve ürün vitrini",
+      "http_status": 200,
+      "final_url": "https://spline.design/tr",
+      "title": "Spline - Tarayıcında ücretsiz 3D tasarım aracı",
+      "meta_description": "Spline, tarayıcında çalışan ücretsiz bir 3D tasarım ve 3D modelleme yazılımı. Etkileşimli web deneyimleri için animasyon, dokular ve yapay zeka ajanlarıyla gerçek zamanlı iş birliği.",
+      "detected_stack": [
+        "nextjs",
+        "threejs_webgl",
+        "canvas",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://spline.design/tr/pricing",
+        "mcp": "https://spline.design/tr/mcp",
+        "download": "https://spline.design/tr/download",
+        "docs": "https://docs.spline.design/",
+        "changelog": "https://spline.design/tr/changelog"
+      },
+      "auth_or_bot_gate": null,
+      "verified_specs": {
+        "service": "Browser-based interactive 3D design and web/mobile embed engine",
+        "exports": [
+          "GLTF",
+          "GLB",
+          "USDZ",
+          "STL",
+          "React/Next.js/Swift/Kotlin",
+          "PNG/JPG/MP4/WebM"
+        ],
+        "api_cli_mcp": "Spline MCP (external) + Pro API/Webhooks",
+        "pricing_limits": "Free (watermarked); Hobby ~$12/mo annual (2k AI credits); Pro ~$25/mo annual (3k credits, API/webhooks); Max ~$60/mo",
+        "gate_note": "HTTP 200 probed"
+      },
+      "service": "Tarayıcıda etkileşimli 3B ürün sahnesi",
+      "inputs": "Model, kamera ve malzeme",
+      "workflow_output": "GLTF/GLB, USDZ, STL veya platform kodu",
+      "exports": [
+        "GLTF",
+        "GLB",
+        "USDZ",
+        "STL",
+        "React/Next.js/Swift/Kotlin",
+        "PNG/JPG/MP4/WebM"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Spline MCP (external) + Pro API/Webhooks",
+      "pricing_limits": "Free (watermarked); Hobby ~$12/mo annual (2k AI credits); Pro ~$25/mo annual (3k credits, API/webhooks); Max ~$60/mo",
+      "limit_check": "Free web çıktısı filigranlı. Hobby aylık 2.000, Pro 3.000 kredi sağlar. API ve webhook için Pro kapsamını kontrol et.",
+      "web_check": "Free web çıktısı filigranlı. Hobby aylık 2.000, Pro 3.000 kredi sağlar. API ve webhook için Pro kapsamını kontrol et.",
+      "reference": "https://spline.design/pricing"
     },
     {
+      "slug": "threejs-cc",
       "url": "https://threejs.cc/en/",
       "cdnm_layer": "L4_MOTION_3D_VECTOR",
-      "design_master_role": "Three.js / WebGL / TSL etkileşimli 3B sahne kaynakları",
       "access_level": "level_1_skill_cli",
       "local_bridge": "threejs-master",
-      "evidence_status": "verified_local_skill"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Three.js / WebGL / TSL etkileşimli 3B sahne kaynakları",
+      "http_status": 200,
+      "final_url": "https://threejs.cc/en/",
+      "title": "Three.js Examples — 1,485 Demos, Games &amp; Open Source",
+      "meta_description": "Try 1,485 Three.js examples, from browser games to interactive WebGL scenes. Build a 3D globe with AI coding skills or explore 278 open-source projects.",
+      "detected_stack": [
+        "threejs_webgl",
+        "wasm",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "github": "https://github.com/EddizEge/nobody"
+      },
+      "auth_or_bot_gate": null,
+      "service": "WebGL örneklerinden sahne tekniği araştırma",
+      "inputs": "Örnek davranışı",
+      "workflow_output": "yerel Three.js denemesi",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "threejs-master",
+      "pricing_limits": "Örnek ve doku lisanslarını ayrı kontrol et.",
+      "limit_check": "Örnek ve doku lisanslarını ayrı kontrol et."
     },
     {
+      "slug": "svglab",
       "url": "https://svglab.app/",
       "cdnm_layer": "L4_MOTION_3D_VECTOR",
-      "design_master_role": "Vektör SVG düzenleme, optimizasyon ve ikon üretimi",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Vektör SVG düzenleme, optimizasyon ve ikon üretimi",
+      "http_status": 200,
+      "final_url": "https://svglab.app/",
+      "title": "SVG Lab: AI Design Tool and Free Online SVG Editor",
+      "meta_description": "AI design tool and online SVG editor. Design logos, posters, social posts and app screens as editable vector graphics, by hand or with the SVG Lab Agent.",
+      "detected_stack": [
+        "wasm",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "mcp": "https://svglab.app/mcp-server",
+        "changelog": "https://svglab.app/changelog",
+        "plan": "https://svglab.app/plans",
+        "api": "https://svglab.app/api-docs"
+      },
+      "auth_or_bot_gate": null,
+      "service": "Düzenlenebilir vektör çizimi",
+      "inputs": "Geometri ve renk rolleri",
+      "workflow_output": "SVG",
+      "exports": [
+        "SVG"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "Kamuya açık bağlantı etiketleri — mcp, api",
+      "pricing_limits": "AI üretimi ve elle düzenleme haklarını ayır.",
+      "limit_check": "AI üretimi ve elle düzenleme haklarını ayır."
     },
     {
+      "slug": "svgator",
       "url": "https://www.svgator.com/",
       "cdnm_layer": "L4_MOTION_3D_VECTOR",
-      "design_master_role": "Animasyonlu vektör SVG ve ikon mikro-hareketleri",
       "access_level": "level_2_hybrid_browser_codex",
       "local_bridge": null,
-      "evidence_status": "pending_live_dom_capture"
+      "evidence_status": "live_http_and_web_verified",
+      "design_master_role": "Animasyonlu vektör SVG ve ikon mikro-hareketleri",
+      "http_status": 200,
+      "final_url": "https://www.svgator.com/",
+      "title": "",
+      "meta_description": "Create impressive SVG animations and more. Add them easily to your website or app. Get started for free!",
+      "detected_stack": [],
+      "public_links": {},
+      "auth_or_bot_gate": "captcha",
+      "verified_specs": {
+        "service": "Browser-based SVG animation and interactive vector motion studio",
+        "exports": [
+          "Static SVG",
+          "Animated SVG (CSS/JS)",
+          "Lottie JSON (optimized)",
+          "React Native JS",
+          "Flutter Dart",
+          "GIF/WebP/MP4 (Pro)"
+        ],
+        "api_cli_mcp": "SVG Player JS API (paid tiers)",
+        "pricing_limits": "Free = static SVG only; Starter ~$10-13/mo annual; Pro ~$12-15/mo annual",
+        "gate_note": "HTTP 200 with embedded captcha marker"
+      },
+      "service": "Vektör hareketi ve oynatıcı entegrasyonu",
+      "inputs": "SVG yolları",
+      "workflow_output": "animasyon veya statik ikon",
+      "exports": [
+        "Static SVG",
+        "Animated SVG (CSS/JS)",
+        "Lottie JSON (optimized)",
+        "React Native JS",
+        "Flutter Dart",
+        "GIF/WebP/MP4 (Pro)"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "SVG Player JS API (paid tiers)",
+      "pricing_limits": "Free = static SVG only; Starter ~$10-13/mo annual; Pro ~$12-15/mo annual",
+      "limit_check": "Free yalnız statik SVG. Resmî yıllık faturalandırma görünümünde Starter 20 USD/ay, Pro 24 USD/ay. Matris tahminlerinden farklı.",
+      "web_check": "Free yalnız statik SVG. Resmî yıllık faturalandırma görünümünde Starter 20 USD/ay, Pro 24 USD/ay. Matris tahminlerinden farklı.",
+      "reference": "https://www.svgator.com/pricing",
+      "plans": {
+        "Free": [
+          "Static SVG"
+        ],
+        "Starter": [
+          "Animated SVG",
+          "Lottie JSON",
+          "React Native",
+          "Flutter",
+          "Player API"
+        ],
+        "Pro": [
+          "MP4",
+          "GIF",
+          "WebP"
+        ]
+      }
+    }
+  ],
+  "site_roles": [
+    {
+      "slug": "motion-dev",
+      "url": "https://motion.dev/",
+      "cdnm_layer": "L4_MOTION_3D_VECTOR",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Web mikro-etkileşim, yay fiziği ve scroll-driven animasyon"
+    },
+    {
+      "slug": "spline",
+      "url": "https://spline.design/tr",
+      "cdnm_layer": "L4_MOTION_3D_VECTOR",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "threejs-master",
+      "evidence_status": "live_http_and_web_verified",
+      "design_master_role": "Etkileşimli 3B web sahne ve ürün vitrini"
+    },
+    {
+      "slug": "threejs-cc",
+      "url": "https://threejs.cc/en/",
+      "cdnm_layer": "L4_MOTION_3D_VECTOR",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "threejs-master",
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Three.js / WebGL / TSL etkileşimli 3B sahne kaynakları"
+    },
+    {
+      "slug": "svglab",
+      "url": "https://svglab.app/",
+      "cdnm_layer": "L4_MOTION_3D_VECTOR",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_profiled",
+      "design_master_role": "Vektör SVG düzenleme, optimizasyon ve ikon üretimi"
+    },
+    {
+      "slug": "svgator",
+      "url": "https://www.svgator.com/",
+      "cdnm_layer": "L4_MOTION_3D_VECTOR",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "live_http_and_web_verified",
+      "design_master_role": "Animasyonlu vektör SVG ve ikon mikro-hareketleri"
     }
   ]
 }

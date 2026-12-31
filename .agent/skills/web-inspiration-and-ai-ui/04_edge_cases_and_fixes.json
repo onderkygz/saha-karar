@@ -1,40 +1,215 @@
 {
   "pack": "web-inspiration-and-ai-ui",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "edge_cases": [
     {
-      "risk": "Referansın görünümü taslağa taşınmış",
-      "fix": "Kaynağı kapat, yalnız ölçülen ilişkiyi proje içeriği ve kendi renk rolleriyle yeniden kur.",
-      "status": "recommended"
+      "slug": "collectui",
+      "risk": "Etiketler yanlış grupla okunuyor",
+      "check": "Etiket ile alan mesafesi gruplar arası boşluktan küçük olmalı.",
+      "fix": "Alan içi aralığı azaltıp grup aralığını artır.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "OAuth veya 403",
-      "fix": "Hedef hesap ve izin kapsamını doğrula. Yetki sağlanana kadar işlemi durdur.",
-      "status": "recommended"
+      "slug": "dribbble",
+      "risk": "HTTP 202 ve boş başlık",
+      "fix": "İçerik yüklenene kadar sayfadan stil çıkarma. İzinli referans görseliyle ilerle.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile",
+      "fix_status": "recommended"
     },
     {
-      "risk": "Kota veya 429",
-      "fix": "Kuyruğu durdur. Bildirilen bekleme süresinden sonra tek okuma ile kontrol et.",
-      "status": "recommended"
+      "slug": "dribbble",
+      "risk": "Küçük kartta başlık kayboluyor",
+      "check": "Küçük önizlemede ilk okunan metni işaretle.",
+      "fix": "Gövde ile başlık arasındaki ağırlık farkını aç.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "Zaman aşımı",
-      "fix": "Son işlemin sonucunu kimlik üzerinden denetle. Belirsiz yazmayı tekrarlama.",
-      "status": "recommended"
+      "slug": "bestsaaswebdesigns",
+      "risk": "Fatura dönemi fiyat satırından kopuyor",
+      "check": "Mobilde aylık ve yıllık birimler fiyatla birlikte kalmalı.",
+      "fix": "Birim ve tutarı birlikte sarılan bir gruba al.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "Boyut sınırı",
-      "fix": "Bildirilen sınırı kontrol et. Aslı koruyup küçük bir örnekle başla.",
-      "status": "recommended"
+      "slug": "saasframe",
+      "risk": "HTTP 429 Vercel kontrolü",
+      "fix": "Toplu ekran toplamayı durdur. İzinli kayıtlı akışla çalış. Bekleme sonrasında tek sayfayı kontrol et.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile",
+      "fix_status": "recommended"
     },
     {
-      "risk": "CORS veya CSP engeli",
-      "fix": "Engellenen kaynağı belirle. Politikayı gevşetmeden izinli yerel örnekle karşılaştır.",
-      "status": "recommended"
+      "slug": "saasframe",
+      "risk": "Geri adımda plan sıfırlanıyor",
+      "check": "Geri dönüşte seçili planı ve toplamı karşılaştır.",
+      "fix": "Plan kimliğini dönüş durumuna bağla.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "DOM değişimi",
-      "fix": "Otomasyonu durdur. Canlı DOM ve görüntüyü yeniden eşleştir, doğrulanmamış seçici kullanma.",
-      "status": "recommended"
+      "slug": "b12",
+      "risk": "Özet bir saat kayıyor",
+      "check": "Özette saat dilimi ve seçilen gün eşleşmeli.",
+      "fix": "Saat dilimini tarih seçimi ve özette aynı kaynaktan oku.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "brilliant-design",
+      "risk": "Vektör düzleştirildi",
+      "check": "İç şekil bağımsız seçilebilmeli.",
+      "fix": "Düzenlenebilir kaynak katmanına dön ve yalnız seçili yolu aktar.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "gethumandesign",
+      "risk": "Yanlış açıklama açılıyor",
+      "check": "Seçili bölgenin vurgusu ile açıklama başlığı eşleşmeli.",
+      "fix": "Bölge ile açıklamayı sabit kimlikle eşleştir.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "ifact",
+      "risk": "Çizim tabloyu örtüyor",
+      "check": "Yakınlaştırınca hücre etiketi ile çizim üst üste binmemeli.",
+      "fix": "Çalışma bölgelerine ayrı sınırlar belirle.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "regards-design",
+      "risk": "Başlık görsele taşıyor",
+      "check": "Son satırdaki tek kelimeyi ve başlığın görseli örtmesini kontrol et.",
+      "fix": "Metin sütununa üst genişlik sınırı koy.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "wonder-design",
+      "risk": "Geri dönüş listeyi başa alıyor",
+      "check": "Geri eylemi iki varyantta da aynı bağlama dönmeli.",
+      "fix": "Seçili öğe ve kaydırma konumunu birlikte koru.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "better-design",
+      "risk": "Temizleme eylemi ana seçimle yarışıyor",
+      "check": "Etkin filtre ile temizleme eyleminin ağırlığını kıyasla.",
+      "fix": "İkincil eylemin dolgusunu azalt.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "nyainteriors",
+      "risk": "Onay dokuda kayboluyor",
+      "check": "Doku üzerinde miktar ve onay etiketi kaybolmamalı.",
+      "fix": "Durum etiketini düz yüzeye taşı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "superdesign",
+      "risk": "ZIP alt sayfası stilsiz",
+      "check": "İkinci sayfada ortak gezinme ve font yüklemesini doğrula.",
+      "fix": "Stil dosyalarının göreli yollarını alt dizinden çöz.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "vibrant-design",
+      "risk": "Fazla vurgu odağı dağıtıyor",
+      "check": "Birincil eylem dışında eş ağırlıklı vurgu sayısını ölç.",
+      "fix": "Doygun rengi tek karar alanına ayır.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "aiverse-design",
+      "risk": "İptal edilen yanıt geri geliyor",
+      "check": "Önceki yanıt yeni isteğin alanına yazılmamalı.",
+      "fix": "Gelen parçaları etkin istek kimliğiyle filtrele.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "setdesign",
+      "risk": "Ürün işlevi belirsiz",
+      "check": "İlk kart ile ayrıntıdaki ürün adı aynı olmalı.",
+      "fix": "Katalog rolünü sayfa açıklamasıyla teyit edene kadar yerel taslakta kal.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "flownato",
+      "risk": "İzin reddi çıkmaz oluşturuyor",
+      "check": "Reddetme sonrasında ana göreve dönüş görünmeli.",
+      "fix": "İzin gerektirmeyen geri dönüş adımı ekle.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "ui8-forge",
+      "risk": "Eksik resim kartı daraltıyor",
+      "check": "Eksik görselde işlem satırı hizasını korumalı.",
+      "fix": "Medya alanına sabit oran tanımla.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "appdesigns-click",
+      "risk": "Mağaza başlığı kırpılıyor",
+      "check": "Çerçeve köşeleri ve durum çubuğu başlığı kesmemeli.",
+      "fix": "Cihaza özel güvenli alanı yeniden ölç.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "tapnow-ai",
+      "risk": "İlk kare sıçrıyor",
+      "check": "İlk hareket anında nesne konumu değişmemeli.",
+      "fix": "Kaynak ve klip kırpım merkezini eşitle.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "designobo",
+      "risk": "Yeniden açınca satır kayıyor",
+      "check": "Yazı tipi ikamesi ve taşan satırları incele.",
+      "fix": "Yerel font sürümünü ve ağırlığını kontrol et.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "miromiro",
+      "risk": "Çıkarılan kod farklı sarılıyor",
+      "check": "Hesaplanan satır yüksekliği ve kırılma noktalarını kıyasla.",
+      "fix": "Miras alınan font ve kutu ölçülerini örneğe taşı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "polymet",
+      "risk": "HTTP 429 Vercel kontrolü",
+      "fix": "Kuyruğu durdur. Varsa Retry-After süresine uy. Tek okumada proje görünmeden yeni üretim başlatma.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile",
+      "fix_status": "recommended"
+    },
+    {
+      "slug": "polymet",
+      "risk": "Ağ hatası boş liste görünüyor",
+      "check": "Kartın boş veri ve ağ hatası durumlarını karşılaştır.",
+      "fix": "Hata ile başarılı boş yanıtı ayrı durumlara bağla.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "iart-ai",
+      "risk": "Başlık okunmadan çıkıyor",
+      "check": "Yazı okunmadan çıkış hareketi başlamamalı.",
+      "fix": "Sabit okuma aralığını uzat.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "uxpilot",
+      "risk": "Isı haritası klavye engelini gizliyor",
+      "check": "Odak sırası görsel sırayla uyuşmalı. Isı haritası kullanıcı testi sayılmaz.",
+      "fix": "Doğal odak sırasını izleyerek görevi yeniden tamamla.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "designerbox",
+      "risk": "Ürün etiketi bozuluyor",
+      "check": "Etiket harfleri ile ürün kenarlarını asılla karşılaştır.",
+      "fix": "Kaynak ürünü kilitle ve arka planı ayrı düzenle.",
+      "evidence_status": "recommended"
     }
   ]
 }

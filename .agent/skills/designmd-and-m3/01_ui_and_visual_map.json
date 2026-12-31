@@ -1,15 +1,165 @@
 {
   "pack": "designmd-and-m3",
-  "evidence_status": "verified_local_skill",
-  "dom_selectors": [],
+  "evidence_status": "pending_live_dom_capture",
   "dom_evidence_status": "pending_live_dom_capture",
-  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "dom_selectors": [],
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
+  "live_probe_summary": [
+    {
+      "slug": "designmd",
+      "url": "https://designmd.me/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://designmd.me/",
+      "title": "DesignMD | Extract any design system, remix it with AI",
+      "meta_description": "Paste a URL and get a complete DESIGN.md in seconds: design tokens, typography and component styles for AI coding agents. Then remix it with AI or by hand.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://designmd.me/pricing",
+        "github": "https://github.com/crowdlinker"
+      },
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "sleek-design",
+      "url": "https://sleek.design/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://sleek.design/",
+      "title": "Sleek: AI App Design Tool for iOS &amp; Android Apps",
+      "meta_description": "AI app designer for iOS and Android. Describe your app and Sleek designs every screen in one style, with React, HTML and [kapsam dışı] export. Free to start.",
+      "detected_stack": [
+        "nextjs",
+        "tailwind",
+        "canvas",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://sleek.design/pricing",
+        "templates": "https://sleek.design/templates"
+      },
+      "auth_or_bot_gate": null,
+      "redaction": "Meta açıklamadaki kullanım dışı araç adı maskelendi."
+    },
+    {
+      "slug": "framer",
+      "url": "https://www.framer.com/",
+      "evidence_status": "live_mcp_introspected",
+      "http_status": 200,
+      "final_url": "https://www.framer.com/",
+      "title": "Framer: Free website builder and AI design agent",
+      "meta_description": "The free website builder with a design agent that takes you from idea to launch. Changes stay editable, with hosting, CMS, analytics, SEO, and AEO built in.",
+      "detected_stack": [
+        "framer",
+        "threejs_webgl"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "workspace_plan": "free",
+        "role": "admin",
+        "permissions": [
+          "create_project"
+        ],
+        "core_workflow": "open_project/create_project -> read_docs -> exec/read_only_exec -> open_preview -> export_analytics",
+        "limits": [
+          "Free workspace plan",
+          "Requires project session handle for read_docs"
+        ]
+      }
+    },
+    {
+      "slug": "material-3",
+      "url": "https://m3.material.io/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://m3.material.io/",
+      "title": "Material Design",
+      "meta_description": "Material Design 3 - Google",
+      "detected_stack": [
+        "angular"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "material-angular",
+      "url": "https://material.angular.dev/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://material.angular.dev/",
+      "title": "Angular Material UI Component Library",
+      "meta_description": "UI component infrastructure and Material Design components for mobile and desktop Angular web applications.",
+      "detected_stack": [
+        "angular"
+      ],
+      "public_links": {},
+      "auth_or_bot_gate": null
+    },
+    {
+      "slug": "unlayer",
+      "url": "https://unlayer.com/",
+      "evidence_status": "live_http_profiled",
+      "http_status": 200,
+      "final_url": "https://unlayer.com/",
+      "title": "Build content creation into your app | Unlayer",
+      "meta_description": "Unlayer is a developer platform for embedding visual builders, AI workflows, templates, code-first Elements, and export APIs into your product.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "pricing": "https://unlayer.com/pricing",
+        "docs": "https://docs.unlayer.com/",
+        "github": "https://github.com/unlayer",
+        "templates": "https://unlayer.com/templates"
+      },
+      "auth_or_bot_gate": null
+    }
+  ],
   "visual_anchors": [
-    "Tema örneğindeki yüzey ve yazı çiftini bul",
-    "Mobil formun odak ve hata durumlarını karşılaştır"
+    {
+      "slug": "designmd",
+      "check": "Kartın kenar boşluğu ve etiket kontrastını kaynak ölçülerle karşılaştır.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "sleek-design",
+      "check": "Alt eylemin klavyeyle örtüşmesini ve geri dönüşte liste konumunu sına.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "framer",
+      "check": "CMS’de en uzun başlığın mobil kırılımını ve önizlemedeki bağlantı hedefini doğrula.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "material-3",
+      "check": "Hata metni ve odak çizgisi renksiz görünümde de ayrışmalı.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "material-angular",
+      "check": "Etiket yükseldiğinde ipucuyla çakışmayı ve hata anonsunu denetle.",
+      "evidence_status": "recommended"
+    },
+    {
+      "slug": "unlayer",
+      "check": "Dar görünümde sütun sırası ve bağlantı metni korunmalı.",
+      "evidence_status": "recommended"
+    }
   ],
   "design_master_audit_points": [
-    "Renk rolü temalar arasında korunuyor mu?",
-    "Uzun Türkçe etiket kırpılıyor mu?"
+    "Başlık ölçeği, yüzey kontrastı ve durum renklerini çıkar.",
+    "Hangi rolün etkileşimi belirginleştirdiğini çöz.",
+    "Aynı anlam platformlar arasında aynı görsel ağırlığı taşımalı.",
+    "Kendi rol tablonu mobil ve web örneğine bağla."
   ]
 }

@@ -1,40 +1,31 @@
 {
   "pack": "subframe",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "edge_cases": [
     {
-      "risk": "Tema değişimi başka sayfayı etkiliyor",
-      "fix": "Ortak temayı değiştirmeyi durdur, bağlı sayfaları listele ve değişikliği tek bileşende sına.",
-      "status": "recommended"
+      "slug": "subframe",
+      "risk": "JSX alt kümesi ve tek yönlü sync",
+      "fix": "Özel mantığı // @subframe/sync-disable ile ayrı dosyada koru. Yalnız adlandırılmış bileşeni eşitle. Diff içinde başka bileşen değişirse dur.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile.mcp_audit",
+      "fix_status": "recommended"
     },
     {
-      "risk": "OAuth veya 403",
-      "fix": "Hedef hesap ve izin kapsamını doğrula. Yetki sağlanana kadar işlemi durdur.",
-      "status": "recommended"
+      "slug": "subframe",
+      "risk": "sync-disable dosya bazında uygulanır.",
+      "fix": "Taşınan dosyanın göreli import yollarını ve prop tiplerini kontrol et.",
+      "source": "https://docs.subframe.com/develop/upgrading/component-directories",
+      "evidence_status": "verified_doc"
     },
     {
-      "risk": "Kota veya 429",
-      "fix": "Kuyruğu durdur. Bildirilen bekleme süresinden sonra tek okuma ile kontrol et.",
-      "status": "recommended"
-    },
-    {
-      "risk": "Zaman aşımı",
-      "fix": "Son işlemin sonucunu kimlik üzerinden denetle. Belirsiz yazmayı tekrarlama.",
-      "status": "recommended"
-    },
-    {
-      "risk": "Boyut sınırı",
-      "fix": "Bildirilen sınırı kontrol et. Aslı koruyup küçük bir örnekle başla.",
-      "status": "recommended"
-    },
-    {
-      "risk": "CORS veya CSP engeli",
-      "fix": "Engellenen kaynağı belirle. Politikayı gevşetmeden izinli yerel örnekle karşılaştır.",
-      "status": "recommended"
-    },
-    {
-      "risk": "DOM değişimi",
-      "fix": "Otomasyonu durdur. Canlı DOM ve görüntüyü yeniden eşleştir, doğrulanmamış seçici kullanma.",
-      "status": "recommended"
+      "slug": "subframe",
+      "risk": "Yerel olay işleyicisi kayboluyor",
+      "check": "Yerel JSX ile kanvas görüntüsünde devre dışı düğme, odak halkası ve uzun etiket satırını kıyasla. Git farkında özel dosyayı denetle.",
+      "fix": "Özel sarmalayıcıyı üretilen görsel dosyadan ayır ve olay testini yeniden çalıştır.",
+      "evidence_status": "recommended"
     }
   ]
 }

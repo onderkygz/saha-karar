@@ -1,7 +1,11 @@
 {
   "pack": "designkit",
   "access_level": "level_1_mcp",
-  "evidence_status": "verified_mcp_schema",
+  "evidence_status": "live_mcp_introspected",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "urls": [
     "https://www.designkit.com/"
   ],
@@ -28,14 +32,79 @@
     "level_3_local_os"
   ],
   "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
-  "site_roles": [
+  "bonus_mcp_bridges": [],
+  "technical_profiles": [
     {
+      "slug": "designkit",
       "url": "https://www.designkit.com/",
       "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
-      "design_master_role": "Sunum/PPTX ve görsel varlık üretim platformu",
       "access_level": "level_1_mcp",
       "local_bridge": "designkit_designkit",
-      "evidence_status": "verified_mcp_schema"
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "Sunum/PPTX ve görsel varlık üretim platformu",
+      "http_status": 200,
+      "final_url": "https://www.designkit.com/",
+      "title": "AI Marketing Studio for Videos, Social &amp; Marketplace | Designkit",
+      "meta_description": "Create publish-ready marketing videos, social posts, and marketplace images with AI. Turn your product images into on-brand content with Designkit.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "pricing": "https://www.designkit.com/pricing"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "capabilities": [
+          "create_task",
+          "get_artifacts",
+          "export_pptx",
+          "generate_editable_pptx",
+          "prepare_upload"
+        ],
+        "limits": [
+          "Credit/recharge model (designkit_resume_after_recharge)",
+          "Async polling required for PPTX export"
+        ]
+      },
+      "service": "Düzenlenebilir sunum ve görsel üretimi",
+      "inputs": "Başlık dizisi, onaylı ürün görseli",
+      "workflow_output": "PPTX",
+      "exports": [
+        "PPTX"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "designkit_designkit",
+      "pricing_limits": "Kredi/recharge modeli. Yükleme onayı ve bakiye teyidinden sonra designkit_resume_after_recharge ile aynı işe dön.",
+      "limit_check": "Kredi/recharge modeli. Yükleme onayı ve bakiye teyidinden sonra designkit_resume_after_recharge ile aynı işe dön.",
+      "mcp_tools": [
+        "designkit_create_task",
+        "designkit_answer_task",
+        "designkit_update_task",
+        "designkit_get_artifacts",
+        "designkit_get_profile",
+        "designkit_prepare_upload",
+        "designkit_export_pptx",
+        "designkit_submit_pptx_export",
+        "designkit_query_pptx_export",
+        "designkit_generate_editable_pptx",
+        "designkit_query_editable_pptx",
+        "designkit_feedback",
+        "designkit_resume_after_recharge"
+      ]
+    }
+  ],
+  "site_roles": [
+    {
+      "slug": "designkit",
+      "url": "https://www.designkit.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "access_level": "level_1_mcp",
+      "local_bridge": "designkit_designkit",
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "Sunum/PPTX ve görsel varlık üretim platformu"
     }
   ]
 }

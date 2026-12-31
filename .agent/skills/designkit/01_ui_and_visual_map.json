@@ -1,15 +1,57 @@
 {
   "pack": "designkit",
-  "evidence_status": "verified_mcp_schema",
-  "dom_selectors": [],
+  "evidence_status": "pending_live_dom_capture",
   "dom_evidence_status": "pending_live_dom_capture",
-  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "dom_selectors": [],
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
+  "live_probe_summary": [
+    {
+      "slug": "designkit",
+      "url": "https://www.designkit.com/",
+      "evidence_status": "live_mcp_introspected",
+      "http_status": 200,
+      "final_url": "https://www.designkit.com/",
+      "title": "AI Marketing Studio for Videos, Social &amp; Marketplace | Designkit",
+      "meta_description": "Create publish-ready marketing videos, social posts, and marketplace images with AI. Turn your product images into on-brand content with Designkit.",
+      "detected_stack": [
+        "nextjs",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "pricing": "https://www.designkit.com/pricing"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "capabilities": [
+          "create_task",
+          "get_artifacts",
+          "export_pptx",
+          "generate_editable_pptx",
+          "prepare_upload"
+        ],
+        "limits": [
+          "Credit/recharge model (designkit_resume_after_recharge)",
+          "Async polling required for PPTX export"
+        ]
+      }
+    }
+  ],
   "visual_anchors": [
-    "Slayt küçük resimlerinde anlatı sırasını izle",
-    "En uzun başlığın metin kutusunu incele"
+    {
+      "slug": "designkit",
+      "check": "PPTX’i yeniden aç. İlk, en yoğun ve son slaytta metni seç, başlık taşmasını ve resim oranını denetle.",
+      "evidence_status": "recommended"
+    }
   ],
   "design_master_audit_points": [
-    "Grafik etiketleri okunuyor mu?",
-    "Başlıklar aynı eksende mi?"
+    "Slayt başına iddia sayısını ve başlık ölçeğini ölç.",
+    "En yoğun slaytta kanıtın neden geri planda kaldığını bul.",
+    "Her sayfanın bir ana iddiası ve görünür dayanağı olmalı.",
+    "Müşterinin verisiyle başlığı yeniden yazıp sunum modunda oku."
   ]
 }

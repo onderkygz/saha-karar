@@ -1,40 +1,24 @@
 {
   "pack": "netlify",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "edge_cases": [
     {
-      "risk": "Alt rotayı yenileyince 404",
-      "fix": "Yayın dizini ve yönlendirme sırasını netlify-config ile yerelde incele, doğrudan açılışı tekrar sına.",
-      "status": "recommended"
+      "slug": "netlify",
+      "risk": "studio hesabında 1 site, mfa_enabled:false ve graphql_enabled:false",
+      "fix": "Hedefi alan adıyla doğrula. Reader üzerinden ilerle. Hesap ayarını değiştirme.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile.mcp_audit",
+      "fix_status": "recommended"
     },
     {
-      "risk": "OAuth veya 403",
-      "fix": "Hedef hesap ve izin kapsamını doğrula. Yetki sağlanana kadar işlemi durdur.",
-      "status": "recommended"
-    },
-    {
-      "risk": "Kota veya 429",
-      "fix": "Kuyruğu durdur. Bildirilen bekleme süresinden sonra tek okuma ile kontrol et.",
-      "status": "recommended"
-    },
-    {
-      "risk": "Zaman aşımı",
-      "fix": "Son işlemin sonucunu kimlik üzerinden denetle. Belirsiz yazmayı tekrarlama.",
-      "status": "recommended"
-    },
-    {
-      "risk": "Boyut sınırı",
-      "fix": "Bildirilen sınırı kontrol et. Aslı koruyup küçük bir örnekle başla.",
-      "status": "recommended"
-    },
-    {
-      "risk": "CORS veya CSP engeli",
-      "fix": "Engellenen kaynağı belirle. Politikayı gevşetmeden izinli yerel örnekle karşılaştır.",
-      "status": "recommended"
-    },
-    {
-      "risk": "DOM değişimi",
-      "fix": "Otomasyonu durdur. Canlı DOM ve görüntüyü yeniden eşleştir, doğrulanmamış seçici kullanma.",
-      "status": "recommended"
+      "slug": "netlify",
+      "risk": "Derin bağlantı yanlış içeriği açıyor",
+      "check": "Derin bağlantıyı yenile. Ana sayfa yerine beklenen başlık geldiğini ve görsel CDN’den gelen resmin mobilde kırpılmadığını denetle.",
+      "fix": "Yönlendirme sırasını ve yayın dizinini mevcut dağıtım kaydıyla karşılaştır.",
+      "evidence_status": "recommended"
     }
   ]
 }

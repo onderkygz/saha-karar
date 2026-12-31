@@ -1,7 +1,11 @@
 {
   "pack": "subframe",
   "access_level": "level_1_mcp",
-  "evidence_status": "verified_mcp_schema",
+  "evidence_status": "live_mcp_introspected",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "urls": [
     "https://www.subframe.com/"
   ],
@@ -48,14 +52,107 @@
     "level_3_local_os"
   ],
   "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
-  "site_roles": [
+  "bonus_mcp_bridges": [],
+  "technical_profiles": [
     {
+      "slug": "subframe",
       "url": "https://www.subframe.com/",
       "cdnm_layer": "L2_TOKENS_SYSTEM",
-      "design_master_role": "Üretim-kalitesi React/Tailwind bileşen ve sayfa tasarımı",
       "access_level": "level_1_mcp",
       "local_bridge": "subframe_subframe",
-      "evidence_status": "verified_mcp_schema"
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "Üretim-kalitesi React/Tailwind bileşen ve sayfa tasarımı",
+      "http_status": 200,
+      "final_url": "https://www.subframe.com/",
+      "title": "Subframe — The design agent with taste",
+      "meta_description": "Subframe is a design agent that works on a canvas and in your codebase, personalized to your taste. Connect with Claude, ChatGPT, Cursor, and Antigravity.",
+      "detected_stack": [
+        "nextjs",
+        "tailwind",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "download": "https://www.subframe.com/downloads"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "projects": [
+          {
+            "projectId": "8898df79cd9c",
+            "name": "Dijital Abi",
+            "teamId": 57155
+          }
+        ],
+        "cli": "npx @subframe/cli@latest init|sync",
+        "core_constraints": [
+          "Parses React+Tailwind JSX subset",
+          "No automatic two-way sync canvas<->code",
+          "Wrap custom logic with // @subframe/sync-disable",
+          "Named sync only (never bare sync)"
+        ],
+        "guidance_chars": 49719
+      },
+      "service": "React ve Tailwind bileşenlerini temayla eşleme",
+      "inputs": "JSX alt kümesi ve tema",
+      "workflow_output": "React/Tailwind kaynak dosyaları",
+      "exports": [
+        "React/Tailwind JSX"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "subframe_subframe",
+      "pricing_limits": "Takımın bileşen ve yazma izinlerini kontrol et.",
+      "limit_check": "Takımın bileşen ve yazma izinlerini kontrol et.",
+      "reference": "https://docs.subframe.com/develop/upgrading/component-directories",
+      "mcp_tools": [
+        "create_project",
+        "list_projects",
+        "get_project_info",
+        "create_page",
+        "design_page",
+        "edit_page",
+        "list_pages",
+        "get_page_info",
+        "screenshot_page",
+        "create_component",
+        "design_component",
+        "edit_component",
+        "list_components",
+        "get_component_info",
+        "screenshot_component",
+        "create_snippet",
+        "design_snippet",
+        "edit_snippet",
+        "get_theme",
+        "edit_theme",
+        "import_theme",
+        "import_capture",
+        "get_design_guidance",
+        "get_implementation_guidance",
+        "get_motion_guidance",
+        "search_icons",
+        "search_inspiration",
+        "set_click_interactions",
+        "write_design_document",
+        "export_image",
+        "generate_image",
+        "wait_for_jobs",
+        "add_fonts",
+        "add_icons",
+        "add_images"
+      ]
+    }
+  ],
+  "site_roles": [
+    {
+      "slug": "subframe",
+      "url": "https://www.subframe.com/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "access_level": "level_1_mcp",
+      "local_bridge": "subframe_subframe",
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "Üretim-kalitesi React/Tailwind bileşen ve sayfa tasarımı"
     }
   ]
 }

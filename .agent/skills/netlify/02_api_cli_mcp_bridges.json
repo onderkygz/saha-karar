@@ -1,7 +1,11 @@
 {
   "pack": "netlify",
   "access_level": "level_1_mcp",
-  "evidence_status": "verified_mcp_schema",
+  "evidence_status": "live_mcp_introspected",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "urls": [
     "https://www.netlify.com/"
   ],
@@ -37,14 +41,85 @@
     "level_3_local_os"
   ],
   "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
-  "site_roles": [
+  "bonus_mcp_bridges": [],
+  "technical_profiles": [
     {
+      "slug": "netlify",
       "url": "https://www.netlify.com/",
       "cdnm_layer": "L6_DEPLOY_QA",
-      "design_master_role": "Canlı web önizleme, edge fonksiyonları ve dağıtım",
       "access_level": "level_1_mcp",
       "local_bridge": "netlify_netlify",
-      "evidence_status": "verified_mcp_schema"
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "Canlı web önizleme, edge fonksiyonları ve dağıtım",
+      "http_status": 200,
+      "final_url": "https://www.netlify.com/",
+      "title": "Where apps come to life | Netlify",
+      "meta_description": "Start with a prompt, agent, or code. Netlify gives you everything you need to create, share, and run your app at any scale.",
+      "detected_stack": [
+        "astro",
+        "svg_heavy"
+      ],
+      "public_links": {
+        "changelog": "https://www.netlify.com/changelog/feed.xml",
+        "docs": "https://docs.netlify.com/",
+        "templates": "https://www.netlify.com/templates/",
+        "pricing": "https://www.netlify.com/pricing/",
+        "github": "https://github.com/netlify"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "site_count": 1,
+        "experience": "studio",
+        "mfa_enabled": false,
+        "graphql_enabled": false,
+        "capabilities": [
+          "deploy",
+          "edge_functions",
+          "serverless_functions",
+          "blobs",
+          "database",
+          "forms",
+          "image_cdn",
+          "caching",
+          "observability"
+        ]
+      },
+      "service": "Dağıtım ve önizleme denetimi",
+      "inputs": "Derleme dizini ve site kimliği",
+      "workflow_output": "dağıtım kaydı, önizleme URL’si",
+      "exports": [],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "netlify_netlify",
+      "pricing_limits": "Bir site mevcut kullanım sayısıdır. Derleme, trafik ve fonksiyon bütçesini ayrı oku.",
+      "limit_check": "Bir site mevcut kullanım sayısıdır. Derleme, trafik ve fonksiyon bütçesini ayrı oku.",
+      "mcp_tools": [
+        "get-netlify-coding-context",
+        "netlify-deploy-services-reader",
+        "netlify-deploy-services-updater",
+        "netlify-project-services-reader",
+        "netlify-project-services-updater",
+        "netlify-observability-services-reader",
+        "netlify-extension-services-reader",
+        "netlify-extension-services-updater",
+        "netlify-team-services-reader",
+        "netlify-user-services-reader",
+        "netlify-open-deployments",
+        "netlify-agent-runner-services-reader",
+        "netlify-agent-runner-services-updater",
+        "netlify-feedback-services-updater"
+      ]
+    }
+  ],
+  "site_roles": [
+    {
+      "slug": "netlify",
+      "url": "https://www.netlify.com/",
+      "cdnm_layer": "L6_DEPLOY_QA",
+      "access_level": "level_1_mcp",
+      "local_bridge": "netlify_netlify",
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "Canlı web önizleme, edge fonksiyonları ve dağıtım"
     }
   ]
 }

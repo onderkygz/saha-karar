@@ -1,40 +1,59 @@
 {
   "pack": "designmd-and-m3",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "edge_cases": [
     {
-      "risk": "Aynı rol iki farklı renk alıyor",
-      "fix": "Bileşen geçersiz kılmalarını ayır, DESIGN.md ile rol eşlemesini yeniden denetle.",
-      "status": "recommended"
+      "slug": "designmd",
+      "risk": "İki rol aynı renge bağlandı",
+      "check": "Kartın kenar boşluğu ve etiket kontrastını kaynak ölçülerle karşılaştır.",
+      "fix": "Rol adlarını ayır ve yalnız hata rengini değiştirerek bağımsızlığı sına.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "OAuth veya 403",
-      "fix": "Hedef hesap ve izin kapsamını doğrula. Yetki sağlanana kadar işlemi durdur.",
-      "status": "recommended"
+      "slug": "sleek-design",
+      "risk": "Klavye onayı örtüyor",
+      "check": "Alt eylemin klavyeyle örtüşmesini ve geri dönüşte liste konumunu sına.",
+      "fix": "Kaydırma alanına klavye payı ekle ve son alan odaktayken tekrar dene.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "Kota veya 429",
-      "fix": "Kuyruğu durdur. Bildirilen bekleme süresinden sonra tek okuma ile kontrol et.",
-      "status": "recommended"
+      "slug": "framer",
+      "risk": "Free plan ve read_docs için proje session handle zorunluluğu",
+      "fix": "open_project ile doğru proje oturumunu yeniden al. read_only_exec ile bağlamı kontrol et. Plan dışı işlem başlatma.",
+      "evidence_status": "live_observed",
+      "source": "technical_profile.mcp_audit",
+      "fix_status": "recommended"
     },
     {
-      "risk": "Zaman aşımı",
-      "fix": "Son işlemin sonucunu kimlik üzerinden denetle. Belirsiz yazmayı tekrarlama.",
-      "status": "recommended"
+      "slug": "framer",
+      "risk": "Önizleme eski CMS kaydını gösteriyor",
+      "check": "CMS’de en uzun başlığın mobil kırılımını ve önizlemedeki bağlantı hedefini doğrula.",
+      "fix": "Proje, koleksiyon ve dil eşleşmesini salt okunur incele.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "Boyut sınırı",
-      "fix": "Bildirilen sınırı kontrol et. Aslı koruyup küçük bir örnekle başla.",
-      "status": "recommended"
+      "slug": "material-3",
+      "risk": "Hata yalnız renkle anlaşılıyor",
+      "check": "Hata metni ve odak çizgisi renksiz görünümde de ayrışmalı.",
+      "fix": "Açıklayıcı metin ve alan ilişkisi ekle.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "CORS veya CSP engeli",
-      "fix": "Engellenen kaynağı belirle. Politikayı gevşetmeden izinli yerel örnekle karşılaştır.",
-      "status": "recommended"
+      "slug": "material-angular",
+      "risk": "İpucu hata metnini örtüyor",
+      "check": "Etiket yükseldiğinde ipucuyla çakışmayı ve hata anonsunu denetle.",
+      "fix": "Alt satır alanını uzun metne göre ayarla ve yeniden odakla.",
+      "evidence_status": "recommended"
     },
     {
-      "risk": "DOM değişimi",
-      "fix": "Otomasyonu durdur. Canlı DOM ve görüntüyü yeniden eşleştir, doğrulanmamış seçici kullanma.",
-      "status": "recommended"
+      "slug": "unlayer",
+      "risk": "Mobil sütunlar ters",
+      "check": "Dar görünümde sütun sırası ve bağlantı metni korunmalı.",
+      "fix": "Blokların kaynak sırasını değiştir ve aynı şablonu tekrar yükle.",
+      "evidence_status": "recommended"
     }
   ]
 }

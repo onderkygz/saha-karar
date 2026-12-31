@@ -1,15 +1,62 @@
 {
   "pack": "penpot",
-  "evidence_status": "verified_mcp_schema",
-  "dom_selectors": [],
+  "evidence_status": "pending_live_dom_capture",
   "dom_evidence_status": "pending_live_dom_capture",
-  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "dom_selectors": [],
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
+  "live_probe_summary": [
+    {
+      "slug": "penpot",
+      "url": "https://penpot.app/",
+      "evidence_status": "live_mcp_introspected",
+      "http_status": 200,
+      "final_url": "https://penpot.app/",
+      "title": "Penpot: The open-source design platform for teams.",
+      "meta_description": "Penpot is the open-source design platform for teams building digital products at scale, enabling deeper collaboration across design, code, and AI workflows.",
+      "detected_stack": [
+        "nextjs",
+        "tailwind",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "pricing": "https://penpot.app/pricing",
+        "mcp": "https://penpot.app/ai/mcp-server",
+        "github": "https://github.com/penpot"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "precondition": "User connects Penpot project via Penpot MCP Plugin",
+        "core_tools": [
+          "high_level_overview",
+          "penpot_api_info",
+          "execute_code",
+          "export_shape",
+          "import_image"
+        ],
+        "overview_chars": 17720,
+        "key_constraints": [
+          "Never log returned values twice in execute_code",
+          "Strict style fidelity from Penpot design"
+        ]
+      }
+    }
+  ],
   "visual_anchors": [
-    "Seçili şeklin sınırlarını kanvasla karşılaştır",
-    "Dışa aktarılan ikonun çevre boşluğunu ölç"
+    {
+      "slug": "penpot",
+      "check": "SVG viewBox sınırında dış konturu ve 16 px ölçekte iç boşluğu iki zeminde karşılaştır.",
+      "evidence_status": "recommended"
+    }
   ],
   "design_master_audit_points": [
-    "Açık ve koyu zeminde çizgiler seçiliyor mu?",
-    "Küçük ölçekte kenarlar tam mı?"
+    "İkonun çizgi kalınlığını, dolgu oranını ve iç boşluğunu ölç.",
+    "Küçük ölçekte hangi boşluğun simgeyi tanıttığını belirle.",
+    "Siluet, ayrıntı kaybolduğunda da işlevi anlatmalı.",
+    "Markanın kendi geometrisini kullan ve onaylı bileşenin stilini aynen koru."
   ]
 }

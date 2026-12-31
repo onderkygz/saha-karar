@@ -1,16 +1,46 @@
 # Vektör ve bileşen
 
-CDNM · L2_TOKENS_SYSTEM  
-En kısa kanal · `level_1_mcp`
+## [BİLGİ YÜKLEME VE DURUM ANALİZİ]
 
-1. **Bilgi yükleme ve durum analizi.** Bu projeye ait 01–04 kayıtlarını oku, hedefi ve yetkiyi sınırla. high_level_overview ile bağlamı, penpot_api_info ile şekil işlemini doğrula.
-2. **Orkestrasyon ve uzman yürütme.** Yetkili seçimde execute_code ile tek şekli düzenle. export_shape ile örnek al, sonra aynı ölçüyü diğer kimliklere uygula.
-3. **Çok katmanlı doğrulama.** Kaynak ve SVG boyutlarını karşılaştır, iki zeminde büyüterek incele.
-4. **Öğrenim seti güncellemesi.** Yetki varsa tarih, sürüm ve tekrarlanabilir kanıtla ilgili kaydı güncelle. Sınanmayan çözümü öneri olarak tut.
+Önce proje kökünde zsh ile seçilen aracın kaydını oku. Aşağıdaki ilk adı gerektiğinde ilgili bölümün adıyla değiştir.
 
-## Estetik Tercüme · design-master
+```zsh
+arac=penpot
+python3 -B - "$arac" <<'PY'
+import json, sys
+from pathlib import Path
+tools = json.loads(Path('.agent/skills/TOOL_CATALOG_MATRIX.json').read_text())['tools']
+print(json.dumps(next(t for t in tools if t['slug'] == sys.argv[1]), ensure_ascii=False, indent=2))
+PY
+```
 
-Kompozisyonu, ritmi, kontrastı ve tipografiyi ölç. Etkileşimin odağı nasıl yönlendirdiğini açıkla. Bağlama uygun ilkeyi yüzeyi kopyalamadan soyutla. Kendi proje diline uyarla ve şu iki soruyla sına.
+31 Aralık 2026 matrisindeki HTTP izi genel sayfaya aittir. Hesap erişimini, güncel fiyatı ve işlem yetkisini ayrıca doğrula. 01’deki çapalar önerilen kontrollerdir. 02’deki bağlantılar kurulu entegrasyon kanıtı sayılmaz. Biçimi doğrulanmamış çıktılar yerel çalışma hedefidir.
 
-- Açık ve koyu zeminde çizgiler seçiliyor mu?
-- Küçük ölçekte kenarlar tam mı?
+## [ORKESTRASYON VE UZMAN YÜRÜTME]
+
+CDNM sırası keşif → token → yerleşim → hareket → medya → teslim kontrolü. Yalnız girdisi gereken katmanı kullan. Tek örnek kabul edilince aynı ayarlarla sırayla ilerle.
+
+### [penpot](https://penpot.app/) · Vektör bileşen ve token yönetimi
+
+L2_TOKENS_SYSTEM · HTTP 200 · nextjs, tailwind, svg_heavy, cloudflare · level_1_mcp
+
+Bağlı proje, şekil kimliği → SVG. Proje erişimini ve dışa aktarım hakkını denetle.
+
+Kanal bilgisi — penpot
+
+Penpot MCP Plugin ile doğru projeyi bağlat. high_level_overview ile sayfayı, penpot_api_info ile şekil şemasını oku. execute_code dönüşünü ikinci kez loglama. Kaynağın dolgu, font ve konturuna katı sadakatle tek şekli export_shape üzerinden çıkar. Raster gerekirse import_image öncesi ölçü al.
+
+**Kabul ölçütü** — SVG viewBox sınırında dış konturu ve 16 px ölçekte iç boşluğu iki zeminde karşılaştır.
+
+## [ÇOK KATMANLI DOĞRULAMA]
+
+### design-master · Dört katmanlı Estetik Tercüme
+
+1. **Gözlem** — İkonun çizgi kalınlığını, dolgu oranını ve iç boşluğunu ölç.
+2. **Yapısal karar** — Küçük ölçekte hangi boşluğun simgeyi tanıttığını belirle.
+3. **Soyutlama** — Siluet, ayrıntı kaybolduğunda da işlevi anlatmalı.
+4. **Özgün uygulama** — Markanın kendi geometrisini kullan ve onaylı bileşenin stilini aynen koru.
+
+## [ÖĞRENİM SETİ GÜNCELLEMESİ (SELF-TRAINING LOG)]
+
+Bu pakette 1 URL kaydı işlendi. Yeniden ölçümde tarih ve sürümle birlikte penpot için şu kontrolün sonucunu kaydet — SVG viewBox sınırında dış konturu ve 16 px ölçekte iç boşluğu iki zeminde karşılaştır. HTTP değişimini 01’e, yöntem ve plan değişimini 02’ye, sınanmış akışı 03’e, engel ve yeniden deneme sonucunu 04’e işle. Oturum değerlerini saklama.

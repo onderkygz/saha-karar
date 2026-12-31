@@ -1,7 +1,11 @@
 {
   "pack": "penpot",
   "access_level": "level_1_mcp",
-  "evidence_status": "verified_mcp_schema",
+  "evidence_status": "live_mcp_introspected",
+  "source": {
+    "catalog": "TOOL_CATALOG_MATRIX.json",
+    "updated_at": "2026-12-31"
+  },
   "urls": [
     "https://penpot.app/"
   ],
@@ -18,14 +22,76 @@
     "level_3_local_os"
   ],
   "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
-  "site_roles": [
+  "bonus_mcp_bridges": [],
+  "technical_profiles": [
     {
+      "slug": "penpot",
       "url": "https://penpot.app/",
       "cdnm_layer": "L2_TOKENS_SYSTEM",
-      "design_master_role": "Açık kaynak vektör, kanvas, SVG ve tasarım belirteçleri",
       "access_level": "level_1_mcp",
       "local_bridge": "penpot",
-      "evidence_status": "verified_mcp_schema"
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "Birincil açık kaynak tasarım aracı: vektör, kanvas, SVG ve tokenlar",
+      "http_status": 200,
+      "final_url": "https://penpot.app/",
+      "title": "Penpot: The open-source design platform for teams.",
+      "meta_description": "Penpot is the open-source design platform for teams building digital products at scale, enabling deeper collaboration across design, code, and AI workflows.",
+      "detected_stack": [
+        "nextjs",
+        "tailwind",
+        "svg_heavy",
+        "cloudflare"
+      ],
+      "public_links": {
+        "pricing": "https://penpot.app/pricing",
+        "mcp": "https://penpot.app/ai/mcp-server",
+        "github": "https://github.com/penpot"
+      },
+      "auth_or_bot_gate": null,
+      "mcp_audit": {
+        "status": "live_mcp_introspected",
+        "precondition": "User connects Penpot project via Penpot MCP Plugin",
+        "core_tools": [
+          "high_level_overview",
+          "penpot_api_info",
+          "execute_code",
+          "export_shape",
+          "import_image"
+        ],
+        "overview_chars": 17720,
+        "key_constraints": [
+          "Never log returned values twice in execute_code",
+          "Strict style fidelity from Penpot design"
+        ]
+      },
+      "service": "Vektör bileşen ve token yönetimi",
+      "inputs": "Bağlı proje, şekil kimliği",
+      "workflow_output": "SVG",
+      "exports": [
+        "SVG"
+      ],
+      "export_note": "Boş liste, katalogda kesin dosya biçimi belirtilmediğini gösterir.",
+      "api_cli_mcp": "penpot",
+      "pricing_limits": "Proje erişimini ve dışa aktarım hakkını denetle.",
+      "limit_check": "Proje erişimini ve dışa aktarım hakkını denetle.",
+      "mcp_tools": [
+        "execute_code",
+        "export_shape",
+        "high_level_overview",
+        "import_image",
+        "penpot_api_info"
+      ]
+    }
+  ],
+  "site_roles": [
+    {
+      "slug": "penpot",
+      "url": "https://penpot.app/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "access_level": "level_1_mcp",
+      "local_bridge": "penpot",
+      "evidence_status": "live_mcp_introspected",
+      "design_master_role": "Birincil açık kaynak tasarım aracı: vektör, kanvas, SVG ve tokenlar"
     }
   ]
 }
