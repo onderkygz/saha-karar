@@ -1,0 +1,75 @@
+{
+  "pack": "designmd-and-m3",
+  "access_level": "level_1_skill_cli",
+  "evidence_status": "verified_local_skill",
+  "urls": [
+    "https://designmd.me/",
+    "https://sleek.design/",
+    "https://www.framer.com/",
+    "https://m3.material.io/",
+    "https://material.angular.dev/",
+    "https://unlayer.com/"
+  ],
+  "mcp_tools": [],
+  "local_skills": [
+    "design-md",
+    "sleek-design-mobile-apps",
+    "framer",
+    "framer-code-components"
+  ],
+  "fallback_channels": [
+    "level_2_hybrid_browser_codex",
+    "level_3_local_os"
+  ],
+  "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
+  "site_roles": [
+    {
+      "url": "https://designmd.me/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "design_master_role": "DESIGN.md token spesifikasyonu ve stil sözleşmesi",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "design-md",
+      "evidence_status": "verified_local_skill"
+    },
+    {
+      "url": "https://sleek.design/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Mobil uygulama UI konseptleri ve akış tasarımı",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "sleek-design-mobile-apps",
+      "evidence_status": "verified_local_skill"
+    },
+    {
+      "url": "https://www.framer.com/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Etkileşimli web vitrini, kod bileşeni ve yayınlama",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "framer",
+      "evidence_status": "verified_local_skill"
+    },
+    {
+      "url": "https://m3.material.io/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "design_master_role": "Android Compose ve web için Material 3 renk/tipografi/erişilebilirlik standardı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://material.angular.dev/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "design_master_role": "Material bileşen davranış ve erişilebilirlik referansı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://unlayer.com/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "design_master_role": "Gömülebilir e-posta ve sayfa düzenleyici mimarisi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    }
+  ]
+}

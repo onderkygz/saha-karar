@@ -1,0 +1,41 @@
+{
+  "pack": "designkit",
+  "access_level": "level_1_mcp",
+  "evidence_status": "verified_mcp_schema",
+  "urls": [
+    "https://www.designkit.com/"
+  ],
+  "mcp_tools": [
+    "designkit_create_task",
+    "designkit_answer_task",
+    "designkit_update_task",
+    "designkit_get_artifacts",
+    "designkit_get_profile",
+    "designkit_prepare_upload",
+    "designkit_export_pptx",
+    "designkit_submit_pptx_export",
+    "designkit_query_pptx_export",
+    "designkit_generate_editable_pptx",
+    "designkit_query_editable_pptx",
+    "designkit_feedback",
+    "designkit_resume_after_recharge"
+  ],
+  "local_skills": [
+    "designkit-presentations"
+  ],
+  "fallback_channels": [
+    "level_2_hybrid_browser_codex",
+    "level_3_local_os"
+  ],
+  "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
+  "site_roles": [
+    {
+      "url": "https://www.designkit.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Sunum/PPTX ve görsel varlık üretim platformu",
+      "access_level": "level_1_mcp",
+      "local_bridge": "designkit_designkit",
+      "evidence_status": "verified_mcp_schema"
+    }
+  ]
+}

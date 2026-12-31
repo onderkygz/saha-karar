@@ -1,0 +1,15 @@
+{
+  "pack": "web-inspiration-and-ai-ui",
+  "evidence_status": "pending_live_dom_capture",
+  "dom_selectors": [],
+  "dom_evidence_status": "pending_live_dom_capture",
+  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "visual_anchors": [
+    "İlk görünümde başlık, kanıt ve ana eylemi bul",
+    "Eylemden sonra değişen bölgeyi belirle"
+  ],
+  "design_master_audit_points": [
+    "Okuma sırası dar ekranda korunuyor mu?",
+    "Odak ve hata geri bildirimi anlaşılır mı?"
+  ]
+}

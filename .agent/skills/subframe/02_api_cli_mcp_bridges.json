@@ -1,0 +1,61 @@
+{
+  "pack": "subframe",
+  "access_level": "level_1_mcp",
+  "evidence_status": "verified_mcp_schema",
+  "urls": [
+    "https://www.subframe.com/"
+  ],
+  "mcp_tools": [
+    "create_project",
+    "list_projects",
+    "get_project_info",
+    "create_page",
+    "design_page",
+    "edit_page",
+    "list_pages",
+    "get_page_info",
+    "screenshot_page",
+    "create_component",
+    "design_component",
+    "edit_component",
+    "list_components",
+    "get_component_info",
+    "screenshot_component",
+    "create_snippet",
+    "design_snippet",
+    "edit_snippet",
+    "get_theme",
+    "edit_theme",
+    "import_theme",
+    "import_capture",
+    "get_design_guidance",
+    "get_implementation_guidance",
+    "get_motion_guidance",
+    "search_icons",
+    "search_inspiration",
+    "set_click_interactions",
+    "write_design_document",
+    "export_image",
+    "generate_image",
+    "wait_for_jobs",
+    "add_fonts",
+    "add_icons",
+    "add_images"
+  ],
+  "local_skills": [],
+  "fallback_channels": [
+    "level_2_hybrid_browser_codex",
+    "level_3_local_os"
+  ],
+  "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
+  "site_roles": [
+    {
+      "url": "https://www.subframe.com/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "design_master_role": "Üretim-kalitesi React/Tailwind bileşen ve sayfa tasarımı",
+      "access_level": "level_1_mcp",
+      "local_bridge": "subframe_subframe",
+      "evidence_status": "verified_mcp_schema"
+    }
+  ]
+}

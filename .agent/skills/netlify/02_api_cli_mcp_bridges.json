@@ -1,0 +1,50 @@
+{
+  "pack": "netlify",
+  "access_level": "level_1_mcp",
+  "evidence_status": "verified_mcp_schema",
+  "urls": [
+    "https://www.netlify.com/"
+  ],
+  "mcp_tools": [
+    "get-netlify-coding-context",
+    "netlify-deploy-services-reader",
+    "netlify-deploy-services-updater",
+    "netlify-project-services-reader",
+    "netlify-project-services-updater",
+    "netlify-observability-services-reader",
+    "netlify-extension-services-reader",
+    "netlify-extension-services-updater",
+    "netlify-team-services-reader",
+    "netlify-user-services-reader",
+    "netlify-open-deployments",
+    "netlify-agent-runner-services-reader",
+    "netlify-agent-runner-services-updater",
+    "netlify-feedback-services-updater"
+  ],
+  "local_skills": [
+    "netlify-deploy",
+    "netlify-config",
+    "netlify-edge-functions",
+    "netlify-functions",
+    "netlify-image-cdn",
+    "netlify-caching",
+    "netlify-forms",
+    "netlify-frameworks",
+    "netlify-mcp-servers"
+  ],
+  "fallback_channels": [
+    "level_2_hybrid_browser_codex",
+    "level_3_local_os"
+  ],
+  "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
+  "site_roles": [
+    {
+      "url": "https://www.netlify.com/",
+      "cdnm_layer": "L6_DEPLOY_QA",
+      "design_master_role": "Canlı web önizleme, edge fonksiyonları ve dağıtım",
+      "access_level": "level_1_mcp",
+      "local_bridge": "netlify_netlify",
+      "evidence_status": "verified_mcp_schema"
+    }
+  ]
+}

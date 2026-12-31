@@ -1,0 +1,64 @@
+{
+  "pack": "motion-3d-web",
+  "access_level": "level_1_skill_cli",
+  "evidence_status": "pending_live_dom_capture",
+  "urls": [
+    "https://motion.dev/",
+    "https://spline.design/tr",
+    "https://threejs.cc/en/",
+    "https://svglab.app/",
+    "https://www.svgator.com/"
+  ],
+  "mcp_tools": [],
+  "local_skills": [
+    "threejs-master",
+    "p5js"
+  ],
+  "fallback_channels": [
+    "level_2_hybrid_browser_codex",
+    "level_3_local_os"
+  ],
+  "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
+  "site_roles": [
+    {
+      "url": "https://motion.dev/",
+      "cdnm_layer": "L4_MOTION_3D_VECTOR",
+      "design_master_role": "Web mikro-etkileşim, yay fiziği ve scroll-driven animasyon",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://spline.design/tr",
+      "cdnm_layer": "L4_MOTION_3D_VECTOR",
+      "design_master_role": "Etkileşimli 3B web sahne ve ürün vitrini",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "threejs-master",
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://threejs.cc/en/",
+      "cdnm_layer": "L4_MOTION_3D_VECTOR",
+      "design_master_role": "Three.js / WebGL / TSL etkileşimli 3B sahne kaynakları",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "threejs-master",
+      "evidence_status": "verified_local_skill"
+    },
+    {
+      "url": "https://svglab.app/",
+      "cdnm_layer": "L4_MOTION_3D_VECTOR",
+      "design_master_role": "Vektör SVG düzenleme, optimizasyon ve ikon üretimi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://www.svgator.com/",
+      "cdnm_layer": "L4_MOTION_3D_VECTOR",
+      "design_master_role": "Animasyonlu vektör SVG ve ikon mikro-hareketleri",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "pack": "netlify",
+  "evidence_status": "verified_mcp_schema",
+  "dom_selectors": [],
+  "dom_evidence_status": "pending_live_dom_capture",
+  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "visual_anchors": [
+    "Önizleme adresini hedef sürümle eşleştir",
+    "İlk ekran ve derin bağlantıda ana içeriği bul"
+  ],
+  "design_master_audit_points": [
+    "Mobilde ana eylem görünür mü?",
+    "Yazı yüklenince düzen kayıyor mu?"
+  ]
+}

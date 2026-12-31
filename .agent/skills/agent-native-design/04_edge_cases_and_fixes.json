@@ -1,0 +1,40 @@
+{
+  "pack": "agent-native-design",
+  "edge_cases": [
+    {
+      "risk": "Yanlış ekran sürümü",
+      "fix": "Güncel get-design-snapshot ile kimlikleri tekrar eşleştir, eski taslak üzerinde yazmayı durdur.",
+      "status": "recommended"
+    },
+    {
+      "risk": "OAuth veya 403",
+      "fix": "Hedef hesap ve izin kapsamını doğrula. Yetki sağlanana kadar işlemi durdur.",
+      "status": "recommended"
+    },
+    {
+      "risk": "Kota veya 429",
+      "fix": "Kuyruğu durdur. Bildirilen bekleme süresinden sonra tek okuma ile kontrol et.",
+      "status": "recommended"
+    },
+    {
+      "risk": "Zaman aşımı",
+      "fix": "Son işlemin sonucunu kimlik üzerinden denetle. Belirsiz yazmayı tekrarlama.",
+      "status": "recommended"
+    },
+    {
+      "risk": "Boyut sınırı",
+      "fix": "Bildirilen sınırı kontrol et. Aslı koruyup küçük bir örnekle başla.",
+      "status": "recommended"
+    },
+    {
+      "risk": "CORS veya CSP engeli",
+      "fix": "Engellenen kaynağı belirle. Politikayı gevşetmeden izinli yerel örnekle karşılaştır.",
+      "status": "recommended"
+    },
+    {
+      "risk": "DOM değişimi",
+      "fix": "Otomasyonu durdur. Canlı DOM ve görüntüyü yeniden eşleştir, doğrulanmamış seçici kullanma.",
+      "status": "recommended"
+    }
+  ]
+}

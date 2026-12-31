@@ -1,0 +1,15 @@
+{
+  "pack": "subframe",
+  "evidence_status": "verified_mcp_schema",
+  "dom_selectors": [],
+  "dom_evidence_status": "pending_live_dom_capture",
+  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "visual_anchors": [
+    "get_theme değerleriyle örnek düğmeyi eşleştir",
+    "Dar sayfada gezinme ve içerik sınırlarını bul"
+  ],
+  "design_master_audit_points": [
+    "Odak ve pasif durum ayrışıyor mu?",
+    "Uzun etiket satıra sığıyor mu?"
+  ]
+}

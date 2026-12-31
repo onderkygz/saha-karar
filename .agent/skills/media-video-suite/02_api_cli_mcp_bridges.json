@@ -1,0 +1,198 @@
+{
+  "pack": "media-video-suite",
+  "access_level": "level_1_skill_cli",
+  "evidence_status": "pending_live_dom_capture",
+  "urls": [
+    "https://app.envato.com/",
+    "https://mixkit.co/",
+    "https://designelier.com/#top",
+    "https://ideogram.ai/",
+    "https://www.textile-designer.ai/",
+    "https://design.minimax.io/",
+    "https://megascenes.com/",
+    "https://kling.ai/",
+    "https://auteo.ai/",
+    "https://www.magnific.com/",
+    "https://open-design.ai/",
+    "https://unblast.com/",
+    "https://www.skeudesign.com/",
+    "https://makemancer.com/",
+    "https://www.remotion.dev/",
+    "https://magiclight.ai/tr/",
+    "https://www.remotionvideo.com/",
+    "https://hyperframes.studio/",
+    "https://motion.so/agent"
+  ],
+  "mcp_tools": [],
+  "local_skills": [
+    "hyperframes",
+    "hyperframes-cli",
+    "hyperframes-registry",
+    "remotion-to-hyperframes",
+    "magnific-to-invideo",
+    "minimax-mcp"
+  ],
+  "marketplace_plugins": [
+    "antigravity-plugins-partners/plugin/kling-ai"
+  ],
+  "marketplace_note": "İsteğe bağlı, kurulu değil. Etkin köprü olarak çağırma.",
+  "fallback_channels": [
+    "level_2_hybrid_browser_codex",
+    "level_3_local_os"
+  ],
+  "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
+  "site_roles": [
+    {
+      "url": "https://app.envato.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Lisanslı stok video, görsel, font ve şablon kaynağı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://mixkit.co/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Ücretsiz stok video, ses efekti ve müzik varlıkları",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://designelier.com/#top",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Marka görsel kimliği ve sanat yönelimi ilhamı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://ideogram.ai/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Tipografi doğruluğu yüksek AI afiş ve kapak görseli üretimi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://www.textile-designer.ai/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Tekrarlı doku ve yüzey deseni üretimi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://design.minimax.io/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Multimodal görsel, tasarım ve ses üretimi",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "minimax-mcp",
+      "evidence_status": "verified_local_skill"
+    },
+    {
+      "url": "https://megascenes.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Büyük sahne, mockup ve ortam görseli kütüphanesi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://kling.ai/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "AI görsel ve HDR video üretimi (marketplace eklentisi mevcut)",
+      "access_level": "level_1_marketplace_plugin",
+      "local_bridge": "antigravity-plugins-partners/plugin/kling-ai",
+      "evidence_status": "marketplace_available_not_installed"
+    },
+    {
+      "url": "https://auteo.ai/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Otomatik medya/içerik üretim hattı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://www.magnific.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Yüksek çözünürlüklü görsel büyütme ve stil transferi",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "magnific-to-invideo",
+      "evidence_status": "verified_local_skill"
+    },
+    {
+      "url": "https://open-design.ai/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Açık AI tasarım varlıkları ve topluluk şablonları",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://unblast.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Ücretsiz mockup, ikon, font ve doku kaynakları",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://www.skeudesign.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Dokunsal/skeuomorfik ikon ve UI varlık ilhamı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://makemancer.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Yaratıcı AI medya ve sahne üretim aracı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://www.remotion.dev/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "React koduyla programatik video ve hareketli grafik",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "remotion-to-hyperframes",
+      "evidence_status": "verified_local_skill"
+    },
+    {
+      "url": "https://magiclight.ai/tr/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Hikaye odaklı AI video ve sahneleştirme",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    },
+    {
+      "url": "https://www.remotionvideo.com/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Remotion video şablon ve otomasyon ekosistemi",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "remotion-to-hyperframes",
+      "evidence_status": "verified_local_skill"
+    },
+    {
+      "url": "https://hyperframes.studio/",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "HTML/CSS tabanlı yüksek hassasiyetli video kompozisyonu",
+      "access_level": "level_1_skill_cli",
+      "local_bridge": "hyperframes",
+      "evidence_status": "verified_local_skill"
+    },
+    {
+      "url": "https://motion.so/agent",
+      "cdnm_layer": "L5_MEDIA_VIDEO_ASSETS",
+      "design_master_role": "Ajan güdümlü hareketli grafik ve ürün tanıtım videosu",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture"
+    }
+  ]
+}

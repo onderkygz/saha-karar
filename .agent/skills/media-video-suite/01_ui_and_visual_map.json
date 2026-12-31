@@ -1,0 +1,15 @@
+{
+  "pack": "media-video-suite",
+  "evidence_status": "pending_live_dom_capture",
+  "dom_selectors": [],
+  "dom_evidence_status": "pending_live_dom_capture",
+  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "visual_anchors": [
+    "Zaman çizgisinde ilk ve son kesmeyi bul",
+    "Dikey kadrajda altyazı sınırlarını izle"
+  ],
+  "design_master_audit_points": [
+    "Kesme ritmi anlatımla uyumlu mu?",
+    "Altyazı ana özneyi örtüyor mu?"
+  ]
+}

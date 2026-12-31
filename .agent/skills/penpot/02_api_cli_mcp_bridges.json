@@ -1,0 +1,31 @@
+{
+  "pack": "penpot",
+  "access_level": "level_1_mcp",
+  "evidence_status": "verified_mcp_schema",
+  "urls": [
+    "https://penpot.app/"
+  ],
+  "mcp_tools": [
+    "execute_code",
+    "export_shape",
+    "high_level_overview",
+    "import_image",
+    "penpot_api_info"
+  ],
+  "local_skills": [],
+  "fallback_channels": [
+    "level_2_hybrid_browser_codex",
+    "level_3_local_os"
+  ],
+  "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
+  "site_roles": [
+    {
+      "url": "https://penpot.app/",
+      "cdnm_layer": "L2_TOKENS_SYSTEM",
+      "design_master_role": "Açık kaynak vektör, kanvas, SVG ve tasarım belirteçleri",
+      "access_level": "level_1_mcp",
+      "local_bridge": "penpot",
+      "evidence_status": "verified_mcp_schema"
+    }
+  ]
+}

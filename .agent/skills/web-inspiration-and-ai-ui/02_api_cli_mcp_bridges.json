@@ -1,0 +1,275 @@
+{
+  "pack": "web-inspiration-and-ai-ui",
+  "access_level": "level_2_hybrid_browser_codex",
+  "evidence_status": "pending_live_dom_capture",
+  "urls": [
+    "https://collectui.com/",
+    "https://dribbble.com/",
+    "https://bestsaaswebdesigns.com/",
+    "https://www.saasframe.io/",
+    "https://www.b12.io/",
+    "https://brilliant.design/",
+    "https://www.gethumandesign.com/tr/",
+    "https://ifact.net/",
+    "https://www.regards.design/",
+    "https://wonder.design/",
+    "https://better-design.com/",
+    "https://nyainteriors.com/",
+    "https://superdesign.dev/",
+    "https://vibrant.design/",
+    "https://aiverse.design/",
+    "https://setdesign.app/",
+    "https://www.flownato.com/",
+    "https://ui8.ai/forge/",
+    "https://appdesigns.click/",
+    "https://app.tapnow.ai/",
+    "https://designobo.com/",
+    "https://miromiro.app/",
+    "https://polymet.ai/",
+    "https://app.iart.ai/create",
+    "https://uxpilot.ai/",
+    "https://designerbox.ai/"
+  ],
+  "mcp_tools": [],
+  "local_skills": [],
+  "fallback_channels": [
+    "level_3_local_os"
+  ],
+  "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
+  "site_roles": [
+    {
+      "url": "https://collectui.com/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "Bileşen bazlı UI kalıp araştırması ve Estetik Tercüme referansı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Alanları görevlerine göre grupla"
+    },
+    {
+      "url": "https://dribbble.com/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "Görsel ritim, tipografi ve kompozisyon ilhamı (yüzey kopyalanmaz)",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Başlık ile gövdenin ölçek oranını ölç"
+    },
+    {
+      "url": "https://bestsaaswebdesigns.com/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "SaaS landing ve dönüşüm hiyerarşisi analizi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Fayda, kanıt ve eylem sırasını çıkar"
+    },
+    {
+      "url": "https://www.saasframe.io/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "SaaS ekran akışları, onboarding ve e-posta düzen referansı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "İlk başarıya kadar adımları say"
+    },
+    {
+      "url": "https://www.b12.io/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Hizmet/KOBİ sitesi hızlı iskelet referansı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Hizmetten talebe giden yolu çiz"
+    },
+    {
+      "url": "https://brilliant.design/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "Yüksek estetikli dijital ürün ve landing referansı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "İlk bakışta odaklanan alanı belirle"
+    },
+    {
+      "url": "https://www.gethumandesign.com/tr/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "İnsan merkezli etkileşim ve görsel hikaye anlatımı ilhamı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Anlatı ile geri bildirim arasındaki bağı kur"
+    },
+    {
+      "url": "https://ifact.net/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "Tasarım/ürün keşif ve kürasyon referansı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Seçkiyi daraltan ölçütü çıkar"
+    },
+    {
+      "url": "https://www.regards.design/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "Editöryal tipografi ve portfolyo düzen referansı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Satır uzunluğu ve görsel oranını karşılaştır"
+    },
+    {
+      "url": "https://wonder.design/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "AI destekli arayüz üretim ve konsept keşfi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Aynı içerikle iki yerleşim sına"
+    },
+    {
+      "url": "https://better-design.com/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "UI/UX zanaat, boşluk ve hiyerarşi ilhamı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Grup içi ve gruplar arası boşluğu ölç"
+    },
+    {
+      "url": "https://nyainteriors.com/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "Mekansal estetik, doku ve editoryal renk dengesi referansı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Dokunun metin kontrastına etkisini incele"
+    },
+    {
+      "url": "https://superdesign.dev/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "IDE/ajan uyumlu UI taslaklama ve bileşen iterasyonu",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Tek bileşenin durumlarını karşılaştır"
+    },
+    {
+      "url": "https://vibrant.design/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Yüksek enerjili UI palet ve düzen denemeleri",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Vurgu renginin kapladığı alanı ölç"
+    },
+    {
+      "url": "https://aiverse.design/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "AI ürün arayüzleri ve etkileşim kalıpları arşivi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Bekleme ve sonuç durumlarını ayır"
+    },
+    {
+      "url": "https://setdesign.app/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Web vitrin ve bileşen düzen kurgulama aracı",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Vitrinden ayrıntıya geçişi çiz"
+    },
+    {
+      "url": "https://www.flownato.com/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Kullanıcı akış diyagramı ve ekran zinciri kurgulama",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Karar noktalarını ve geri dönüşleri işaretle"
+    },
+    {
+      "url": "https://ui8.ai/forge/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "AI destekli UI kiti ve bileşen üretimi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Ortak bileşen ölçülerini çıkar"
+    },
+    {
+      "url": "https://appdesigns.click/",
+      "cdnm_layer": "L1_DISCOVERY",
+      "design_master_role": "Mobil/uygulama ekran referansı ve UX karşılaştırma",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Başparmak erişimi ile eylem konumunu karşılaştır"
+    },
+    {
+      "url": "https://app.tapnow.ai/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Hızlı ürün prototipleme ve etkileşimli akış üretimi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "İlk dokunuştan sonuca kadar adımları say"
+    },
+    {
+      "url": "https://designobo.com/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Tasarım varlığı ve ekran şablon üretimi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Şablonu uzun içerikle sına"
+    },
+    {
+      "url": "https://miromiro.app/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Tasarım inceleme, görsel geri bildirim ve iterasyon",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Her bulguyu önce ve sonra görüntüsüyle eşleştir"
+    },
+    {
+      "url": "https://polymet.ai/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Prompt ile ürün UI ekranları ve prototip üretimi",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Tek değişkeni değiştirerek ekranları kıyasla"
+    },
+    {
+      "url": "https://app.iart.ai/create",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "AI görsel arayüz ve sahne oluşturma",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Sahne odağı ile yazı alanını ayır"
+    },
+    {
+      "url": "https://uxpilot.ai/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Wireframe, UX akışı ve kullanılabilirlik öngörüsü",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Ana görevi engelleyen adımı belirle"
+    },
+    {
+      "url": "https://designerbox.ai/",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Birleşik web tasarım ve medya/varlık üretim kutusu",
+      "access_level": "level_2_hybrid_browser_codex",
+      "local_bridge": null,
+      "evidence_status": "pending_live_dom_capture",
+      "aesthetic_translation": "Görsel oranı değişirken düzeni sına"
+    }
+  ]
+}

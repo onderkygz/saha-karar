@@ -1,0 +1,51 @@
+{
+  "pack": "agent-native-design",
+  "access_level": "level_1_mcp",
+  "evidence_status": "verified_mcp_schema",
+  "urls": [
+    "https://design.agent-native.com/home"
+  ],
+  "mcp_tools": [
+    "create-design",
+    "create-design-from-template",
+    "edit-design",
+    "generate-design",
+    "generate-screens",
+    "get-design",
+    "get-design-snapshot",
+    "get-design-style",
+    "index-design-tokens",
+    "create-journey-canvas",
+    "stage-journey-canvas-frames",
+    "capture-design-screen",
+    "take-design-screenshot",
+    "export-png",
+    "export-coding-handoff",
+    "connect-localhost",
+    "add-localhost-screens",
+    "open-visual-edit",
+    "apply-tweaks",
+    "present-design-variants",
+    "list-designs",
+    "list-design-templates",
+    "rename-screen",
+    "update-design",
+    "update-screen-source"
+  ],
+  "local_skills": [],
+  "fallback_channels": [
+    "level_2_hybrid_browser_codex",
+    "level_3_local_os"
+  ],
+  "fallback_note": "Yetki sınırını koru. Tarayıcıda form için canlı DOM, kanvas için görsel inceleme kullan. Yerelde izinli çıktıyı denetle.",
+  "site_roles": [
+    {
+      "url": "https://design.agent-native.com/home",
+      "cdnm_layer": "L3_LAYOUT_AI_UI",
+      "design_master_role": "Çok ekranlı kanvas, varyant sunumu, token ve kod handoff",
+      "access_level": "level_1_mcp",
+      "local_bridge": "agent-native-design",
+      "evidence_status": "verified_mcp_schema"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "pack": "motion-3d-web",
+  "evidence_status": "pending_live_dom_capture",
+  "dom_selectors": [],
+  "dom_evidence_status": "pending_live_dom_capture",
+  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "visual_anchors": [
+    "Başlangıç, tepe ve bitiş karelerinde nesne sınırını ölç",
+    "Kamera dönüşünde odak noktasını takip et"
+  ],
+  "design_master_audit_points": [
+    "Kadrajda yüzde 15 güvenlik payı var mı?",
+    "Azaltılmış harekette mesaj korunuyor mu?"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "pack": "penpot",
+  "evidence_status": "verified_mcp_schema",
+  "dom_selectors": [],
+  "dom_evidence_status": "pending_live_dom_capture",
+  "note": "Görsel çapalar keşif planıdır. Kanıt etiketi yalnız katalogdaki köprüyü veya keşif durumunu belirtir.",
+  "visual_anchors": [
+    "Seçili şeklin sınırlarını kanvasla karşılaştır",
+    "Dışa aktarılan ikonun çevre boşluğunu ölç"
+  ],
+  "design_master_audit_points": [
+    "Açık ve koyu zeminde çizgiler seçiliyor mu?",
+    "Küçük ölçekte kenarlar tam mı?"
+  ]
+}
