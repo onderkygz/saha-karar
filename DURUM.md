@@ -434,3 +434,16 @@ Nihai Web hedefi: **Akıllı Saha (02)** (karar.md'de açıkça yazılı). Neden
 - **İş bölümü (sıfır çakışma):** Kodlama ve birim testler yalnız Codex CLI (`codex-cli 0.180.0`, session `01a2cc37-5405-7f83-a609-2bc976093bc0`), bağımsız diff/test denetimi, CI ve canlı deploy Antigravity tarafından yürütüldü.
 - **Değişen 5 dosya:** `backend/training/ingest.py` (yeni), `backend/app.py`, `backend/test_beta_and_training.py`, `web/js/api.js`, `web/admin.html`. (`web/index.html`, `engine/decision_engine.py`, `backend/.env` dokunulmadı.)
 - **Doğrulama:** Backend **45 passed**, Engine **22 passed**, `web/js/api.js` + `web/admin.html` inline check + `test_report_session_reset.js` **PASS**.
+
+## 22. Paket 2: Faz 1 Altın Pano K2 Eval Harness ve PII-siz HITL Veri İhracatçısı (Codex CLI + Antigravity, 2026-12-31)
+
+- **Canlı bağlantı testi:** `codex exec --sandbox read-only` -> `CODEX_LIVE_OK` (`codex-cli 0.180.0`, `gpt-6.3-astra`, session `01a2cc42-862f-7271-ad6b-2ae7b42e2194`).
+- **İş bölümü (sıfır çakışma):** İlk kodlama ve birim testler yalnız Codex CLI (`--sandbox workspace-write --config 'approval_policy="never"'`, session `01a2cc43-84e1-7483-8b72-3674dbec8653`, 2m32s); bağımsız kod/güvenlik/CI denetimi (`STOK GORSEL` CI koruma yaması), tam regresyon testi, `DURUM.md` güncellemesi ve push/CI takibi Antigravity tarafından yürütüldü.
+- **Eklenen 5 yeni dosya:** `eval/README.md`, `eval/golden_manifest.json` (9 gerçek pano referansı, `template_unannotated`), `eval/run_k2_eval.py` (`--dry-run` / `--live`), `eval/export_hitl_dataset.py` (salt-okunur, PII-siz, aktif rıza kontrolü, geçişli `dHash <= 6` grup ayrımı), `backend/test_eval_harness.py`. (`web/index.html`, `engine/decision_engine.py`, `backend/.env`, `STOK GORSEL/` dokunulmadı; dış API harcaması `$0`.)
+- **Doğrulama (yerel kod kanıtı):**
+  - Backend `pytest`: **50 passed** (Paket 2 ile +5 yeni test).
+  - Engine `pytest`: **22 passed**.
+  - `eval/run_k2_eval.py --dry-run`: **9/9 kabul**, **0 ret**, ortalama kenar sapması **45.76**, ortalama temiz JPEG Base64 **438.300 bayt** -> OCR Base64 **149.004 bayt** (~**%66** boyut düşüşü, `165 KB` hedefi altında).
+  - `eval/golden_manifest.json` içindeki 9 görsel henüz insan etiketlemesi beklediğinden gerçek model precision/recall/F1 ölçülmedi; canlı test sahte yanıtla doğrulandı.
+  - `export_hitl_dataset.py` çıktısı şu an JSON dizi formatındadır (`README.md` ile uyumlu).
+- **Sıradaki adım:** Paket 3 (Faz C1: Android yerel Panel rotaları + çevrimdışı durum rozetleri, `JAVA_HOME="/opt/homebrew/opt/openjdk@17"` Gradle doğrulaması).

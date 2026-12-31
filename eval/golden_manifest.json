@@ -1,0 +1,182 @@
+[
+  {
+    "id": "pano-01",
+    "filename": "1.jpg",
+    "photo_type": "pano_ic",
+    "facility_class": "konut",
+    "earthing_system": "TT",
+    "status": "template_unannotated",
+    "notes": "Fotoğraf türü ve K2 alanları insan doğrulaması bekliyor.",
+    "annotation_required": true,
+    "expected_k2": {
+      "main_breaker": null,
+      "rcd_present": null,
+      "rcd_rating_ma": null,
+      "rcd_type": null,
+      "mcb_ratings": null,
+      "grounding_bar_visible": null,
+      "cabling_condition": null,
+      "burn_or_heat_marks": null
+    }
+  },
+  {
+    "id": "pano-02",
+    "filename": "2.jpg",
+    "photo_type": "pano_ic",
+    "facility_class": "konut",
+    "earthing_system": "TT",
+    "status": "template_unannotated",
+    "notes": "Fotoğraf türü ve K2 alanları insan doğrulaması bekliyor.",
+    "annotation_required": true,
+    "expected_k2": {
+      "main_breaker": null,
+      "rcd_present": null,
+      "rcd_rating_ma": null,
+      "rcd_type": null,
+      "mcb_ratings": null,
+      "grounding_bar_visible": null,
+      "cabling_condition": null,
+      "burn_or_heat_marks": null
+    }
+  },
+  {
+    "id": "pano-03",
+    "filename": "3.jpg",
+    "photo_type": "pano_ic",
+    "facility_class": "konut",
+    "earthing_system": "TT",
+    "status": "template_unannotated",
+    "notes": "Fotoğraf türü ve K2 alanları insan doğrulaması bekliyor.",
+    "annotation_required": true,
+    "expected_k2": {
+      "main_breaker": null,
+      "rcd_present": null,
+      "rcd_rating_ma": null,
+      "rcd_type": null,
+      "mcb_ratings": null,
+      "grounding_bar_visible": null,
+      "cabling_condition": null,
+      "burn_or_heat_marks": null
+    }
+  },
+  {
+    "id": "pano-04",
+    "filename": "4.jpg",
+    "photo_type": "pano_ic",
+    "facility_class": "konut",
+    "earthing_system": "TT",
+    "status": "template_unannotated",
+    "notes": "Fotoğraf türü ve K2 alanları insan doğrulaması bekliyor.",
+    "annotation_required": true,
+    "expected_k2": {
+      "main_breaker": null,
+      "rcd_present": null,
+      "rcd_rating_ma": null,
+      "rcd_type": null,
+      "mcb_ratings": null,
+      "grounding_bar_visible": null,
+      "cabling_condition": null,
+      "burn_or_heat_marks": null
+    }
+  },
+  {
+    "id": "pano-05",
+    "filename": "5.png",
+    "photo_type": "pano_ic",
+    "facility_class": "konut",
+    "earthing_system": "TT",
+    "status": "template_unannotated",
+    "notes": "Fotoğraf türü ve K2 alanları insan doğrulaması bekliyor.",
+    "annotation_required": true,
+    "expected_k2": {
+      "main_breaker": null,
+      "rcd_present": null,
+      "rcd_rating_ma": null,
+      "rcd_type": null,
+      "mcb_ratings": null,
+      "grounding_bar_visible": null,
+      "cabling_condition": null,
+      "burn_or_heat_marks": null
+    }
+  },
+  {
+    "id": "pano-06",
+    "filename": "electrical-panel-with-fuses-contactors-closeup.jpg",
+    "photo_type": "sigorta_yakin",
+    "facility_class": "konut",
+    "earthing_system": "TT",
+    "status": "template_unannotated",
+    "notes": "Fotoğraf türü ve K2 alanları insan doğrulaması bekliyor.",
+    "annotation_required": true,
+    "expected_k2": {
+      "main_breaker": null,
+      "rcd_present": null,
+      "rcd_rating_ma": null,
+      "rcd_type": null,
+      "mcb_ratings": null,
+      "grounding_bar_visible": null,
+      "cabling_condition": null,
+      "burn_or_heat_marks": null
+    }
+  },
+  {
+    "id": "pano-07",
+    "filename": "electrical-panel-with-fuses-contactors-closeup (1).jpg",
+    "photo_type": "sigorta_yakin",
+    "facility_class": "konut",
+    "earthing_system": "TT",
+    "status": "template_unannotated",
+    "notes": "Fotoğraf türü ve K2 alanları insan doğrulaması bekliyor.",
+    "annotation_required": true,
+    "expected_k2": {
+      "main_breaker": null,
+      "rcd_present": null,
+      "rcd_rating_ma": null,
+      "rcd_type": null,
+      "mcb_ratings": null,
+      "grounding_bar_visible": null,
+      "cabling_condition": null,
+      "burn_or_heat_marks": null
+    }
+  },
+  {
+    "id": "pano-08",
+    "filename": "Kurulmuş.jpeg",
+    "photo_type": "pano_ic",
+    "facility_class": "konut",
+    "earthing_system": "TT",
+    "status": "template_unannotated",
+    "notes": "Fotoğraf türü ve K2 alanları insan doğrulaması bekliyor.",
+    "annotation_required": true,
+    "expected_k2": {
+      "main_breaker": null,
+      "rcd_present": null,
+      "rcd_rating_ma": null,
+      "rcd_type": null,
+      "mcb_ratings": null,
+      "grounding_bar_visible": null,
+      "cabling_condition": null,
+      "burn_or_heat_marks": null
+    }
+  },
+  {
+    "id": "pano-09",
+    "filename": "Professional Electrical Control Panel Design.jpeg",
+    "photo_type": "pano_ic",
+    "facility_class": "konut",
+    "earthing_system": "TT",
+    "status": "template_unannotated",
+    "notes": "Fotoğraf türü ve K2 alanları insan doğrulaması bekliyor.",
+    "annotation_required": true,
+    "expected_k2": {
+      "main_breaker": null,
+      "rcd_present": null,
+      "rcd_rating_ma": null,
+      "rcd_type": null,
+      "mcb_ratings": null,
+      "grounding_bar_visible": null,
+      "cabling_condition": null,
+      "burn_or_heat_marks": null
+    }
+  }
+]
