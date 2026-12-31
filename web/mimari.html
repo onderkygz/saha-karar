@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#121818">
-  <meta name="description" content="Veltor Göz ve Hakem Mimarisi: K1 cihaz ölçümleri ile K2 görsel bulgularının ayrımı ve 5 adımlı saha akışı.">
+  <meta name="description" content="Veltor Göz ve Hakem Mimarisi: K1 cihaz ölçümleri ile K2 görsel bulgularının ayrımı, 3B pano tarama kesiti ve 5 adımlı saha akışı.">
   <title>Veltor · Göz ve Hakem Mimarisi</title>
+  <link rel="icon" href="/assets/veltor-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="landing.css">
 </head>
 <body>
@@ -13,12 +14,9 @@
   <header class="v-header">
     <div class="container v-header-inner">
       <a href="/index.html" class="v-brand" aria-label="Veltor ana sayfa">
-        <img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="34" height="34">
+        <img class="v-brand-mark" src="/assets/veltor-logo.svg" alt="Veltor orijinal logosu" width="38" height="38">
         <span><span class="v-brand-name">Veltor</span><span class="v-brand-sub">Eye &amp; Referee</span></span>
       </a>
-      <button id="veltorMenuToggle" class="v-menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
       <nav class="v-nav" aria-label="Ana navigasyon">
         <a href="/mimari.html" class="v-nav-link" aria-current="page">Mimari</a>
         <a href="/roller.html" class="v-nav-link">Roller</a>
@@ -29,50 +27,44 @@
         <a href="/login.html" class="v-nav-link">Giriş</a>
         <a href="/register.html" class="v-btn v-btn-primary v-btn-sm">Beta Başlat</a>
       </div>
+      <button id="veltorMenuToggle" class="v-menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="veltorDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </header>
 
+  <div id="veltorDrawerBackdrop" class="v-drawer-backdrop"></div>
+  <aside id="veltorDrawer" class="v-drawer" aria-label="Mobil navigasyon" aria-hidden="true">
+    <div class="v-drawer-head">
+      <a href="/index.html" class="v-brand"><img class="v-brand-mark" src="/assets/veltor-logo.svg" alt="Veltor" width="34" height="34"><span class="v-brand-name">Veltor</span></a>
+      <button id="veltorDrawerClose" class="v-drawer-close" type="button" aria-label="Menüyü kapat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="v-drawer-nav" aria-label="Mobil bağlantılar">
+      <a href="/mimari.html" aria-current="page">Mimari</a>
+      <a href="/roller.html">Roller</a>
+      <a href="/guvenlik-mevzuat.html">Güvenlik ve Mevzuat</a>
+      <a href="/pricing.html">Paketler</a>
+    </nav>
+    <div class="v-drawer-actions">
+      <a href="/register.html" class="v-btn v-btn-primary">30 Günlük Beta'ya Katıl</a>
+      <a href="/login.html" class="v-btn v-btn-outline">Giriş Yap</a>
+    </div>
+  </aside>
+
   <main id="main-content">
     <section class="v-page-hero">
-      <div class="container">
-        <span class="v-eyebrow"><span class="v-dot" aria-hidden="true"></span>Mimari</span>
-        <h1>Göz görür. Hakem karar verir.</h1>
-        <p>Görsel algılama ile karar mantığı aynı modele emanet edilmez. Veltor, olasılıksal çıkarımı deterministik Python kurallarıyla sınırlar.</p>
-      </div>
-    </section>
-
-    <section class="v-section">
-      <div class="container">
-        <div class="v-section-head">
-          <h2>5 adımlı saha inceleme akışı</h2>
-          <p>Konum kilidinden nihai rapora kadar her adım doğrulanabilir bir kayıt bırakır.</p>
+      <div class="container v-page-hero-grid">
+        <div>
+          <span class="v-eyebrow"><span class="v-dot" aria-hidden="true"></span>Mimari</span>
+          <h1>Göz görür. Hakem karar verir.</h1>
+          <p>Görsel algılama ile karar mantığı aynı modele emanet edilmez. Veltor, olasılıksal çıkarımı deterministik Python kurallarıyla ve 100 m Haversine konum kilidiyle sınırlar.</p>
         </div>
-        <div class="v-steps">
-          <article class="v-step">
-            <div class="v-step-num">ADIM 01</div>
-            <h3>Bağlam Açılışı</h3>
-            <p>Adres, tesis sınıfı (<span class="mono">konut / ticari / endüstriyel</span>) ve şebeke topolojisi (<span class="mono">TT / TN / IT</span>) tanımlanır.</p>
-          </article>
-          <article class="v-step">
-            <div class="v-step-num">ADIM 02</div>
-            <h3>Konum Kilidi</h3>
-            <p>GPS ile beyan adresi 100 m Haversine yarıçapında doğrulanır ve 30 dk HMAC check-in bileti üretilir.</p>
-          </article>
-          <article class="v-step">
-            <div class="v-step-num">ADIM 03</div>
-            <h3>K2 Görsel Tarama</h3>
-            <p>Yalnızca fotoğrafta görülebilen pano alanları çıkarılır; görünmeyen her alan <span class="mono">unreadable</span> kalır.</p>
-          </article>
-          <article class="v-step">
-            <div class="v-step-num">ADIM 04</div>
-            <h3>K1 Ölçüm Girişi</h3>
-            <p>Kalibrasyonlu cihaz değerleri (topraklama Ohm, <span class="mono">Zs</span>, Meger MΩ, RCD açma, <span class="mono">IMD</span>) eklenir.</p>
-          </article>
-          <article class="v-step">
-            <div class="v-step-num">ADIM 05</div>
-            <h3>Deterministik Rapor</h3>
-            <p>0-100 sabit puan, <span class="mono">KARAR-1..6</span> ve role göre L2 özet veya L3 ön mütalaa şablonu oluşturulur.</p>
-          </article>
+        <div class="v-stage">
+          <div class="v-stage-glow" aria-hidden="true"></div>
+          <img class="v-stage-media" src="/assets/images/hero-panel-3d.jpg" alt="İzometrik elektrik panosu 3B CAD kesiti" width="1100" height="825">
+          <div class="v-scan-beam" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -80,8 +72,9 @@
     <section class="v-section">
       <div class="container">
         <div class="v-section-head">
-          <h2>Kanıt sınıfları ve sınırlar</h2>
-          <p>Her veri kaynağı güven derecesine göre ayrı saklanır; birbirinin yerine geçemez.</p>
+          <span class="v-section-kicker">Kanıt Sınıfları</span>
+          <h2>Her veri kaynağı ayrı sınıfta tutulur.</h2>
+          <p>Sözlü beyanlar asla ölçüm yerine geçemez; okunamayan alanlar tahmin edilmez.</p>
         </div>
         <div class="v-table-wrap">
           <table class="v-table">
@@ -104,7 +97,7 @@
                 <td><span class="mono">K2</span></td>
                 <td>Doğrulanmış saha fotoğrafı</td>
                 <td>Ana kesici etiketi, RCD tipi/mA, sigorta dizilimi, yanık/termal iz</td>
-                <td>SHA-256 özetli görsel bulgu olarak kaydedilir; okunamayan alan tahmin edilmez.</td>
+                <td>SHA-256 özetli görsel bulgu olarak kaydedilir; okunamayan alan <span class="mono">unreadable</span> kalır.</td>
               </tr>
               <tr>
                 <td><span class="mono">K4</span></td>
@@ -119,16 +112,23 @@
     </section>
 
     <section class="v-section">
-      <div class="container">
-        <div class="v-grid-2">
+      <div class="container v-arch-grid">
+        <div class="v-grid-2" style="grid-template-columns:1fr;">
           <article class="v-card">
-            <h3>İnsan Onaylı Düzeltme (HITL)</h3>
+            <span class="v-code-badge">HITL DENETİM İZİ</span>
+            <h3>İnsan Onaylı Düzeltme</h3>
             <p>AI önerileri otomatik olarak kesinleşmez. Yetkili kullanıcı her bulguyu <strong>Onayla</strong>, <strong>Düzelt</strong> veya <strong>Reddet</strong> adımıyla işaretler; eski ve yeni değerler <span class="mono">audit_log</span> tablosunda saklanır.</p>
           </article>
           <article class="v-card v-card-slate">
-            <h3>Çevrimdışı Öncelikli Android Saha Paneli</h3>
+            <span class="v-code-badge">OFFLINE-FIRST</span>
+            <h3>Çevrimdışı Android Saha Kuyruğu</h3>
             <p>Bodrum katlarda veya şebeke dışı pano odalarında yerel SQLite kuyruğu ölçümleri ve fotoğrafları tutar; bağlantı geldiğinde <span class="mono">SyncWorker</span> otomatik senkronize eder.</p>
           </article>
+        </div>
+        <div class="v-dome-stage">
+          <div class="v-stage-glow" aria-hidden="true"></div>
+          <img class="v-stage-media" src="/assets/images/geofence-dome-3d.jpg" alt="100 m geofence kubbesi 3B modeli" width="1100" height="825" loading="lazy">
+          <div class="v-pulse-ring" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -140,7 +140,7 @@
             <h2>Mimarinin çalışan halini canlı panelde gör.</h2>
             <p>Ücretsiz 30 günlük beta hesabı açarak ilk konum kilitli oturumunu başlat.</p>
           </div>
-          <div class="v-hero-cta">
+          <div class="v-hero-cta" style="margin:0;">
             <a href="/register.html" class="v-btn v-btn-primary v-btn-lg">Ücretsiz Başla</a>
             <a href="/login.html" class="v-btn v-btn-outline v-btn-lg">Panele Gir</a>
           </div>
@@ -153,7 +153,7 @@
     <div class="container">
       <div class="v-footer-grid">
         <div>
-          <a href="/index.html" class="v-brand"><img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="32" height="32"><span class="v-brand-name">Veltor</span></a>
+          <a href="/index.html" class="v-brand"><img class="v-brand-mark" src="/assets/veltor-logo.svg" alt="Veltor logosu" width="34" height="34"><span class="v-brand-name">Veltor</span></a>
           <p style="margin-top:0.75rem; font-size:0.9rem;">Göz görür. Hakem karar verir.</p>
         </div>
         <div>

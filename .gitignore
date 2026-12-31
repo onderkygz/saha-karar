@@ -24,6 +24,10 @@ keystore.properties
 *.png
 *.jpg
 *.jpeg
+!web/assets/*.png
+!web/assets/images/*.jpg
+!web/assets/images/*.png
+!web/icons/*.png
 
 # macOS
 .DS_Store

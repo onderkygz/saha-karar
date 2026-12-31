@@ -1,10 +1,10 @@
 /**
- * Veltor Service Worker (F2 + Faz D)
+ * Veltor Service Worker (F2 + Faz D2)
  * PWA çevrimdışı destek, önbellek yönetimi.
  */
 
-const CACHE_NAME = 'veltor-v2';
-const RUNTIME_CACHE = 'veltor-runtime-v2';
+const CACHE_NAME = 'veltor-v4';
+const RUNTIME_CACHE = 'veltor-runtime-v4';
 
 // Önbelleğe alınacak statik dosyalar
 const STATIC_ASSETS = [
@@ -20,6 +20,12 @@ const STATIC_ASSETS = [
   '/landing.css',
   '/styles.css',
   '/assets/veltor-logo.svg',
+  '/assets/veltor-logo-512.png',
+  '/assets/images/hero-panel-3d.jpg',
+  '/assets/images/geofence-dome-3d.jpg',
+  '/assets/images/saha-mobile-scan.jpg',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
   '/js/landing-sim.js',
   '/js/api.js',
   '/js/auth.js',
@@ -82,7 +88,30 @@ async function handleFetch(request) {
       }
       return networkResponse;
     } catch (error) {
+      const isMutableDoc =
+    request.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js');
+
+  if (isMutableDoc) {
+    try {
+      const networkResponse = await fetch(request);
+      if (networkResponse.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(request, networkResponse.clone());
+      }
+      return networkResponse;
+    } catch (error) {
       const cachedResponse = await caches.match(request);
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+      return new Response('Çevrimdışı', { status: 503 });
+    }
+  }
+
+  const cachedResponse = await caches.match(request);
       if (cachedResponse) {
         return cachedResponse;
       }
@@ -90,6 +119,29 @@ async function handleFetch(request) {
         JSON.stringify({ error: 'Çevrimdışı. Lütfen bağlantınızı kontrol edin.' }),
         { status: 503, headers: { 'Content-Type': 'application/json' } }
       );
+    }
+  }
+
+  const isMutableDoc =
+    request.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js');
+
+  if (isMutableDoc) {
+    try {
+      const networkResponse = await fetch(request);
+      if (networkResponse.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        cache.put(request, networkResponse.clone());
+      }
+      return networkResponse;
+    } catch (error) {
+      const cachedResponse = await caches.match(request);
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+      return new Response('Çevrimdışı', { status: 503 });
     }
   }
 

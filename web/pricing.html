@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#121818">
-  <meta name="description" content="Veltor paketleri: 30 günlük kontrollü beta, 7 günlük alıcı deneme hesabı ve belge onaylı profesyonel roller.">
+  <meta name="description" content="Veltor paketleri: 30 günlük ücretsiz kontrollü beta, 7 günlük alıcı deneme hesabı ve belge onaylı profesyonel roller.">
   <title>Veltor · Paketler</title>
+  <link rel="icon" href="/assets/veltor-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="landing.css">
 </head>
 <body>
@@ -13,12 +14,9 @@
   <header class="v-header">
     <div class="container v-header-inner">
       <a href="/index.html" class="v-brand" aria-label="Veltor ana sayfa">
-        <img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="34" height="34">
+        <img class="v-brand-mark" src="/assets/veltor-logo.svg" alt="Veltor orijinal logosu" width="38" height="38">
         <span><span class="v-brand-name">Veltor</span><span class="v-brand-sub">Eye &amp; Referee</span></span>
       </a>
-      <button id="veltorMenuToggle" class="v-menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
       <nav class="v-nav" aria-label="Ana navigasyon">
         <a href="/mimari.html" class="v-nav-link">Mimari</a>
         <a href="/roller.html" class="v-nav-link">Roller</a>
@@ -29,19 +27,42 @@
         <a href="/login.html" class="v-nav-link">Giriş</a>
         <a href="/register.html" class="v-btn v-btn-primary v-btn-sm">Beta Başlat</a>
       </div>
+      <button id="veltorMenuToggle" class="v-menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="veltorDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </header>
+
+  <div id="veltorDrawerBackdrop" class="v-drawer-backdrop"></div>
+  <aside id="veltorDrawer" class="v-drawer" aria-label="Mobil navigasyon" aria-hidden="true">
+    <div class="v-drawer-head">
+      <a href="/index.html" class="v-brand"><img class="v-brand-mark" src="/assets/veltor-logo.svg" alt="Veltor" width="34" height="34"><span class="v-brand-name">Veltor</span></a>
+      <button id="veltorDrawerClose" class="v-drawer-close" type="button" aria-label="Menüyü kapat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="v-drawer-nav" aria-label="Mobil bağlantılar">
+      <a href="/mimari.html">Mimari</a>
+      <a href="/roller.html">Roller</a>
+      <a href="/guvenlik-mevzuat.html">Güvenlik ve Mevzuat</a>
+      <a href="/pricing.html" aria-current="page">Paketler</a>
+    </nav>
+    <div class="v-drawer-actions">
+      <a href="/register.html" class="v-btn v-btn-primary">30 Günlük Beta'ya Katıl</a>
+      <a href="/login.html" class="v-btn v-btn-outline">Giriş Yap</a>
+    </div>
+  </aside>
 
   <main id="main-content">
     <section class="v-page-hero">
       <div class="container">
         <span class="v-eyebrow"><span class="v-dot" aria-hidden="true"></span>Paketler · Beta Aktif</span>
         <h1>Ücretsiz beta ile başla. İhtiyacına göre ölçeklen.</h1>
-        <p>Kredi kartı gerektirmeyen deneme ve kontrollü beta süreciyle sahadaki ilk incelemeni oluştur. Ödeme altyapısı şu an sandbox test modundadır.</p>
+        <p>Kredi kartı gerektirmeyen 30 günlük kontrollü beta ile sahadaki ilk incelemeni oluştur. Ticari paket ücretleri canlı POS entegrasyonuyla birlikte duyurulacaktır.</p>
       </div>
     </section>
 
-    <section class="v-section">
+    <section class="v-section" style="padding-top:2rem;">
       <div class="container">
         <div id="pricingCards" class="pricing-grid">
           <!-- Paketler billing.js ile yüklenir -->
@@ -57,7 +78,7 @@
         <div class="v-faq">
           <details>
             <summary>30 günlük kontrollü beta ve 7 günlük deneme hesabı nasıl çalışır?</summary>
-            <p>Aktif beta döneminde kayıt olan ilk kontenjan kullanıcıları 30 günlük <span class="mono">beta_30g</span> planıyla (kotalı oturum) ücretsiz başlar. Beta kapalıyken 7 günlük Alıcı deneme hesabı tanımlanır. Kredi kartı gerekmez.</p>
+            <p>Aktif beta döneminde kayıt olan kullanıcılar 30 günlük <span class="mono">beta_30g</span> planıyla (kotalı oturum) ücretsiz başlar. Beta kapalıyken 7 günlük Alıcı deneme hesabı tanımlanır. Kredi kartı gerekmez.</p>
           </details>
           <details>
             <summary>Mesleki belge neden zorunlu?</summary>
@@ -69,7 +90,7 @@
           </details>
           <details>
             <summary>Ödeme nasıl yapılır?</summary>
-            <p>Ödeme akışı şu an sandbox test modundadır; canlı POS entegrasyonu üretim aşamasında devreye alınacaktır.</p>
+            <p>Ödeme akışı şu an sandbox test modundadır; ticari fiyatlar ve canlı POS entegrasyonu üretim aşamasında devreye alınacaktır.</p>
           </details>
         </div>
       </div>
@@ -80,7 +101,7 @@
     <div class="container">
       <div class="v-footer-grid">
         <div>
-          <a href="/index.html" class="v-brand"><img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="32" height="32"><span class="v-brand-name">Veltor</span></a>
+          <a href="/index.html" class="v-brand"><img class="v-brand-mark" src="/assets/veltor-logo.svg" alt="Veltor logosu" width="34" height="34"><span class="v-brand-name">Veltor</span></a>
           <p style="margin-top:0.75rem; font-size:0.9rem;">Göz görür. Hakem karar verir.</p>
         </div>
         <div>

@@ -1,8 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Veltor">
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#121818" stroke="#475A3A" stroke-width="2"/>
-  <path d="M15 16L32 50L49 16H40.5L32 34L23.5 16H15Z" fill="#E2F093"/>
-  <path d="M27.5 15L35 15L31.5 23H36.5L29 33L31 25H26L27.5 15Z" fill="#121818"/>
-  <circle cx="32" cy="50" r="3" fill="#29547D"/>
-  <line x1="18" y1="50" x2="26" y2="50" stroke="#767F48" stroke-width="2" stroke-linecap="round"/>
-  <line x1="38" y1="50" x2="46" y2="50" stroke="#767F48" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Clean high-contrast badge background (readable on both light and dark UI themes) -->
+  <rect x="16" y="16" width="480" height="480" rx="72" fill="#DDFE52"/>
+
+  <!-- 1. BOTTOM L-SHAPED SQUARE (GONYE) WITH RULER TICK MARKS -->
+  <g id="square-ruler">
+    <polygon points="256,452 76,272 110,238 256,384 402,238 436,272" fill="#161D21"/>
+    <g stroke="#DDFE52" stroke-width="3.5" stroke-linecap="round">
+      <!-- Left arm tick marks -->
+      <line x1="108" y1="264" x2="120" y2="252"/>
+      <line x1="122" y1="278" x2="130" y2="270"/>
+      <line x1="136" y1="292" x2="148" y2="280"/>
+      <line x1="150" y1="306" x2="158" y2="298"/>
+      <line x1="164" y1="320" x2="176" y2="308"/>
+      <line x1="178" y1="334" x2="186" y2="326"/>
+      <line x1="192" y1="348" x2="204" y2="336"/>
+      <line x1="206" y1="362" x2="214" y2="354"/>
+      <line x1="220" y1="376" x2="232" y2="364"/>
+      <line x1="234" y1="390" x2="242" y2="382"/>
+      <!-- Right arm tick marks -->
+      <line x1="404" y1="264" x2="392" y2="252"/>
+      <line x1="390" y1="278" x2="382" y2="270"/>
+      <line x1="376" y1="292" x2="364" y2="280"/>
+      <line x1="362" y1="306" x2="354" y2="298"/>
+      <line x1="348" y1="320" x2="336" y2="308"/>
+      <line x1="334" y1="334" x2="326" y2="326"/>
+      <line x1="320" y1="348" x2="308" y2="336"/>
+      <line x1="306" y1="362" x2="298" y2="354"/>
+      <line x1="292" y1="376" x2="280" y2="364"/>
+      <line x1="278" y1="390" x2="270" y2="382"/>
+    </g>
+  </g>
+
+  <!-- 2. COMPASSES (PERGEL) WITH WHITE CROSSING HALO -->
+  <g id="compasses">
+    <!-- Left compass leg (slightly wider opening for clean eye breathing room) -->
+    <polygon points="244,100 260,108 180,264 106,406 146,254" fill="#161D21" stroke="#DDFE52" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Right compass leg -->
+    <polygon points="268,100 252,108 332,264 406,406 366,254" fill="#161D21" stroke="#DDFE52" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Crisp inner highlight lines on compass legs -->
+    <line x1="244" y1="124" x2="167" y2="262" stroke="#DDFE52" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="268" y1="124" x2="345" y2="262" stroke="#DDFE52" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Top circular hinge -->
+    <circle cx="256" cy="88" r="34" fill="#161D21" stroke="#DDFE52" stroke-width="5"/>
+    <circle cx="256" cy="88" r="22" fill="#DDFE52"/>
+    <circle cx="256" cy="88" r="15" fill="#161D21"/>
+  </g>
+
+  <!-- 3. CENTERED STYLIZED EYE (CLEAN BREATHING ROOM INSIDE DIAMOND) -->
+  <g id="center-eye">
+    <!-- Radiating rays cleanly contained inside the diamond opening -->
+    <g stroke="#161D21" stroke-width="4" stroke-linecap="round">
+      <!-- Top rays -->
+      <line x1="256" y1="210" x2="256" y2="188"/>
+      <line x1="234" y1="215" x2="226" y2="198"/>
+      <line x1="278" y1="215" x2="286" y2="198"/>
+      <!-- Bottom rays -->
+      <line x1="256" y1="314" x2="256" y2="338"/>
+      <line x1="234" y1="309" x2="225" y2="328"/>
+      <line x1="278" y1="309" x2="287" y2="328"/>
+      <line x1="213" y1="298" x2="201" y2="313"/>
+      <line x1="299" y1="298" x2="311" y2="313"/>
+    </g>
+
+    <!-- Outer white eye contour with bold black border -->
+    <path d="M 190 262 Q 256 212 322 262 Q 256 312 190 262 Z" fill="#DDFE52" stroke="#161D21" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Inner dark sclera shadow -->
+    <path d="M 202 262 Q 256 226 310 262 Q 256 298 202 262 Z" fill="#161D21"/>
+    <!-- Crisp white iris ring -->
+    <circle cx="256" cy="262" r="31" fill="#DDFE52"/>
+    <!-- Dark retina/pupil disc -->
+    <circle cx="256" cy="262" r="23" fill="#161D21"/>
+
+    <!-- 4. EXACT LIGHTNING BOLT FROM PLUGIN LOGO (#FACC15) INSIDE THE RETINA -->
+    <path d="M68 40 L49 67 H62 L58 88 L79 59 H65 Z"
+          fill="#DDFE52"
+          transform="translate(256, 262) scale(0.86) translate(-64, -64)"/>
+  </g>
 </svg>

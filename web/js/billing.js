@@ -1,6 +1,7 @@
 /**
- * Abonelik ve Ödeme Modülü (F2)
+ * Abonelik ve Ödeme Modülü (F2 + Veltor Design Master)
  * Paket karşılaştırma, deneme sayacı, hesap yükseltme.
+ * Ham fiyat yer tutucuları kaldırıldı; doğrulanmış beta/sandbox bilgileri gösterilir.
  */
 
 import { api, tokenManager } from './api.js';
@@ -12,62 +13,85 @@ export function initPricingPage() {
   const container = document.getElementById('pricingCards');
   if (!container) return;
 
-  // Paketleri yükle (API'den veya statik)
   const plans = [
     {
-      id: 'alici_deneme',
-      name: 'Alıcı Deneme',
+      id: 'beta_30g',
+      badge: 'AKTİF BETA',
+      name: 'Kontrollü Beta',
       price: 'Ücretsiz',
-      duration: '7 gün',
-      features: ['L2 rapor', 'Kotalı oturum', 'Temel destek'],
-      cta: 'Ücretsiz Başla',
-      highlighted: false
+      duration: '30 gün · Kredi kartı gerekmez',
+      features: [
+        'L2 rapor ve kural motoru erişimi',
+        '100 m konum kilitli denetim oturumu',
+        'KARAR-5 acil bildirim (sınırsız)',
+        'KVKK rızalı anonim eğitim desteği'
+      ],
+      cta: 'Beta Başlat',
+      highlighted: true
     },
     {
       id: 'alici_bireysel',
+      badge: 'DENEME + BİREYSEL',
       name: 'Alıcı (Bireysel)',
-      price: '₺---',
-      duration: 'Aylık',
-      features: ['L2 rapor', 'Artırılmış kota', 'Öncelikli destek'],
-      cta: 'Satın Al',
+      price: 'Yakında',
+      duration: '7 gün ücretsiz deneme',
+      features: [
+        'L2 anlaşılır karar özeti',
+        'Kotalı saha oturumları',
+        'Sözlü beyan (K4) ayrıştırması',
+        'Ücretlendirme üretimde açıklanır'
+      ],
+      cta: 'Deneme Hesabı Aç',
       highlighted: false
     },
     {
       id: 'emlakci',
+      badge: 'BELGE ZORUNLU',
       name: 'Emlakçı',
-      price: '₺---',
-      duration: 'Aylık',
-      features: ['Çoklu portföy', 'L2/L3 rapor', 'Müşteri paylaşımı', 'Belge zorunlu'],
-      cta: 'Satın Al',
-      highlighted: true
+      price: 'Yakında',
+      duration: 'Sandbox modunda',
+      features: [
+        'Çoklu portföy oturum yönetimi',
+        'L2 / L3 özet paylaşımı',
+        'Mesleki belge ibrazı ve onay',
+        'Konum doğrulamalı kanıt arşivi'
+      ],
+      cta: 'Ön Kayıt Ol',
+      highlighted: false
     },
     {
       id: 'eksper',
-      name: 'Eksper',
-      price: '₺---',
-      duration: 'Aylık',
-      features: ['L3 Bilirkişi Ön Raporu', 'Eksper onay kuyruğu', 'K1 ölçüm imzası', 'Belge zorunlu'],
-      cta: 'Satın Al',
+      badge: 'BELGE ZORUNLU',
+      name: 'Yetkili Eksper',
+      price: 'Yakında',
+      duration: 'L3 + HITL',
+      features: [
+        '7 bölümlü L3 Bilirkişi Ön Raporu',
+        'HITL inceleme kuyruğu (audit_log)',
+        'K1 cihaz ölçüm eşik doğrulaması',
+        'Çevrimdışı Android saha kuyruğu'
+      ],
+      cta: 'Ön Kayıt Ol',
       highlighted: false
     }
   ];
 
-  container.innerHTML = plans.map(plan => `
+  container.innerHTML = plans.map((plan) => `
     <div class="pricing-card ${plan.highlighted ? 'highlighted' : ''}" data-plan="${plan.id}">
+      <span class="pricing-badge">${plan.badge}</span>
       <h3>${plan.name}</h3>
       <div class="price">${plan.price}</div>
       <div class="duration">${plan.duration}</div>
       <ul class="features">
-        ${plan.features.map(f => `<li>${f}</li>`).join('')}
+        ${plan.features.map((f) => `<li>${f}</li>`).join('')}
       </ul>
-      <button class="btn-cta" data-plan="${plan.id}">${plan.cta}</button>
+      <button class="btn-cta" type="button" data-plan="${plan.id}">${plan.cta}</button>
     </div>
   `).join('');
 
-  // CTA buton olayları
-  container.querySelectorAll('.btn-cta').forEach(btn => {
+  container.querySelectorAll('.btn-cta').forEach((btn) => {
     btn.addEventListener('click', (e) => {
-      const planId = e.target.dataset.plan;
+      const planId = e.currentTarget.dataset.plan;
       handlePlanSelection(planId);
     });
   });
@@ -78,16 +102,14 @@ export function initPricingPage() {
  */
 function handlePlanSelection(planId) {
   if (!tokenManager.isAuthenticated()) {
-    // Kayıt sayfasına yönlendir
-    window.location.href = `/register.html?plan=${planId}`;
+    window.location.href = `/register.html?plan=${encodeURIComponent(planId)}`;
     return;
   }
 
-  // Ödeme sayfasına yönlendir (sandbox)
-  if (planId === 'alici_deneme') {
-    window.location.href = `/register.html?plan=${planId}`;
+  if (planId === 'beta_30g' || planId === 'alici_bireysel' || planId === 'alici_deneme') {
+    window.location.href = `/dashboard.html`;
   } else {
-    window.location.href = `/checkout.html?plan=${planId}`;
+    window.location.href = `/documents.html?upgrade=${encodeURIComponent(planId)}`;
   }
 }
 
@@ -98,10 +120,10 @@ export function initTrialCounter() {
   const counter = document.getElementById('trialCounter');
   if (!counter) return;
 
-  // Kullanıcı abonelik bilgisini gerçek API'den al (api.me())
   api.me()
-    .then(user => {
-      if (user.subscription_status === 'trial' && user.trial_ends_at) {
+    .then((res) => {
+      const user = res && res.data ? res.data : res;
+      if (user && user.subscription_status === 'trial' && user.trial_ends_at) {
         const endDate = new Date(user.trial_ends_at);
         const now = new Date();
         const daysLeft = Math.ceil((endDate - now) / (1000 * 60 * 60 * 24));

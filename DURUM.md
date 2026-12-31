@@ -502,3 +502,19 @@ Nihai Web hedefi: **Akıllı Saha (02)** (karar.md'de açıkça yazılı). Neden
   - `node --check web/js/landing-sim.js`, `web/app.js`, `web/sw.js`, `manifest.json`, `test_report_session_reset.js`: **PASS (`ALL_WEB_CHECKS_OK`)**.
   - `browser` alt-ajanı (`http://localhost:8765`, `1440x900`, `768x1024`, `390x844`): **0 konsol hatası**, **0 yatay taşma** (5 sayfa x 3 viewport), `veltor-logo.svg` yüklendi, **0 emoji**, `pricing.html` **4 kart**, simülatör geçişleri (`KARAR-1` 92 -> `KARAR-4` 54 -> `KARAR-2` 62 -> `KARAR-5` 0 -> `TN/Zs` `KARAR-4` 54) doğrulandı; `mimari.html` `ADIM 01` satır sarma cilası (`konut / ticari / endüstriyel`) düzeltildi ve geçici HTTP sunucusu kapatıldı.
   - Gerçek ekran görüntüsü `final_step_21.png` (`390x844` mobil) `read_file` ile denetlendi.
+
+## 29. Faz D2: Design Master Yeniden İnşa, Orijinal Logo ve 3B Mühendislik Sahneleri (2026-12-31)
+
+- **Gerekçe:** İlk vitrin sürümünde orijinal `marka-ve-logo/logo.svg` yerine basit bir placeholder SVG kullanılmış, gerçek 3B/ürün görselleri üretilmemiş ve `pricing.html` içinde `₺---` yer tutucuları kalmıştı. Design Master İlke 01-16 + 12 maddelik Vision QA doğrultusunda eski kabuk yıkılıp yeniden inşa edildi.
+- **Orijinal Logo & İkonlar:** `marka-ve-logo/logo.svg` -> `web/assets/veltor-logo.svg` ve `marka-ve-logo/logo_512x512.png` -> `web/assets/veltor-logo-512.png` birebir kopyalandı; `sips` ile `web/icons/icon-192.png` ve `web/icons/icon-512.png` üretildi (`marka-ve-logo/` dokunulmadı).
+- **3B / Ürün Sahne Görselleri (`image-generator`):**
+  - `web/assets/images/hero-panel-3d.jpg` (125 KB): İzometrik elektrik panosu 3B CAD kesiti, `#E2F093` lazer düzlemi.
+  - `web/assets/images/geofence-dome-3d.jpg` (218 KB): 100 m Haversine geofence kubbesi 3B modeli.
+  - `web/assets/images/saha-mobile-scan.jpg` (132 KB): Akıllı telefon optik pano tarama sahnesi.
+- **Yeniden Yazılan Dosyalar:** `web/landing.css`, `web/js/landing-sim.js`, `web/js/billing.js` (`₺---` kaldırıldı; `Kontrollü Beta` + `Yakında` gerçek durumları), `web/index.html`, `web/mimari.html`, `web/roller.html`, `web/guvenlik-mevzuat.html`, `web/pricing.html`, `web/sw.js` (`veltor-v4`, HTML/CSS/JS network-first).
+- **Vision QA Düzeltmeleri (1440x900, 768x1024, 390x844):**
+  - Hero `#stageInspector` kutusu 3B pano görselinin altına alınarak `SHA-256` callout çakışması giderildi.
+  - `.v-stage-media` `mix-blend-mode: lighten` ile koyu arka plana uyumlandırıldı.
+  - Rol vitrini `#mockBadge` sekme değişimine dinamik bağlandı (`L3 · AUDIT` / `L2 · ÖZET` / `L2/L3 · PORTFÖY`).
+  - `web/sw.js` `veltor-v4` network-first güncellemesiyle eski önbellek kilitlenmesi giderildi.
+  - Sonuç: **0 konsol hatası**, **0 kırık görsel**, **0 px taşma** (tüm viewport'lar), **0 `₺---`**, **0 P0 / 0 P1** (`44x44` mobil `X` kapatma düğmeli çekmece dahil).

@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#121818">
   <meta name="description" content="Veltor kullanım rolleri: Konut alıcısı, emlakçı, yetkili eksper ve ticari/endüstriyel tesis ekipleri için aynı kanıt, doğru derinlik.">
   <title>Veltor · Kullanım Rolleri</title>
+  <link rel="icon" href="/assets/veltor-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="landing.css">
 </head>
 <body>
@@ -13,12 +14,9 @@
   <header class="v-header">
     <div class="container v-header-inner">
       <a href="/index.html" class="v-brand" aria-label="Veltor ana sayfa">
-        <img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="34" height="34">
+        <img class="v-brand-mark" src="/assets/veltor-logo.svg" alt="Veltor orijinal logosu" width="38" height="38">
         <span><span class="v-brand-name">Veltor</span><span class="v-brand-sub">Eye &amp; Referee</span></span>
       </a>
-      <button id="veltorMenuToggle" class="v-menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
       <nav class="v-nav" aria-label="Ana navigasyon">
         <a href="/mimari.html" class="v-nav-link">Mimari</a>
         <a href="/roller.html" class="v-nav-link" aria-current="page">Roller</a>
@@ -29,15 +27,44 @@
         <a href="/login.html" class="v-nav-link">Giriş</a>
         <a href="/register.html" class="v-btn v-btn-primary v-btn-sm">Beta Başlat</a>
       </div>
+      <button id="veltorMenuToggle" class="v-menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="veltorDrawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </header>
 
+  <div id="veltorDrawerBackdrop" class="v-drawer-backdrop"></div>
+  <aside id="veltorDrawer" class="v-drawer" aria-label="Mobil navigasyon" aria-hidden="true">
+    <div class="v-drawer-head">
+      <a href="/index.html" class="v-brand"><img class="v-brand-mark" src="/assets/veltor-logo.svg" alt="Veltor" width="34" height="34"><span class="v-brand-name">Veltor</span></a>
+      <button id="veltorDrawerClose" class="v-drawer-close" type="button" aria-label="Menüyü kapat">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <nav class="v-drawer-nav" aria-label="Mobil bağlantılar">
+      <a href="/mimari.html">Mimari</a>
+      <a href="/roller.html" aria-current="page">Roller</a>
+      <a href="/guvenlik-mevzuat.html">Güvenlik ve Mevzuat</a>
+      <a href="/pricing.html">Paketler</a>
+    </nav>
+    <div class="v-drawer-actions">
+      <a href="/register.html" class="v-btn v-btn-primary">30 Günlük Beta'ya Katıl</a>
+      <a href="/login.html" class="v-btn v-btn-outline">Giriş Yap</a>
+    </div>
+  </aside>
+
   <main id="main-content">
     <section class="v-page-hero">
-      <div class="container">
-        <span class="v-eyebrow"><span class="v-dot" aria-hidden="true"></span>Roller</span>
-        <h1>Her saha rolü için aynı kanıt, doğru derinlik.</h1>
-        <p>Veltor teknik kanıtı bozmaz; yalnızca anlatım derinliğini ve yetki kapılarını kullanıcının rolüne göre uyarlar.</p>
+      <div class="container v-page-hero-grid">
+        <div>
+          <span class="v-eyebrow"><span class="v-dot" aria-hidden="true"></span>Roller</span>
+          <h1>Her saha rolü için aynı kanıt, doğru derinlik.</h1>
+          <p>Veltor teknik kanıtı bozmaz; yalnızca anlatım derinliğini ve yetki kapılarını kullanıcının rolüne göre uyarlar.</p>
+        </div>
+        <div class="v-stage">
+          <div class="v-stage-glow" aria-hidden="true"></div>
+          <img class="v-stage-media" src="/assets/images/saha-mobile-scan.jpg" alt="Akıllı telefon ile elektrik panosu optik tarama sahnesi" width="1100" height="825">
+        </div>
       </div>
     </section>
 
@@ -51,7 +78,7 @@
             <ul class="v-list">
               <li>L2 Karar Özeti ve anlaşılır risk açıklaması</li>
               <li>Acil <span class="mono">KARAR-5</span> uyarısı ödeme duvarından muaftır</li>
-              <li>7 günlük ücretsiz deneme ve kontrollü beta desteği</li>
+              <li>30 günlük kontrollü beta ve 7 günlük deneme desteği</li>
             </ul>
           </article>
           <article class="v-card v-card-slate">
@@ -95,7 +122,7 @@
             <h2>Rolüne uygun paketi ve belge gereksinimlerini incele.</h2>
             <p>Bireysel beta hesabı ile hemen başlayabilir, mesleki belge yükleyerek profesyonel rollere yükselebilirsin.</p>
           </div>
-          <div class="v-hero-cta">
+          <div class="v-hero-cta" style="margin:0;">
             <a href="/pricing.html" class="v-btn v-btn-primary v-btn-lg">Paketleri Gör</a>
             <a href="/register.html" class="v-btn v-btn-outline v-btn-lg">Kayıt Ol</a>
           </div>
@@ -108,7 +135,7 @@
     <div class="container">
       <div class="v-footer-grid">
         <div>
-          <a href="/index.html" class="v-brand"><img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="32" height="32"><span class="v-brand-name">Veltor</span></a>
+          <a href="/index.html" class="v-brand"><img class="v-brand-mark" src="/assets/veltor-logo.svg" alt="Veltor logosu" width="34" height="34"><span class="v-brand-name">Veltor</span></a>
           <p style="margin-top:0.75rem; font-size:0.9rem;">Göz görür. Hakem karar verir.</p>
         </div>
         <div>
