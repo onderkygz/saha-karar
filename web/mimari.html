@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121818">
+  <meta name="description" content="Veltor Göz ve Hakem Mimarisi: K1 cihaz ölçümleri ile K2 görsel bulgularının ayrımı ve 5 adımlı saha akışı.">
+  <title>Veltor · Göz ve Hakem Mimarisi</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="v-header">
+    <div class="container v-header-inner">
+      <a href="/index.html" class="v-brand" aria-label="Veltor ana sayfa">
+        <img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="34" height="34">
+        <span><span class="v-brand-name">Veltor</span><span class="v-brand-sub">Eye &amp; Referee</span></span>
+      </a>
+      <button id="veltorMenuToggle" class="v-menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="v-nav" aria-label="Ana navigasyon">
+        <a href="/mimari.html" class="v-nav-link" aria-current="page">Mimari</a>
+        <a href="/roller.html" class="v-nav-link">Roller</a>
+        <a href="/guvenlik-mevzuat.html" class="v-nav-link">Güvenlik</a>
+        <a href="/pricing.html" class="v-nav-link">Paketler</a>
+      </nav>
+      <div class="v-header-actions">
+        <a href="/login.html" class="v-nav-link">Giriş</a>
+        <a href="/register.html" class="v-btn v-btn-primary v-btn-sm">Beta Başlat</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="v-page-hero">
+      <div class="container">
+        <span class="v-eyebrow"><span class="v-dot" aria-hidden="true"></span>Mimari</span>
+        <h1>Göz görür. Hakem karar verir.</h1>
+        <p>Görsel algılama ile karar mantığı aynı modele emanet edilmez. Veltor, olasılıksal çıkarımı deterministik Python kurallarıyla sınırlar.</p>
+      </div>
+    </section>
+
+    <section class="v-section">
+      <div class="container">
+        <div class="v-section-head">
+          <h2>5 adımlı saha inceleme akışı</h2>
+          <p>Konum kilidinden nihai rapora kadar her adım doğrulanabilir bir kayıt bırakır.</p>
+        </div>
+        <div class="v-steps">
+          <article class="v-step">
+            <div class="v-step-num">ADIM 01</div>
+            <h3>Bağlam Açılışı</h3>
+            <p>Adres, tesis sınıfı (<span class="mono">konut / ticari / endüstriyel</span>) ve şebeke topolojisi (<span class="mono">TT / TN / IT</span>) tanımlanır.</p>
+          </article>
+          <article class="v-step">
+            <div class="v-step-num">ADIM 02</div>
+            <h3>Konum Kilidi</h3>
+            <p>GPS ile beyan adresi 100 m Haversine yarıçapında doğrulanır ve 30 dk HMAC check-in bileti üretilir.</p>
+          </article>
+          <article class="v-step">
+            <div class="v-step-num">ADIM 03</div>
+            <h3>K2 Görsel Tarama</h3>
+            <p>Yalnızca fotoğrafta görülebilen pano alanları çıkarılır; görünmeyen her alan <span class="mono">unreadable</span> kalır.</p>
+          </article>
+          <article class="v-step">
+            <div class="v-step-num">ADIM 04</div>
+            <h3>K1 Ölçüm Girişi</h3>
+            <p>Kalibrasyonlu cihaz değerleri (topraklama Ohm, <span class="mono">Zs</span>, Meger MΩ, RCD açma, <span class="mono">IMD</span>) eklenir.</p>
+          </article>
+          <article class="v-step">
+            <div class="v-step-num">ADIM 05</div>
+            <h3>Deterministik Rapor</h3>
+            <p>0-100 sabit puan, <span class="mono">KARAR-1..6</span> ve role göre L2 özet veya L3 ön mütalaa şablonu oluşturulur.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="v-section">
+      <div class="container">
+        <div class="v-section-head">
+          <h2>Kanıt sınıfları ve sınırlar</h2>
+          <p>Her veri kaynağı güven derecesine göre ayrı saklanır; birbirinin yerine geçemez.</p>
+        </div>
+        <div class="v-table-wrap">
+          <table class="v-table">
+            <thead>
+              <tr>
+                <th>Kanıt Sınıfı</th>
+                <th>Kaynak</th>
+                <th>Örnek Veriler</th>
+                <th>Karar Etkisi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="mono">K1</span></td>
+                <td>Kalibrasyonlu ölçüm cihazı</td>
+                <td>Topraklama Ohm, Meger MΩ, <span class="mono">Zs</span>, RCD açma sonucu, <span class="mono">IMD</span></td>
+                <td><span class="mono">KARAR-1 (GÜVENLİ)</span> için zorunludur.</td>
+              </tr>
+              <tr>
+                <td><span class="mono">K2</span></td>
+                <td>Doğrulanmış saha fotoğrafı</td>
+                <td>Ana kesici etiketi, RCD tipi/mA, sigorta dizilimi, yanık/termal iz</td>
+                <td>SHA-256 özetli görsel bulgu olarak kaydedilir; okunamayan alan tahmin edilmez.</td>
+              </tr>
+              <tr>
+                <td><span class="mono">K4</span></td>
+                <td>Sözlü beyan (satıcı/emlakçı)</td>
+                <td>"Tesisat yeni yenilendi" benzeri ifadeler</td>
+                <td>Asla teknik kanıt sayılmaz; puanı ve kararı etkilemez.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="v-section">
+      <div class="container">
+        <div class="v-grid-2">
+          <article class="v-card">
+            <h3>İnsan Onaylı Düzeltme (HITL)</h3>
+            <p>AI önerileri otomatik olarak kesinleşmez. Yetkili kullanıcı her bulguyu <strong>Onayla</strong>, <strong>Düzelt</strong> veya <strong>Reddet</strong> adımıyla işaretler; eski ve yeni değerler <span class="mono">audit_log</span> tablosunda saklanır.</p>
+          </article>
+          <article class="v-card v-card-slate">
+            <h3>Çevrimdışı Öncelikli Android Saha Paneli</h3>
+            <p>Bodrum katlarda veya şebeke dışı pano odalarında yerel SQLite kuyruğu ölçümleri ve fotoğrafları tutar; bağlantı geldiğinde <span class="mono">SyncWorker</span> otomatik senkronize eder.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="v-section">
+      <div class="container">
+        <div class="v-cta-box">
+          <div>
+            <h2>Mimarinin çalışan halini canlı panelde gör.</h2>
+            <p>Ücretsiz 30 günlük beta hesabı açarak ilk konum kilitli oturumunu başlat.</p>
+          </div>
+          <div class="v-hero-cta">
+            <a href="/register.html" class="v-btn v-btn-primary v-btn-lg">Ücretsiz Başla</a>
+            <a href="/login.html" class="v-btn v-btn-outline v-btn-lg">Panele Gir</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v-footer">
+    <div class="container">
+      <div class="v-footer-grid">
+        <div>
+          <a href="/index.html" class="v-brand"><img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="32" height="32"><span class="v-brand-name">Veltor</span></a>
+          <p style="margin-top:0.75rem; font-size:0.9rem;">Göz görür. Hakem karar verir.</p>
+        </div>
+        <div>
+          <h3>Platform</h3>
+          <ul class="v-footer-links">
+            <li><a href="/mimari.html">Mimari</a></li>
+            <li><a href="/roller.html">Roller</a></li>
+            <li><a href="/guvenlik-mevzuat.html">Güvenlik ve Mevzuat</a></li>
+            <li><a href="/pricing.html">Paketler</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Uygulama</h3>
+          <ul class="v-footer-links">
+            <li><a href="/login.html">Giriş Yap</a></li>
+            <li><a href="/register.html">Kayıt Ol</a></li>
+            <li><a href="/dashboard.html">Kontrol Paneli</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="v-footer-disclaimer">Yetki Sınırı: Veltor belgesel ve teknik uzman karar destek aracıdır; resmi mahkeme bilirkişi raporu veya canlı çalışma yetkisi değildir. &copy; 2026 Veltor.</p>
+    </div>
+  </footer>
+  <script src="/js/landing-sim.js" defer></script>
+</body>
+</html>

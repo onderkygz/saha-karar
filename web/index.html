@@ -3,151 +3,290 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#161D21">
-  <meta name="description" content="Saha Karar - Konut elektrik tesisatı bağımsız bilirkişi karar motoru. Fotoğraf çek, AI analiz etsin, deterministik karar al.">
-  <title>Saha Karar · Elektrik Ekspertiz AI</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#121818">
+  <meta name="description" content="Veltor: Göz görür, Hakem karar verir. Fotoğraftan K2 kanıtı çıkaran, K1 cihaz ölçümü olmadan KARAR-1 üretmeyen deterministik elektrik tesisatı karar motoru.">
+  <meta property="og:title" content="Veltor · Deterministik Elektrik Tesisatı Karar Motoru">
+  <meta property="og:description" content="Tahmin etmeyen elektrik tesisatı analizi. 100 m Haversine geofence, SHA-256 kanıt özeti ve KARAR-1..6 kural motoru.">
+  <meta property="og:type" content="website">
+  <title>Veltor · Göz Görür. Hakem Karar Verir.</title>
+  <link rel="stylesheet" href="landing.css">
   <link rel="manifest" href="/manifest.json">
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
-
   <div id="offlineBanner" class="offline-banner hidden" role="alert">
     Çevrimdışısın. Bağlantı geri geldiğinde veri senkronize edilecek.
   </div>
 
-  <header class="topbar">
-    <div class="brand-lockup">
-      <div class="brand-mark" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
-          <path d="M32 6L10 54H19L32 25L45 54H54L32 6Z" fill="currentColor"/>
-          <path d="M12 42L32 58L52 42" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <ellipse cx="32" cy="36" rx="13" ry="8" fill="currentColor"/>
-          <path d="M33.5 29.5L28 36.5H32.5L30.5 42.5L36 35.5H31.5L33.5 29.5Z" fill="#161D21"/>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <strong>Saha Karar</strong>
-        <span>Elektrik Ekspertiz AI</span>
+  <header class="v-header">
+    <div class="container v-header-inner">
+      <a href="/index.html" class="v-brand" aria-label="Veltor ana sayfa">
+        <img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="34" height="34">
+        <span>
+          <span class="v-brand-name">Veltor</span>
+          <span class="v-brand-sub">Eye &amp; Referee</span>
+        </span>
+      </a>
+      <button id="veltorMenuToggle" class="v-menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="v-nav" aria-label="Ana navigasyon">
+        <a href="/mimari.html" class="v-nav-link">Mimari</a>
+        <a href="/roller.html" class="v-nav-link">Roller</a>
+        <a href="/guvenlik-mevzuat.html" class="v-nav-link">Güvenlik</a>
+        <a href="/pricing.html" class="v-nav-link">Paketler</a>
+      </nav>
+      <div class="v-header-actions">
+        <a href="/login.html" class="v-nav-link">Giriş</a>
+        <a href="/register.html" class="v-btn v-btn-primary v-btn-sm">Beta Başlat</a>
       </div>
     </div>
-
-    <nav class="topbar-nav" aria-label="Ana navigasyon">
-      <a href="/pricing.html" class="nav-link">Paketler</a>
-      <a href="/login.html" class="nav-link">Giriş</a>
-      <a href="/register.html" class="btn btn-primary btn-sm">Ücretsiz Başla</a>
-    </nav>
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-content">
-        <h1>Konutunuzun Elektrik Tesisatını <span class="highlight">AI ile Değerlendirin</span></h1>
-        <p class="hero-subtitle">
-          Fotoğraf çekin, yapay zeka analiz etsin, deterministik karar motoru TR mevzuatına göre
-          0-100 skor ve KARAR-1..6 sonucu üretsin.
-        </p>
-        <div class="hero-cta">
-          <a href="/register.html" class="btn btn-primary btn-lg">7 Gün Ücretsiz Dene</a>
-          <a href="/pricing.html" class="btn btn-outline btn-lg">Paketleri İncele</a>
-        </div>
-        <p class="hero-note">Kredi kartı gerektirmez. Alıcı profili ile ücretsiz başla.</p>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-mockup">
-          <div class="mockup-screen">
-            <div class="mockup-header">KARAR-1 · GÜVENLİ</div>
-            <div class="mockup-score">87 / 100</div>
-            <div class="mockup-findings">
-              <div class="finding-item finding-a">Kat A: 0</div>
-              <div class="finding-item finding-b">Kat B: 1</div>
-              <div class="finding-item finding-c">Kat C: 2</div>
+    <section class="v-hero">
+      <div class="container v-hero-grid">
+        <div>
+          <span class="v-eyebrow"><span class="v-dot" aria-hidden="true"></span>30 Günlük Kontrollü Beta Aktif</span>
+          <h1>Tahmin etmeyen elektrik tesisatı karar motoru.</h1>
+          <p class="v-hero-sub">
+            Veltor, görsel yapay zeka ile deterministik karar motorunu birbirinden ayırır.
+            <strong>Göz</strong> yalnızca fotoğrafta gördüğünü <span class="mono">K2</span> olarak çıkarır;
+            <strong>Hakem</strong> ise <span class="mono">K1</span> cihaz ölçümü olmadan asla
+            <span class="mono">KARAR-1 (GÜVENLİ)</span> üretmez.
+          </p>
+          <div class="v-hero-cta">
+            <a href="/register.html" class="v-btn v-btn-primary v-btn-lg">30 Günlük Beta'ya Katıl</a>
+            <a href="/mimari.html" class="v-btn v-btn-outline v-btn-lg">Mimariyi İncele</a>
+          </div>
+          <p class="v-hero-meta">Kredi kartı gerekmez · Konum kilitli · TS HD 60364 / TS 40 / EİT</p>
+
+          <div class="v-hero-facts">
+            <div>
+              <span class="v-fact-val">100 m</span>
+              <span class="v-fact-lbl">Haversine geofence kilidi</span>
             </div>
+            <div>
+              <span class="v-fact-val">SHA-256</span>
+              <span class="v-fact-lbl">Her kanıt için dijital özet</span>
+            </div>
+            <div>
+              <span class="v-fact-val">KARAR-1..6</span>
+              <span class="v-fact-lbl">Deterministik kural motoru</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="v-sim-card" aria-label="Etkileşimli Göz ve Hakem karar simülatörü">
+          <div class="v-sim-top">
+            <span class="v-sim-title">Canlı Kural Motoru Simülatörü</span>
+            <span class="v-sim-tag">DEMO</span>
+          </div>
+
+          <div id="simDisplay" class="v-sim-display" role="status" aria-live="polite">
+            <div class="v-sim-code-row">
+              <span id="simDecision" class="v-sim-decision">KARAR-1 · GÜVENLİ</span>
+              <span id="simScore" class="v-sim-score">92 / 100</span>
+            </div>
+            <div class="v-sim-bar-track" aria-hidden="true">
+              <div id="simBar" class="v-sim-bar-fill"></div>
+            </div>
+            <p id="simReason" class="v-sim-reason">TT topolojisinde K1 ölçümü ve 30 mA RCD doğrulaması mevcut; kritik görsel kusur yok.</p>
+          </div>
+
+          <div class="v-sim-controls">
+            <span class="v-sim-label">Şebeke Topolojisi</span>
+            <div class="v-seg-group" role="group" aria-label="Şebeke topolojisi">
+              <button type="button" class="v-seg-btn" data-sim-grid="TT" aria-pressed="true">TT</button>
+              <button type="button" class="v-seg-btn" data-sim-grid="TN" aria-pressed="false">TN</button>
+              <button type="button" class="v-seg-btn" data-sim-grid="IT" aria-pressed="false">IT</button>
+            </div>
+
+            <label class="v-toggle-row" for="simK1">
+              <span>K1 kalibrasyonlu cihaz ölçümü girildi</span>
+              <input id="simK1" type="checkbox" checked>
+            </label>
+            <label class="v-toggle-row" for="simRcd">
+              <span>30 mA RCD koruması doğrulandı (K2)</span>
+              <input id="simRcd" type="checkbox" checked>
+            </label>
+            <label class="v-toggle-row" for="simBurn">
+              <span>Pano içi yanık / termal iz görüldü (K2)</span>
+              <input id="simBurn" type="checkbox">
+            </label>
+            <label class="v-toggle-row is-alert" for="simEmergency">
+              <span>Aktif çarpılma, kıvılcım veya yanık kokusu (KARAR-5)</span>
+              <input id="simEmergency" type="checkbox">
+            </label>
+          </div>
+
+          <p class="v-sim-foot">
+            Önizleme simülasyonudur; gerçek analizde konum bileti ve kanıt imzası gerekir.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="v-section v-reveal">
+      <div class="container">
+        <div class="v-section-head">
+          <span class="v-eyebrow">Neden Veltor?</span>
+          <h2>Sohbet botları tahmin eder. Veltor kanıtla karar verir.</h2>
+          <p>Elektrik tesisatında sıva altı boru veya topraklama direnci fotoğraftan okunamaz. Veltor bu sınırı kural koduyla zorlar.</p>
+        </div>
+        <div class="v-grid-2">
+          <article class="v-card">
+            <span class="v-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <h3>Göz Katmanı (K2 Görsel Çıkarıcı)</h3>
+            <p>Fotoğrafta yalnızca fiziksel olarak görülebilen alanları JSON olarak çıkarır. Okunamayan veya kadraj dışı her alan zorunlu olarak <span class="mono">unreadable</span> bırakılır.</p>
+          </article>
+          <article class="v-card v-card-slate">
+            <span class="v-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8h14M6 8l-3 7h6l-3-7ZM18 8l-3 7h6l-3-7Z"/></svg>
+            </span>
+            <h3>Hakem Katmanı (Deterministik Motor)</h3>
+            <p>Bağımsız Python karar motoru standart eşiklerini uygular, <span class="mono">0-100</span> puanı sabit formülle hesaplar ve <span class="mono">K1</span> olmadan güvenli onayı kilitler.</p>
+          </article>
+          <article class="v-card v-card-slate">
+            <span class="v-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            </span>
+            <h3>Konum ve Bütünlük Kilidi</h3>
+            <p>Üretimde <span class="mono">strict</span> modda beyan adresi ile cihaz GPS'i 100 m Haversine yarıçapında doğrulanır. Eşleşmezse görsel tarama açılmaz.</p>
+          </article>
+          <article class="v-card">
+            <span class="v-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            </span>
+            <h3>L2 Özet ve L3 Bilirkişi Ön Mütalaası</h3>
+            <p>Alıcı için anlaşılır L2 karar özeti, belge onaylı eksper rolü için 7 bölümlü L3 teknik ön rapor şablonu üretir.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="v-section v-reveal">
+      <div class="container">
+        <div class="v-section-head">
+          <span class="v-eyebrow">Karar Sınıfları</span>
+          <h2>Altı net karar kodu. Sıfır gri alan.</h2>
+          <p>Her inceleme aynı kural kümesiyle sonuçlanır; aynı kanıta her seferinde aynı skor ve kod atanır.</p>
+        </div>
+        <div class="v-grid-3">
+          <article class="v-card v-card-slate">
+            <span class="v-code-badge">KARAR-1</span>
+            <h3>Güvenli</h3>
+            <p>Yeterli K1 cihaz ölçümü ve K2 görsel kanıtı mevcut, kritik kusur tespit edilmemiş.</p>
+          </article>
+          <article class="v-card v-card-slate">
+            <span class="v-code-badge">KARAR-2</span>
+            <h3>Revizyon Şart</h3>
+            <p>Giderilmesi gereken teknik eksikler mevcut; iyileştirme sonrası yeniden doğrulama gerekir.</p>
+          </article>
+          <article class="v-card v-card-slate">
+            <span class="v-code-badge">KARAR-3</span>
+            <h3>Riskli</h3>
+            <p>Yüksek can ve mal güvenliği riski tespit edildi; kullanım veya işlem öncesi uzak durulmalı.</p>
+          </article>
+          <article class="v-card v-card-slate">
+            <span class="v-code-badge">KARAR-4</span>
+            <h3>Veri Yetersiz</h3>
+            <p>Eksik K1 ölçümü veya okunamayan K2 alanları nedeniyle güvenli onayı verilemez.</p>
+          </article>
+          <article class="v-card v-card-emergency">
+            <span class="v-code-badge">KARAR-5</span>
+            <h3>Acil Enerji Kesme</h3>
+            <p>Aktif çarpılma, yanık kokusu, kıvılcım veya ıslak hacimde açık 230V varsa akış durur. Ödeme duvarından muaftır.</p>
+          </article>
+          <article class="v-card v-card-slate">
+            <span class="v-code-badge">KARAR-6</span>
+            <h3>Kapsam Dışı / Sevk</h3>
+            <p>Kapsam dışı tesisler veya özel müdahale gerektiren vakalar yetkili birime sevk edilir; puan gizlenir.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="v-section v-reveal">
+      <div class="container">
+        <div class="v-trust-band">
+          <div>
+            <h2>Standartlara ve KVKK rızasına dayalı altyapı.</h2>
+            <p>Mevzuat referansları tek veritabanında tutulur. Fotoğraflar yalnızca kullanıcının açık <span class="mono">ai_training_anonymized</span> onayıyla, EXIF/GPS meta verisinden arındırılarak anonimleştirilir.</p>
+          </div>
+          <div class="v-trust-pills">
+            <span class="v-pill">TS HD 60364</span>
+            <span class="v-pill">TS 40</span>
+            <span class="v-pill">EİT Yönetmeliği</span>
+            <span class="v-pill">HMAC-SHA256</span>
+            <span class="v-pill">KVKK Opt-In</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features">
-      <h2>Neden Saha Karar?</h2>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🔍</div>
-          <h3>AI Görsel Analiz</h3>
-          <p>Fotoğrafta yalnızca görülen alanları K2 kanıtı olarak çıkarır. Görülemeyen alanları tahmin etmez.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">⚖️</div>
-          <h3>Deterministik Karar Motoru</h3>
-          <p>TR mevzuatı ve TS/IEC eşikleriyle 0-100 skor, KARAR-1..6 ve L2/L3 rapor üretir.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">📍</div>
-          <h3>Konum Kilidi (Geofence)</h3>
-          <p>Fotoğrafın gerçekten adreste çekildiğini GPS ile doğrular.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">📄</div>
-          <h3>L3 Bilirkişi Ön Raporu</h3>
-          <p>Eksper rolü için 7 bölümlü teknik ön mütalaa şablonu (HMK/TBK uyumlu).</p>
+    <section class="v-section v-reveal">
+      <div class="container">
+        <div class="v-cta-box">
+          <div>
+            <h2>Sahadaki ilk denetimini dakikalar içinde aç.</h2>
+            <p>30 günlük kontrollü beta kontenjanı ile web panelinde ücretsiz başla. İstersen önce mimari ve güvenlik belgelerini incele.</p>
+          </div>
+          <div class="v-hero-cta">
+            <a href="/register.html" class="v-btn v-btn-primary v-btn-lg">Ücretsiz Başla</a>
+            <a href="/guvenlik-mevzuat.html" class="v-btn v-btn-outline v-btn-lg">Güvenlik ve Mevzuat</a>
+          </div>
         </div>
       </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="how-it-works">
-      <h2>Nasıl Çalışır?</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <h3>Fotoğraf Çek</h3>
-          <p>Pano, priz, sayaç gibi noktaların fotoğrafını çek.</p>
-        </div>
-        <div class="step-arrow" aria-hidden="true">→</div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <h3>AI Analiz</h3>
-          <p>Yapay zeka fotoğraftaki bulguları yapılandırılmış K2 kanıtı olarak çıkarır.</p>
-        </div>
-        <div class="step-arrow" aria-hidden="true">→</div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <h3>Karar Al</h3>
-          <p>Deterministik motor K1 ölçümleri ve K2 kanıtları birleştirip karar üretir.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
-      <h2>Hemen Başla</h2>
-      <p>7 günlük ücretsiz Alıcı deneme hesabı ile sistemi deneyin.</p>
-      <a href="/register.html" class="btn btn-primary btn-lg">Ücretsiz Hesap Oluştur</a>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-brand">
-        <strong>Saha Karar</strong>
-        <p>Elektrik Ekspertiz AI</p>
+  <footer class="v-footer">
+    <div class="container">
+      <div class="v-footer-grid">
+        <div>
+          <a href="/index.html" class="v-brand">
+            <img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="32" height="32">
+            <span class="v-brand-name">Veltor</span>
+          </a>
+          <p style="margin-top:0.75rem; max-width:44ch; font-size:0.9rem;">
+            Göz görür. Hakem karar verir. Global ölçekte kanıt-öncelikli elektrik tesisatı karar motoru.
+          </p>
+        </div>
+        <div>
+          <h3>Platform</h3>
+          <ul class="v-footer-links">
+            <li><a href="/mimari.html">Göz ve Hakem Mimarisi</a></li>
+            <li><a href="/roller.html">Kullanım Rolleri</a></li>
+            <li><a href="/guvenlik-mevzuat.html">Güvenlik ve Mevzuat</a></li>
+            <li><a href="/pricing.html">Paketler</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Uygulama</h3>
+          <ul class="v-footer-links">
+            <li><a href="/login.html">Giriş Yap</a></li>
+            <li><a href="/register.html">Kayıt Ol</a></li>
+            <li><a href="/dashboard.html">Kontrol Paneli</a></li>
+            <li><a href="/new-inspection.html?mode=emergency">Acil KARAR-5 Bildir</a></li>
+          </ul>
+        </div>
       </div>
-      <nav class="footer-links">
-        <a href="/pricing.html">Paketler</a>
-        <a href="/privacy.html">Gizlilik Politikası</a>
-        <a href="/kvkk.html">KVKK Aydınlatma</a>
-        <a href="/terms.html">Kullanım Koşulları</a>
-      </nav>
+      <p class="v-footer-disclaimer">
+        Yetki Sınırı: Veltor belgesel ve teknik uzman karar destek aracıdır. Resmi mahkeme bilirkişi raporu, EMO/TMMOB periyodik kontrol belgesi, uygunluk sertifikası veya canlı çalışma yetkisi değildir. Sahadaki nihai ölçüm ve müdahale yetkili elektrik mühendisi veya lisanslı elektrikçi tarafından yapılmalıdır. &copy; 2026 Veltor.
+      </p>
     </div>
-    <p class="footer-copy">&copy; 2026 Saha Karar. Tüm hakları saklıdır.</p>
   </footer>
 
-  <script type="module">
-    import { registerServiceWorker, initOfflineDetection } from './js/register-sw.js';
-    registerServiceWorker();
-    initOfflineDetection();
+  <script src="/js/landing-sim.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

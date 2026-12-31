@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121818">
+  <meta name="description" content="Veltor güvenlik, mevzuat ve KVKK mimarisi: TS HD 60364, TS 40, EİT, 100 m Haversine geofence, SHA-256 ve Mod B çıkış koruyucu.">
+  <title>Veltor · Güvenlik ve Mevzuat</title>
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="v-header">
+    <div class="container v-header-inner">
+      <a href="/index.html" class="v-brand" aria-label="Veltor ana sayfa">
+        <img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="34" height="34">
+        <span><span class="v-brand-name">Veltor</span><span class="v-brand-sub">Eye &amp; Referee</span></span>
+      </a>
+      <button id="veltorMenuToggle" class="v-menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="v-nav" aria-label="Ana navigasyon">
+        <a href="/mimari.html" class="v-nav-link">Mimari</a>
+        <a href="/roller.html" class="v-nav-link">Roller</a>
+        <a href="/guvenlik-mevzuat.html" class="v-nav-link" aria-current="page">Güvenlik</a>
+        <a href="/pricing.html" class="v-nav-link">Paketler</a>
+      </nav>
+      <div class="v-header-actions">
+        <a href="/login.html" class="v-nav-link">Giriş</a>
+        <a href="/register.html" class="v-btn v-btn-primary v-btn-sm">Beta Başlat</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="v-page-hero">
+      <div class="container">
+        <span class="v-eyebrow"><span class="v-dot" aria-hidden="true"></span>Güvenlik &amp; Mevzuat</span>
+        <h1>Konum kilitli, izlenebilir, KVKK rızalı mimari.</h1>
+        <p>Her kararın arkasında doğrulanabilir bir güvenlik katmanı, standart referansı ve açık yetki sınırı bulunur.</p>
+      </div>
+    </section>
+
+    <section class="v-section">
+      <div class="container">
+        <div class="v-grid-3">
+          <article class="v-card">
+            <span class="v-code-badge">GEOFENCE</span>
+            <h3>100 m Haversine Kilidi</h3>
+            <p>Üretim modunda (<span class="mono">strict</span>) cihaz GPS konumu ile beyan adresi karşılaştırılır. Eşleşme sağlanmadan görsel tarama açılmaz; onay sonrası 30 dakikalık imzalı HMAC-SHA256 bileti üretilir.</p>
+          </article>
+          <article class="v-card v-card-slate">
+            <span class="v-code-badge">BÜTÜNLÜK</span>
+            <h3>SHA-256 Kanıt Özeti</h3>
+            <p>Yüklenen her fotoğraf ve mesleki belge SHA-256 parmak iziyle saklanır. İçerik değişikliği anında tespit edilir.</p>
+          </article>
+          <article class="v-card">
+            <span class="v-code-badge">OUTPUT GUARD</span>
+            <h3>Mod B Çıkış Koruyucu</h3>
+            <p>Rapor anlatımında karar kodu eksikliği, K1 olmadan "güvenli" ifadesi, resmi yetki iddiası ve acil durdurma eksikliği otomatik engellenir.</p>
+          </article>
+          <article class="v-card v-card-slate">
+            <span class="v-code-badge">KVKK OPT-IN</span>
+            <h3>Rıza Tabanlı Anonim Havuz</h3>
+            <p>Görseller varsayılan olarak eğitime alınmaz. Yalnızca kullanıcının açık <span class="mono">ai_training_anonymized</span> onayı varsa EXIF/GPS silinerek saklanır; rıza geri alındığında aday kayıtlar <span class="mono">revoked</span> olur.</p>
+          </article>
+          <article class="v-card">
+            <span class="v-code-badge">KİMLİK</span>
+            <h3>JWT + TOTP 2FA ve RBAC</h3>
+            <p>E-posta/şifre ve iki adımlı doğrulama desteklenir. Emlakçı ve eksper özellikleri admin belge onayı olmadan <span class="mono">403</span> ile kapalı tutulur.</p>
+          </article>
+          <article class="v-card v-card-emergency">
+            <span class="v-code-badge">KARAR-5</span>
+            <h3>Ödeme Duvarından Muaf Güvenlik</h3>
+            <p>Aktif çarpılma, yanık kokusu, kıvılcım veya ıslak hacimde açık 230V durumunda analiz durdurulur ve ilk satırda enerji kesme uyarısı verilir.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="v-section">
+      <div class="container">
+        <div class="v-trust-band">
+          <div>
+            <h2>Standart Referans Tabanı ve Açık Yetki Sınırı</h2>
+            <p>Veltor karar motoru <span class="mono">standards_db.json</span> içindeki TS HD 60364, TS 40 ve Elektrik İç Tesisleri Yönetmeliği (EİT) maddelerini bağlar. Resmi mahkeme bilirkişi raporu veya EMO/TMMOB sertifikası yerine geçmez.</p>
+          </div>
+          <div class="v-trust-pills">
+            <span class="v-pill">TS HD 60364</span>
+            <span class="v-pill">TS 40</span>
+            <span class="v-pill">EİT md. 18</span>
+            <span class="v-pill">2FA TOTP</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v-section">
+      <div class="container">
+        <div class="v-cta-box">
+          <div>
+            <h2>Güvenli beta ortamını hemen dene.</h2>
+            <p>Tüm raporlar yetki sınırı kaydı ve konum damgası ile üretilir.</p>
+          </div>
+          <div class="v-hero-cta">
+            <a href="/register.html" class="v-btn v-btn-primary v-btn-lg">Beta Hesabı Oluştur</a>
+            <a href="/new-inspection.html?mode=emergency" class="v-btn v-btn-danger v-btn-lg">Acil KARAR-5 Bildir</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v-footer">
+    <div class="container">
+      <div class="v-footer-grid">
+        <div>
+          <a href="/index.html" class="v-brand"><img src="/assets/veltor-logo.svg" alt="Veltor logosu" width="32" height="32"><span class="v-brand-name">Veltor</span></a>
+          <p style="margin-top:0.75rem; font-size:0.9rem;">Göz görür. Hakem karar verir.</p>
+        </div>
+        <div>
+          <h3>Platform</h3>
+          <ul class="v-footer-links">
+            <li><a href="/mimari.html">Mimari</a></li>
+            <li><a href="/roller.html">Roller</a></li>
+            <li><a href="/guvenlik-mevzuat.html">Güvenlik ve Mevzuat</a></li>
+            <li><a href="/pricing.html">Paketler</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Uygulama</h3>
+          <ul class="v-footer-links">
+            <li><a href="/login.html">Giriş Yap</a></li>
+            <li><a href="/register.html">Kayıt Ol</a></li>
+            <li><a href="/dashboard.html">Kontrol Paneli</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="v-footer-disclaimer">Yetki Sınırı: Veltor belgesel ve teknik uzman karar destek aracıdır; resmi mahkeme bilirkişi raporu veya canlı çalışma yetkisi değildir. &copy; 2026 Veltor.</p>
+    </div>
+  </footer>
+  <script src="/js/landing-sim.js" defer></script>
+</body>
+</html>

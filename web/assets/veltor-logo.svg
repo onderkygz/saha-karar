@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Veltor">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#121818" stroke="#475A3A" stroke-width="2"/>
+  <path d="M15 16L32 50L49 16H40.5L32 34L23.5 16H15Z" fill="#E2F093"/>
+  <path d="M27.5 15L35 15L31.5 23H36.5L29 33L31 25H26L27.5 15Z" fill="#121818"/>
+  <circle cx="32" cy="50" r="3" fill="#29547D"/>
+  <line x1="18" y1="50" x2="26" y2="50" stroke="#767F48" stroke-width="2" stroke-linecap="round"/>
+  <line x1="38" y1="50" x2="46" y2="50" stroke="#767F48" stroke-width="2" stroke-linecap="round"/>
+</svg>

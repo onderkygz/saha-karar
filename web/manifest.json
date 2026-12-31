@@ -1,11 +1,11 @@
 {
-  "name": "Saha Karar",
-  "short_name": "SahaKarar",
-  "description": "Elektrik Ekspertiz AI - Konut elektrik tesisatı bağımsız bilirkişi karar motoru",
+  "name": "Veltor",
+  "short_name": "Veltor",
+  "description": "Veltor - Göz görür. Hakem karar verir. Deterministik elektrik tesisatı karar motoru.",
   "start_url": "/dashboard.html",
   "display": "standalone",
-  "background_color": "#161D21",
-  "theme_color": "#161D21",
+  "background_color": "#121818",
+  "theme_color": "#121818",
   "orientation": "portrait-primary",
   "icons": [
     {
