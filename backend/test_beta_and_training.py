@@ -7,6 +7,7 @@ import io
 import sys
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 BACKEND_DIR = Path(__file__).resolve().parent
@@ -25,6 +26,7 @@ from db.database import get_db
 from db.models import Consent, Plan, TrainingSample, User
 from geocoding.router import _pick_photon_tr_feature
 from nvidia_vision import prepare_ocr_data_url
+from training.ingest import maybe_ingest_training_sample
 from training.sanitizer import hamming_distance, sanitize_image_for_training
 
 
@@ -133,6 +135,45 @@ class TestBetaAndTrainingEndpoints(unittest.TestCase):
         self.engine.dispose()
         if self.tmp_db.exists():
             self.tmp_db.unlink()
+
+    def _ingest(self, db, raw, root):
+        with patch("training.ingest.STORAGE_ROOT", Path(root)):
+            return maybe_ingest_training_sample(
+                raw, "pano", "konut", "TT", {"bulgu": "ölçüm"},
+                self.buyer_headers["Authorization"], db,
+            )
+
+    def _grant_training_consent(self, db):
+        db.add(Consent(user_id=self.buyer_id, consent_type="ai_training_anonymized", version="1.0"))
+        db.commit()
+
+    def test_ingest_without_consent_skips_sample(self) -> None:
+        with TemporaryDirectory() as root, self.SessionLocal() as db:
+            self.assertIsNone(self._ingest(db, _make_sharp_panel_jpeg(), root))
+            self.assertEqual(db.query(TrainingSample).count(), 0)
+            self.assertFalse(list(Path(root).rglob("*.jpg")))
+
+    def test_ingest_with_consent_saves_candidate_without_exif(self) -> None:
+        with TemporaryDirectory() as root, self.SessionLocal() as db:
+            self._grant_training_consent(db)
+            result = self._ingest(db, _make_sharp_panel_jpeg(with_exif=True), root)
+            self.assertIsNotNone(result)
+            sample = db.query(TrainingSample).one()
+            self.assertEqual(sample.user_id, self.buyer_id)
+            self.assertEqual((sample.status, sample.tier), ("candidate", "silver"))
+            self.assertEqual(sample.clean_object_key, f"training_pool/raw_clean/{result['sample_uuid']}.jpg")
+            with Image.open(Path(root) / sample.clean_object_key) as image:
+                self.assertEqual(image.format, "JPEG")
+                self.assertEqual(len(image.getexif()), 0)
+
+    def test_ingest_dhash_skips_duplicate(self) -> None:
+        with TemporaryDirectory() as root, self.SessionLocal() as db:
+            self._grant_training_consent(db)
+            raw = _make_sharp_panel_jpeg()
+            self.assertIsNotNone(self._ingest(db, raw, root))
+            self.assertIsNone(self._ingest(db, raw, root))
+            self.assertEqual(db.query(TrainingSample).count(), 1)
+            self.assertEqual(len(list(Path(root).rglob("*.jpg"))), 1)
 
     def test_register_assigns_beta_30g_and_me_reports_days(self) -> None:
         with patch.dict("os.environ", {"BETA_MODE": "true", "BETA_MAX_USERS": "50"}):

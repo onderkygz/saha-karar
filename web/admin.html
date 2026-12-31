@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Saha Karar · Admin Panel</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    #adminTrainingCandidates .admin-document-card { flex-wrap: wrap; gap: 1rem; }
+    #adminTrainingCandidates .document-actions { flex-wrap: wrap; }
+    .training-details { min-width: 0; flex: 1 1 20rem; }
+    .training-details > * { display: block; overflow-wrap: anywhere; }
+    .training-details strong { font-size: .875rem; }
+    @media (max-width: 540px) {
+      #adminTrainingCandidates .document-actions { display: grid; width: 100%; }
+    }
+    #adminTrainingCandidates button:disabled { opacity: .55; cursor: wait; }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -59,6 +70,13 @@
         <p class="loading">Loglar yükleniyor...</p>
       </div>
     </section>
+
+    <section class="admin-section" id="trainingPool" hidden>
+      <h2>Eğitim Havuzu (KVKK Rızalı)</h2>
+      <div id="adminTrainingStats" aria-live="polite"></div>
+      <div id="trainingNotice" role="status"></div>
+      <div id="adminTrainingCandidates" aria-live="polite"></div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -70,7 +88,8 @@
     import { loadAdminDocumentQueue } from './js/documents.js';
     import { api } from './js/api.js';
 
-    const esc = (v) => String(v ?? '-').replace(/[<>]/g, '');
+    const esc = (v) => String(v ?? '-').replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 
     if (requireAuth()) {
       initLogout();
@@ -88,6 +107,76 @@
       loadAdminDocumentQueue();
       loadAdminUsers();
       loadAuditLog();
+      document.getElementById('trainingPool').hidden = false;
+      loadTrainingPool();
+    }
+
+    async function loadTrainingPool() {
+      const stats = document.getElementById('adminTrainingStats');
+      const list = document.getElementById('adminTrainingCandidates');
+      stats.innerHTML = '<p class="loading">İstatistikler yükleniyor...</p>';
+      list.innerHTML = '<p class="loading">Adaylar yükleniyor...</p>';
+
+      const summary = api.getTrainingStats().then(({ ok, data }) => {
+        if (!ok || !Number.isInteger(data?.total)) throw new Error();
+        const counts = data.by_status || {};
+        stats.innerHTML = data.total === 0
+          ? '<p class="empty-state">Eğitim havuzu boş.</p>'
+          : `<p><strong>Toplam ${esc(data.total)}</strong> · Aday ${esc(counts.candidate ?? 0)}
+              · Onaylanan ${esc(counts.approved ?? 0)} · Reddedilen ${esc(counts.rejected ?? 0)}</p>`;
+      }).catch(() => {
+        stats.innerHTML = '<p class="error-state">İstatistikler yüklenemedi.</p>';
+      });
+
+      const candidates = api.getTrainingCandidates().then(async ({ ok, data }) => {
+        if (!ok || !Array.isArray(data?.candidates)) throw new Error();
+        if (!data.candidates.length) {
+          list.innerHTML = '<p class="empty-state">İncelenmeyi bekleyen aday yok.</p>';
+          return;
+        }
+        await summary;
+        list.innerHTML = data.candidates.map(sample => {
+          const details = [sample.photo_type, sample.facility_class, sample.earthing_system,
+            sample.tier, sample.has_hitl_diff ? 'HITL farkı var' : 'HITL farkı yok'].map(esc).join(' · ');
+          return `<article class="admin-document-card">
+            <div class="training-details">
+              <strong title="${esc(sample.sample_uuid)}">${esc(sample.sample_uuid)}</strong>
+              <span title="${details}">${details}</span>
+            </div>
+            <div class="document-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-tier="gold">Altın Onayla</button>
+              <button type="button" class="btn btn-outline btn-sm" data-tier="silver">Gümüş Onayla</button>
+              <button type="button" class="btn btn-danger btn-sm" data-tier="quarantine">Karantina</button>
+            </div>
+          </article>`;
+        }).join('');
+        list.querySelectorAll('article').forEach((card, index) => {
+          card.addEventListener('click', event => {
+            const button = event.target.closest('button[data-tier]');
+            if (button && !button.disabled) curateSample(data.candidates[index].id, button.dataset.tier);
+          });
+        });
+      }).catch(() => {
+        list.innerHTML = '<p class="error-state">Adaylar yüklenemedi.</p>';
+      });
+      await Promise.all([summary, candidates]);
+    }
+
+    async function curateSample(id, tier) {
+      const notice = document.getElementById('trainingNotice');
+      const buttons = document.querySelectorAll('#adminTrainingCandidates button');
+      buttons.forEach(button => { button.disabled = true; });
+      notice.textContent = 'Karar kaydediliyor...';
+      try {
+        const status = tier === 'quarantine' ? 'rejected' : 'approved';
+        const result = await api.curateTrainingSample(id, tier, status);
+        if (!result.ok) throw new Error();
+        notice.textContent = 'Karar kaydedildi.';
+      } catch {
+        notice.innerHTML = '<p class="error-state">Karar kaydedilemedi. Aday listesini kontrol edin.</p>';
+      } finally {
+        await loadTrainingPool();
+      }
     }
 
     async function loadAdminUsers() {

@@ -308,6 +308,24 @@ export const api = {
   },
 
   // Admin
+  async getTrainingStats() {
+    const res = await request('/api/v1/training/stats');
+    return { ok: res.ok, status: res.status, data: await res.json() };
+  },
+
+  async getTrainingCandidates() {
+    const res = await request('/api/v1/training/candidates');
+    return { ok: res.ok, status: res.status, data: await res.json() };
+  },
+
+  async curateTrainingSample(sampleId, tier, status) {
+    const res = await request(`/api/v1/training/curate/${encodeURIComponent(sampleId)}`, {
+      method: 'POST',
+      body: JSON.stringify({ tier, status })
+    });
+    return { ok: res.ok, status: res.status, data: await res.json() };
+  },
+
   async getAdminUsers(limit = 100) {
     const res = await request(`/api/v1/admin/users?limit=${limit}`);
     return { ok: res.ok, status: res.status, data: await res.json() };

@@ -427,3 +427,10 @@ Nihai Web hedefi: **Akıllı Saha (02)** (karar.md'de açıkça yazılı). Neden
 - Engine `pytest`: **22 passed** (`engine/decision_engine.py` dokunulmadı).
 - Web lint/inline/test: tüm `web/js/*.js` + `new-inspection.html` / `settings.html` inline modüller OK + `test_report_session_reset.js` PASS.
 - Gerçek görsel duman testi (`STOK GORSEL/electrical-panel-with-fuses-contactors-closeup.jpg`): `sanitizer` `OK` (`1600x1067`, `229 KB`, `edge_std=22.45`), OCR küçültücü `7.8 MB -> 139 KB`.
+- Canlı deploy + CI: commit `b2a07b3`, CI `52968351312` **4/4 yeşil**, `alembic 0001 -> 0002`, `beta_30g` seed (`INSERT 0 1`), `/api/v1/geocode/lookup?address=Kadikoy,Istanbul` **`200 OK`**.
+
+## 21. Paket 1: Otomatik Eğitim Havuzu + Admin Kürasyon UI (Codex CLI + Antigravity, 2026-12-31)
+
+- **İş bölümü (sıfır çakışma):** Kodlama ve birim testler yalnız Codex CLI (`codex-cli 0.180.0`, session `01a2cc37-5405-7f83-a609-2bc976093bc0`), bağımsız diff/test denetimi, CI ve canlı deploy Antigravity tarafından yürütüldü.
+- **Değişen 5 dosya:** `backend/training/ingest.py` (yeni), `backend/app.py`, `backend/test_beta_and_training.py`, `web/js/api.js`, `web/admin.html`. (`web/index.html`, `engine/decision_engine.py`, `backend/.env` dokunulmadı.)
+- **Doğrulama:** Backend **45 passed**, Engine **22 passed**, `web/js/api.js` + `web/admin.html` inline check + `test_report_session_reset.js` **PASS**.

@@ -15,7 +15,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -44,6 +45,7 @@ from nvidia_vision import (  # noqa: E402
 from auth.dependencies import require_role  # noqa: E402
 from auth.middleware import RateLimitMiddleware, init_rate_limiting  # noqa: E402
 from auth.router import router as auth_router  # noqa: E402
+from db.base import SessionLocal  # noqa: E402
 from db.database import get_db  # noqa: E402
 from documents.router import router as documents_router  # noqa: E402
 from documents.scheduler_jobs import start_scheduler  # noqa: E402
@@ -415,12 +417,26 @@ def get_directive(
     )
 
 
+def _ingest_vision_sample(image_bytes, photo_type, ctx, prediction, auth_header):
+    from training.ingest import maybe_ingest_training_sample
+
+    db = SessionLocal()
+    try:
+        maybe_ingest_training_sample(
+            image_bytes, photo_type, ctx.get("facility_class", "konut"),
+            ctx.get("earthing_system", "TT"), prediction, auth_header, db,
+        )
+    finally:
+        db.close()
+
+
 async def _run_vision_pipeline(
     session_id: str,
     image_bytes: bytes,
     mime_type: str,
     filename: str,
     photo_type: str,
+    auth_header: Optional[str] = None,
     measurements: Optional[Dict[str, Any]] = None,
     emergency_flags: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
@@ -500,6 +516,16 @@ async def _run_vision_pipeline(
 
     evaluation = _mutate_session(session_id, apply)
 
+    if auth_header:
+        try:
+            await run_in_threadpool(
+                _ingest_vision_sample, image_bytes, photo_type, ctx,
+                validated["normalized"], auth_header,
+            )
+        except Exception:
+            # Oturum açma veya kapatma hataları da analiz yanıtını etkilememeli.
+            pass
+
     return {
         "session_id": session_id,
         "photo_sha256": sha256_hex,
@@ -512,7 +538,7 @@ async def _run_vision_pipeline(
 
 
 @app.post("/api/v1/sessions/{session_id}/vision/analyze")
-async def analyze_vision_json(session_id: str, req: VisionBase64Request) -> Dict[str, Any]:
+async def analyze_vision_json(session_id: str, req: VisionBase64Request, request: Request) -> Dict[str, Any]:
     if "," not in req.image_data_url or not req.image_data_url.startswith("data:image/"):
         raise HTTPException(status_code=400, detail="image_data_url geçerli 'data:image/...;base64,...' formatında olmalıdır.")
     header, b64_part = req.image_data_url.split(",", 1)
@@ -527,6 +553,7 @@ async def analyze_vision_json(session_id: str, req: VisionBase64Request) -> Dict
         image_bytes=raw_bytes,
         mime_type=mime_type,
         filename=req.filename,
+        auth_header=request.headers.get("authorization"),
         photo_type=req.photo_type,
         measurements=req.measurements,
         emergency_flags=req.emergency_flags,
@@ -536,6 +563,7 @@ async def analyze_vision_json(session_id: str, req: VisionBase64Request) -> Dict
 @app.post("/api/v1/sessions/{session_id}/vision/upload")
 async def analyze_vision_multipart(
     session_id: str,
+    request: Request,
     file: UploadFile = File(...),
     photo_type: str = Form(default="pano"),
 ) -> Dict[str, Any]:
@@ -548,6 +576,7 @@ async def analyze_vision_multipart(
         image_bytes=raw_bytes,
         mime_type=mime_type,
         filename=file.filename or "saha_foto.jpg",
+        auth_header=request.headers.get("authorization"),
         photo_type=photo_type,
     )
 
