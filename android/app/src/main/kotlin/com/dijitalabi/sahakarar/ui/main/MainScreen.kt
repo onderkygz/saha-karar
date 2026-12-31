@@ -106,6 +106,8 @@ import com.dijitalabi.sahakarar.ui.measurement.rcdOptions
 // F3-C A4: Auth ve Documents rotalarına kısa yol
 import com.dijitalabi.sahakarar.Auth
 import com.dijitalabi.sahakarar.Documents
+import com.dijitalabi.sahakarar.Panel
+import com.dijitalabi.sahakarar.ui.panel.CompactSyncStatusBar
 // F3-C A4: seçili bulgu kartı ui/report'a taşındı
 import com.dijitalabi.sahakarar.ui.report.SelectedFindingsCard
 import java.io.ByteArrayOutputStream
@@ -638,6 +640,7 @@ fun MainScreen(
     ) {
         // Üst Cihaz Şeridi (Konsept 2 + Konsept 3 Tema Anahtarı)
         TopInstrumentBar(
+            onPanel = { onItemClick(Panel) },
             state = state,
             isDarkMode = isDarkMode,
             onToggleDarkMode = {
@@ -645,6 +648,7 @@ fun MainScreen(
                 onToggleDarkMode()
             },
         )
+        CompactSyncStatusBar()
 
         if (state.isBusy) {
             LinearProgressIndicator(
@@ -776,6 +780,7 @@ fun MainScreen(
 
 @Composable
 private fun TopInstrumentBar(
+    onPanel: () -> Unit,
     state: SahaUiState,
     isDarkMode: Boolean,
     onToggleDarkMode: () -> Unit,
@@ -817,6 +822,15 @@ private fun TopInstrumentBar(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            Button(
+                onClick = onPanel,
+                modifier = Modifier.height(48.dp),
+                shape = KeyShape,
+                colors = sahaSecondaryButtonColors(),
+                contentPadding = PaddingValues(horizontal = 10.dp),
+            ) {
+                Text("Panel", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            }
             OutlinedButton(
                 onClick = onToggleDarkMode,
                 shape = RoundedCornerShape(999.dp),
@@ -826,7 +840,7 @@ private fun TopInstrumentBar(
                 ),
                 border = BorderStroke(1.25.dp, c.borderStrong),
                 contentPadding = PaddingValues(horizontal = 11.dp, vertical = 5.dp),
-                modifier = Modifier.height(34.dp),
+                modifier = Modifier.height(48.dp),
             ) {
                 Text(
                     text = if (isDarkMode) "Gece" else "Gündüz",

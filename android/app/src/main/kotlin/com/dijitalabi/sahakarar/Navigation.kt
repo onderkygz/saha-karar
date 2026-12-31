@@ -1,16 +1,13 @@
 package com.dijitalabi.sahakarar
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.dijitalabi.sahakarar.ui.auth.AuthScreen
 import com.dijitalabi.sahakarar.ui.documents.DocumentsRoute
 import com.dijitalabi.sahakarar.ui.main.MainScreen
+import com.dijitalabi.sahakarar.ui.panel.PanelScreen
 
 @Composable
 fun MainNavigation(
@@ -31,11 +28,19 @@ fun MainNavigation(
             onToggleDarkMode = onToggleDarkMode,
           )
         }
+        entry<Panel> {
+          PanelScreen(
+            isDarkMode = isDarkMode,
+            onToggleDarkMode = onToggleDarkMode,
+            onMain = { backStack.removeLastOrNull() },
+            onAuth = { backStack.add(Auth) },
+            onDocuments = { backStack.add(Documents) },
+          )
+        }
         // F3-C A2: Auth ve Documents rotaları
         entry<Auth> {
           AuthScreen(onAuthenticated = {
             backStack.removeLastOrNull()
-            backStack.add(Main)
           })
         }
         entry<Documents> {

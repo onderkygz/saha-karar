@@ -10,3 +10,5 @@ import kotlinx.serialization.Serializable
 
 /** F3-C A2: Mesleki belge rotası (CameraX + 10 MB dosya). */
 @Serializable data object Documents : NavKey
+
+@Serializable data object Panel : NavKey
